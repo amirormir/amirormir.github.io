@@ -1,0 +1,3 @@
+# sharp sert uniquement à l'optimisation d'images, désactivée en export statique.
+allowBuilds:
+  sharp: false

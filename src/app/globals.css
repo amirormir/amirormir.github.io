@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   THEME TOKENS — palette « Atlas système », sobre & sombre + 1 dégradé
+   ========================================================================== */
+@theme {
+  /* Surfaces */
+  --color-ink: #0a0a0b; /* fond principal (near-black) */
+  --color-void: #08080a; /* sections creuses, plus profond */
+  --color-raise: #101013; /* surfaces légèrement levées */
+
+  /* Texte */
+  --color-mist: #e8e8ec; /* texte principal (off-white) */
+  --color-ash: #8a8a94; /* texte secondaire */
+  --color-faint: #55555f; /* texte ténu, annotations */
+
+  /* Filets / bordures */
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Dégradé signature (violet → cyan) */
+  --color-iris: #a594ff;
+  --color-cyan: #5ad1c4;
+
+  /* Polices (variables injectées par next/font dans layout.tsx) */
+  --font-display: var(--font-bricolage), "Times New Roman", serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis gère le smooth scroll */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Sélection */
+::selection {
+  background: color-mix(in oklab, var(--color-iris) 35%, transparent);
+  color: #fff;
+}
+
+/* Focus visible élégant et accessible */
+:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 99px;
+}
+
+/* ==========================================================================
+   UTILITAIRES MAISON
+   ========================================================================== */
+
+/* Texte en dégradé signature */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-iris) 0%,
+    var(--color-cyan) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Étiquette monospace (eyebrow / data) */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+/* Grain / noise overlay — texture filmique très subtile */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Lueur de fond ambiante (dégradé radial très diffus) */
+.aura {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  opacity: 0.5;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in oklab, var(--color-iris) 60%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/* Bordure « hairline » lumineuse au survol */
+.hair-hover {
+  position: relative;
+  transition: border-color 0.5s ease;
+}
+.hair-hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, var(--color-iris), var(--color-cyan));
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hair-hover:hover::before {
+  width: 100%;
+}
+
+/* ==========================================================================
+   ÉTATS D'ANIMATION (GSAP pilote, le CSS pose l'état initial)
+   ========================================================================== */
+
+/* Lignes masquées : conteneur qui clippe */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Quand JS est actif, on cache l'état initial pour éviter le flash */
+.js [data-reveal] {
+  opacity: 0;
+}
+.js [data-reveal-line] > span {
+  transform: translateY(110%);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   REDUCED MOTION — on fige tout sur l'état final
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal-line] > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .aura {
+    opacity: 0.3;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
