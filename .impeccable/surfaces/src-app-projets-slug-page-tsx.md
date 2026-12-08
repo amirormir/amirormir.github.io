@@ -42,9 +42,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Moment
 
-Le sachet est déjà ouvert à l'arrivée, sans animation de déchirure. Le seul mouvement écrit de la page, c'est le produit qui tourne dans son écran. Comme dans la capsule, l'écran prend sa couleur quand on le regarde.
+Le sachet est déjà ouvert à l'arrivée, sans animation de déchirure. Le seul mouvement écrit de la page, c'est le produit qui tourne dans son écran. L'écran du sachet, sujet du premier écran, est regardé dès l'arrivée : il est en couleur. Les looks, comme les captures de la capsule, prennent leur couleur quand on les regarde (relecture de finition, 2026-12-09).
 
 ## Décisions ouvertes
 
-- Les chiffres d'usage sont à relire par Amir : environ 220 membres, appels serveur de novembre 2026, faits Garden.
+- « ~220 » (TCGarden) : tranché par Amir le 2026-12-09, « Garder ~220 tel quel ». Le chiffre compte le public du jeu (les membres du serveur, seuls admis à jouer), daté de novembre 2026 d'après le PRODUCT.md de TCGarden ; le fait d'usage daté, 1,16 M appels serveur, passe devant.
+- Restent à relire par Amir : 61 joueurs et 1 316 participations (Garden, relevé du 13 mai 2026), 1,16 M appels serveur (TCGarden, novembre 2026), les six coutures de Garden.
 - Hébergement de la démo Garden : sous le portfolio, `/projets/garden/demo/`.
