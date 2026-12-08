@@ -3,8 +3,6 @@ import { Archivo } from "next/font/google";
 import "./globals.css";
 import { content } from "@/data/content";
 import Motion from "@/components/Motion";
-import Frame from "@/components/Frame";
-import Footer from "@/components/Footer";
 
 // Une seule famille : Archivo, avec son axe de largeur (62 → 125).
 const archivo = Archivo({
@@ -36,11 +34,8 @@ export default function RootLayout({
             __html: "document.documentElement.classList.add('js')",
           }}
         />
-        <Motion>
-          <Frame />
-          <main>{children}</main>
-          <Footer />
-        </Motion>
+        {/* Chaque page pose son habillage (Frame, main, Footer). */}
+        <Motion>{children}</Motion>
       </body>
     </html>
   );

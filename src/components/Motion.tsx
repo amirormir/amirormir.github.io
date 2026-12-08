@@ -13,7 +13,8 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
  *  • Section courante : repère de l'axe allumé, aria-current dans la nav.
  *  • Axe de gauche rempli au fil de la lecture.
  *  • Le fil de la capsule se trace quand le portant entre dans l'écran.
- *  • Au toucher (pas de survol), les captures passent en couleur à l'écran.
+ *  • Au toucher (pas de survol), les captures et les écrans filmés passent
+ *    en couleur à l'écran.
  *  • prefers-reduced-motion : défilement natif, fil déjà tracé.
  *
  * Tout est visible par défaut : les états de départ ne sont posés qu'ici.
@@ -37,8 +38,10 @@ export default function Motion({ children }: { children: React.ReactNode }) {
       if (!cible) return;
       e.preventDefault();
       const decalage = (header?.offsetHeight ?? 0) + 12;
+      // La première section (le drop, la vitrine) remonte tout en haut.
+      const enTete = cible === document.querySelector("main")?.firstElementChild;
       if (lenis) {
-        lenis.scrollTo(cible, { offset: id === "#drop" ? 0 : -decalage });
+        lenis.scrollTo(cible, { offset: enTete ? 0 : -decalage });
       } else {
         cible.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
       }
@@ -103,16 +106,18 @@ export default function Motion({ children }: { children: React.ReactNode }) {
         });
       });
 
-      // --- Axe rempli au fil de la lecture ---------------------------------
-      gsap.fromTo(
-        "[data-axe-plein]",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: { start: 0, end: "max", scrub: true },
-        }
-      );
+      // --- Axe rempli au fil de la lecture (accueil seulement) --------------
+      if (document.querySelector("[data-axe-plein]")) {
+        gsap.fromTo(
+          "[data-axe-plein]",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: { start: 0, end: "max", scrub: true },
+          }
+        );
+      }
 
       // --- Le fil de la capsule se trace -----------------------------------
       if (!reduce) {

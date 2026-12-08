@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Content, Project, ProjectMedia } from "@/data/content";
+import type { Content, Project, ProjectMedia, Vitrine } from "@/data/content";
 import { composition, insecable } from "@/lib/typo";
 import Icon from "./Icon";
 import MotsComposes from "./MotsComposes";
@@ -18,6 +18,7 @@ export function isLive(project: Project) {
 export default function Piece({
   project,
   target,
+  vitrine,
   labels,
   reverse = false,
   level = 3,
@@ -25,6 +26,8 @@ export default function Piece({
   project: Project;
   /** La pièce à laquelle celle-ci est reliée, si elle existe. */
   target?: Project;
+  /** La vitrine de la pièce, si elle a une page à elle. */
+  vitrine?: Vitrine;
   labels: Content["work"]["labels"];
   reverse?: boolean;
   level?: 3 | 4;
@@ -89,8 +92,16 @@ export default function Piece({
             )}
           </dl>
 
-          {project.links.length > 0 && (
+          {(vitrine || project.links.length > 0) && (
             <ul className="piece-liens">
+              {vitrine && (
+                <li>
+                  <a href={`/projets/${project.id}/`}>
+                    {insecable(vitrine.cta)}
+                    <Icon name="fleche-droite" />
+                  </a>
+                </li>
+              )}
               {project.links.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} target="_blank" rel="noopener noreferrer">

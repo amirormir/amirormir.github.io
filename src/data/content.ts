@@ -20,6 +20,7 @@
  *    about        → le dos de l'étiquette (phrase + paragraphes)
  *    work         → en-tête de la capsule + ordre du fil entre les pièces
  *    projects     → les pièces de la capsule (et le hors-série)
+ *    vitrine(s)   → les pièces ouvertes, une page chacune (/projets/<id>)
  *    experience   → les collabs (entreprises) + la collab à venir
  *    contact      → bloc final : invite + liens cliquables
  *    footer       → mention de pied de page
@@ -128,6 +129,67 @@ export interface Project {
   };
   /** Pièce hors-série : présentée à part, sans fil. */
   horsSerie?: boolean;
+}
+
+/** Une vraie session filmée : vidéo muette en boucle et son affiche. */
+export interface ScreenMedia {
+  /** Vidéo WebM (VP9), chemin depuis /public. */
+  video: string;
+  /** Affiche : une image de la même session (sert aussi sans mouvement). */
+  poster: string;
+  /** Dimensions réelles de la vidéo (évite tout décalage de mise en page). */
+  width: number;
+  height: number;
+  /** Ce que montre la session, pour qui ne la voit pas. */
+  alt: string;
+}
+
+/** Un look : un moment du produit, nommé et légendé. */
+export interface VitrineLook extends ScreenMedia {
+  name: string;
+  /** Une à deux phrases : ce qu'on y voit. */
+  caption: string;
+}
+
+/** Un fait d'usage daté, imprimé sur l'étiquette de suivi. */
+export interface UsageFact {
+  /** Ligne de l'étiquette, ex. "Appels serveur". */
+  label: string;
+  /** Le chiffre, ex. "1,16 M". */
+  value: string;
+  /** Ce qu'il compte, et quand. */
+  detail: string;
+}
+
+/** La vitrine d'une pièce : la pièce une fois ouverte, à /projets/<id>. */
+export interface Vitrine {
+  /** `id` de la pièce de la capsule (sert d'adresse). */
+  project: string;
+  /** Description de la page (moteurs de recherche, partage). */
+  description: string;
+  /** Libellé du lien depuis la capsule. */
+  cta: string;
+  /** L'écran qui sort du sachet : un téléphone ou une fenêtre de navigateur. */
+  screen: ScreenMedia & {
+    kind: "telephone" | "navigateur";
+    /** Adresse affichée dans la barre du navigateur. */
+    address?: string;
+  };
+  /** L'autocollant blanc posé sur le sachet. */
+  sticker: { title: string; note: string };
+  /** La ligne « Échantillon » de l'étiquette. */
+  sample: string;
+  /** La preuve : deux faits d'usage datés. */
+  proof: UsageFact[];
+  /** Action principale, sous la preuve. */
+  action: { label: string; href: string };
+  /** Les moments du produit, filmés. */
+  looks: VitrineLook[];
+  /** Les coutures de l'étiquette d'entretien : des choix d'ingénierie chiffrés.
+   *  Sans elles, la vitrine reprend les points forts de la pièce. */
+  care?: ProjectHighlight[];
+  /** La mention des données, sous chaque look. */
+  data: string;
 }
 
 export interface ContactLink {
@@ -260,6 +322,21 @@ export interface Content {
     };
   };
   projects: Project[];
+  /** Libellés communs aux vitrines. */
+  vitrine: {
+    looks: string;
+    care: string;
+    composition: string;
+    interfaces: string;
+    sources: string;
+    sample: string;
+    proof: string;
+    back: string;
+    next: string;
+    pause: string;
+    play: string;
+  };
+  vitrines: Vitrine[];
   experience: {
     title: string;
     intro: string;
@@ -796,6 +873,192 @@ export const content: Content = {
           height: 831,
         },
       ],
+    },
+  ],
+
+  /* --- Les vitrines : les pièces ouvertes ---------------------------------- */
+  vitrine: {
+    looks: "Les looks",
+    care: "Comment c'est cousu",
+    composition: "Composition",
+    interfaces: "Interfaces",
+    sources: "Sources",
+    sample: "Échantillon",
+    proof: "Étiquette de suivi",
+    back: "Retour à la capsule",
+    next: "La suite",
+    pause: "Pause",
+    play: "Lecture",
+  },
+
+  // Les chiffres d'usage sont datés et viennent de sources vérifiables :
+  // le relevé de la saison 1 des customs (Garden, figé dans le dépôt) et
+  // l'usage de l'hébergement du jeu (TCGarden, novembre 2026).
+  vitrines: [
+    {
+      project: "garden",
+      description:
+        "Garden, la plateforme d'une ligue amateur League of Legends : marché des transferts, classement, matchs et stats, à parcourir dans une démo figée.",
+      cta: "Ouvrir la pièce",
+      screen: {
+        kind: "navigateur",
+        address: "amirormir.github.io/projets/garden/demo",
+        video: "/projets/garden/visite.webm",
+        poster: "/projets/garden/visite.webp",
+        width: 960,
+        height: 600,
+        alt: "Visite de Garden dans un navigateur : le marché des joueurs et ses trois plus grosses cotes, puis la fiche du joueur fictif ZeroPulse, sa valeur et son pool de champions.",
+      },
+      sticker: {
+        title: "Échantillon",
+        note: "Ligue fictive, données de démonstration.",
+      },
+      sample: "Ligue de démo",
+      proof: [
+        {
+          label: "Joueurs",
+          value: "61",
+          detail: "classés en saison 1 des customs, relevé du 13 mai 2026",
+        },
+        {
+          label: "Participations",
+          value: "1 316",
+          detail: "aux parties 5v5 de cette même saison",
+        },
+      ],
+      action: { label: "Ouvrir la démo", href: "/projets/garden/demo/" },
+      looks: [
+        {
+          name: "Le match",
+          caption:
+            "La fiche d'un match en trois games : les rosters, puis le tableau de chaque game, kills, gold et dégâts, joueur par joueur.",
+          video: "/projets/garden/match.webm",
+          poster: "/projets/garden/match.webp",
+          width: 960,
+          height: 600,
+          alt: "Dans Garden, la fiche du match Astral Wolves contre Crimson Nova, gagné 2 à 1 : les rosters, puis le tableau des games 1, 2 et 3.",
+        },
+        {
+          name: "Le classement",
+          caption:
+            "Le classement du split, avec bilans, maps et points, puis le calendrier des matchs de la saison.",
+          video: "/projets/garden/classement.webm",
+          poster: "/projets/garden/classement.webp",
+          width: 960,
+          height: 600,
+          alt: "Dans Garden, le classement du split Spring 2026 et ses cinq équipes fictives, puis la page des matchs.",
+        },
+        {
+          name: "Les stats",
+          caption:
+            "Les statistiques de la saison, calculées depuis les drafts et les replays : le tableau des joueurs, filtré rôle par rôle.",
+          video: "/projets/garden/stats.webm",
+          poster: "/projets/garden/stats.webp",
+          width: 960,
+          height: 600,
+          alt: "Dans Garden, la page des statistiques : le tableau des joueurs de la saison, filtré sur le rôle mid, puis jungle, puis tous les rôles.",
+        },
+      ],
+      data: "Session réelle filmée en local · ligue fictive",
+      care: [
+        {
+          title: "La cote, game après game",
+          detail:
+            "Chaque game donne au joueur une note sur 100, tirée de son replay et pondérée selon son rôle. Sa valeur marchande bouge ensuite sous quatre forces (ancrage, élan, régularité, garde-fou), toujours entre 10 et 150 M.",
+        },
+        {
+          title: "Un draft au format pro",
+          detail:
+            "La séquence compétitive en 20 étapes, bans et picks en deux phases comme en LCK et en LEC, à 30 secondes par étape. Un serveur Socket.io dédié tient l'état dans Redis et l'écrit de façon atomique.",
+        },
+        {
+          title: "Des replays hors de Vercel",
+          detail:
+            "Un replay .rofl dépasse la limite de 4,5 Mo des fonctions Vercel : le navigateur l'envoie directement au microservice Python, avec un ticket signé HMAC-SHA256 valable 5 minutes.",
+        },
+        {
+          title: "Deux bases, deux usages",
+          detail:
+            "PostgreSQL et Prisma, 28 modèles, pour la ligue officielle ; MongoDB pour les customs du serveur Discord : saison 2, ELO, tiers, MVP et ACE.",
+        },
+        {
+          title: "Une API typée",
+          detail:
+            "18 routers tRPC et 134 procédures, 70 lectures et 64 écritures, typées du serveur jusqu'au composant.",
+        },
+        {
+          title: "Testé là où ça compte",
+          detail:
+            "288 tests sur 16 fichiers : le moteur de draft (44), la note et la valeur des joueurs, les transferts, les contrats et les cotes des paris.",
+        },
+      ],
+    },
+    {
+      project: "tcgarden",
+      description:
+        "TCGarden, le jeu de cartes à collectionner du serveur Discord Garden : boosters, herbier, Nuit blanche. Sessions réelles filmées avec des cartes fictives.",
+      cta: "Ouvrir le sachet",
+      screen: {
+        kind: "telephone",
+        video: "/projets/tcgarden/ouverture.webm",
+        poster: "/projets/tcgarden/ouverture.webp",
+        width: 600,
+        height: 1298,
+        alt: "Ouverture d'un booster doré sur téléphone : le sachet se déchire du doigt, puis cinq cartes fictives se retournent, de la peu commune à la mythique.",
+      },
+      sticker: {
+        title: "Échantillon",
+        note: "Cartes fictives, session filmée en local.",
+      },
+      sample: "Cartes fictives",
+      // Le fait d'usage daté d'abord ; le public n'est pas un usage, il le cadre.
+      proof: [
+        {
+          label: "Appels serveur",
+          value: "1,16 M",
+          detail: "en novembre 2026, sur l'hébergement du jeu",
+        },
+        {
+          label: "Réservé à",
+          value: "~220",
+          // Relevé dans le PRODUCT.md de TCGarden, écrit le 2026-11-08 (« environ 220 »).
+          detail: "membres du serveur Discord Garden en novembre 2026, seuls admis à jouer",
+        },
+      ],
+      action: { label: "Voir les looks", href: "#looks" },
+      looks: [
+        {
+          name: "L'herbier",
+          caption:
+            "La collection et ses filtres, puis la fiche d'une carte dorée : son reflet holographique suit le pointeur.",
+          video: "/projets/tcgarden/herbier.webm",
+          poster: "/projets/tcgarden/herbier.webp",
+          width: 560,
+          height: 1212,
+          alt: "Sur téléphone, la collection de cartes fictives défile, puis la fiche de la carte dorée Vieux Chêne s'ouvre et son reflet holographique bouge.",
+        },
+        {
+          name: "Nuit blanche",
+          caption:
+            "Le rogue-lite qui se joue avec ses propres cartes : on garde une bénédiction, on ouvre une porte, puis l'équipe se bat seule contre les vagues d'ombres.",
+          video: "/projets/tcgarden/nuit-blanche.webm",
+          poster: "/projets/tcgarden/nuit-blanche.webp",
+          width: 560,
+          height: 1212,
+          alt: "Une partie de Nuit blanche sur téléphone : choix d'une bénédiction, choix de la porte Combat, puis la vague se joue seule jusqu'à « Vague gagnée ».",
+        },
+        {
+          name: "La graine du jour",
+          caption:
+            "Le mini-jeu quotidien : la graine s'ouvre, les Éclats tombent et la série du jour commence.",
+          video: "/projets/tcgarden/graine.webm",
+          poster: "/projets/tcgarden/graine.webp",
+          width: 560,
+          height: 1212,
+          alt: "Sur la page Jeux, la graine surprise s'ouvre : vingt Éclats gagnés, un premier jour de série, et la mission du jour se coche.",
+        },
+      ],
+      data: "Session réelle filmée en local · cartes fictives",
     },
   ],
 

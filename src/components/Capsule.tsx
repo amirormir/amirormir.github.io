@@ -9,7 +9,7 @@ import Piece, { isLive } from "./Piece";
  * base partagée…). Puis chaque pièce en lookbook, et le hors-série à part.
  */
 export default function Capsule() {
-  const { work, projects } = content;
+  const { work, projects, vitrines } = content;
   const parId = new Map(projects.map((p) => [p.id, p]));
   const chaine = work.thread
     .map((id) => parId.get(id))
@@ -18,6 +18,7 @@ export default function Capsule() {
   const horsSerie = projects.filter((p) => p.horsSerie);
   const cible = (p: Project) =>
     p.connection ? parId.get(p.connection.to) : undefined;
+  const vitrine = (p: Project) => vitrines.find((v) => v.project === p.id);
 
   return (
     <section
@@ -39,6 +40,7 @@ export default function Capsule() {
             key={p.id}
             project={p}
             target={cible(p)}
+            vitrine={vitrine(p)}
             labels={work.labels}
             reverse={i % 2 === 1}
           />

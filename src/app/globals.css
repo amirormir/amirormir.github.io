@@ -1455,7 +1455,7 @@ code {
   display: block;
   width: 100%;
   height: auto;
-  filter: grayscale(1) contrast(1.08) brightness(0.9);
+  filter: grayscale(1) contrast(1.1);
   transition: filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @media (hover: hover) {
@@ -2016,6 +2016,679 @@ code {
 }
 .pied a.haut:hover {
   color: var(--color-carton);
+}
+
+/* ==========================================================================
+   VITRINES — la pièce de la capsule, une fois ouverte (/projets/…)
+   Le sachet est déchiré au pointillé et le produit en sort, filmé sur une
+   vraie session ; à côté, l'étiquette de la pièce et sa preuve d'usage.
+   ========================================================================== */
+
+/* La navigation d'une vitrine : le retour à la capsule porte sa flèche. */
+.nav a .icone {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: -0.2em;
+}
+.menu-liens a .icone {
+  align-self: center;
+  width: 0.55em;
+  height: 0.55em;
+}
+.piece-liens a[href^="/"]:hover .icone {
+  translate: 3px 0;
+}
+
+/* Au téléphone, un seul écran pour l'essentiel : le sachet, la preuve, l'action
+   juste dessous, puis l'étiquette (sans lien, l'ordre du clavier reste celui de
+   l'œil). Sur grand écran : le sachet sur 7 colonnes, l'étiquette, la preuve et
+   l'action centrées sur les 5 autres. */
+.vitrine {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  max-width: calc(1440px + 128px);
+  margin-inline: auto;
+  padding: 92px 16px 72px;
+}
+.vitrine-fiche {
+  display: contents;
+}
+.vitrine-preuve,
+.tag-vitrine {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.vitrine-preuve {
+  order: 1;
+}
+.vitrine-action {
+  order: 2;
+  justify-self: center;
+}
+.tag-vitrine {
+  order: 3;
+}
+@media (min-width: 640px) {
+  .vitrine {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .vitrine {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      "scene ."
+      "scene fiche"
+      "scene action"
+      "scene .";
+    column-gap: 64px;
+    row-gap: 24px;
+    min-height: 100svh;
+    padding: 120px 64px 48px;
+  }
+  .scene {
+    grid-area: scene;
+    align-self: center;
+  }
+  .vitrine-fiche {
+    grid-area: fiche;
+    display: grid;
+    gap: 24px;
+    width: 100%;
+    max-width: 480px;
+  }
+  .vitrine-preuve,
+  .tag-vitrine {
+    order: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .vitrine-action {
+    grid-area: action;
+    order: 0;
+    justify-self: start;
+  }
+}
+/* La scène : une grille de 600 de large (--u), à la hauteur de l'écran. */
+.scene {
+  container-type: inline-size;
+  width: min(100%, 560px, calc(43svh * 600 / var(--h)));
+  margin-inline: auto;
+}
+.scene[data-ecran="telephone"] {
+  --h: 760;
+  --ex: 144;
+  --ew: 318;
+}
+.scene[data-ecran="navigateur"] {
+  --h: 572;
+  --ex: 36;
+  --ew: 452;
+}
+@media (min-width: 1024px) {
+  .scene {
+    width: min(100%, calc((100svh - 176px) * 600 / var(--h)));
+  }
+}
+.sachet-ouvert {
+  --u: calc(100cqw / 600);
+  position: relative;
+  aspect-ratio: 600 / var(--h);
+  rotate: -2.5deg;
+}
+.ouvert-dos {
+  z-index: 0;
+}
+/* La face passe devant l'écran sans lui voler le survol. */
+.ouvert-face {
+  z-index: 2;
+  pointer-events: none;
+}
+.sachet-trace .sachet-fond {
+  fill: #0f0f0f;
+  stroke: var(--color-graphite);
+}
+.ouvert-print {
+  font-size: 128px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  fill: #1f1f1e;
+  user-select: none;
+}
+.sachet-ouvert > .ecran {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(var(--ex) * var(--u));
+  width: calc(var(--ew) * var(--u));
+  rotate: 1.5deg;
+}
+/* Sur un petit sachet, l'autocollant garde la largeur de son mot. */
+.ouvert-sticker {
+  z-index: 3;
+  left: calc(34 * var(--u));
+  right: auto;
+  bottom: calc(58 * var(--u));
+  width: max(150px, calc(236 * var(--u)));
+  padding: max(10px, calc(14 * var(--u))) max(12px, calc(16 * var(--u)))
+    max(12px, calc(16 * var(--u)));
+  rotate: 3.5deg;
+}
+.ouvert-sticker b {
+  font-size: max(20px, calc(40 * var(--u)));
+}
+.ouvert-sticker p {
+  margin-top: 8px;
+  font-size: max(12px, calc(14 * var(--u)));
+  line-height: 1.4;
+}
+.sachet-ouvert > .ecran-bouton {
+  position: absolute;
+  z-index: 3;
+  right: calc(26 * var(--u));
+  bottom: calc(64 * var(--u));
+}
+/* Sur un petit sachet, le bouton ne montre que son pictogramme ; son nom reste
+   lu par les lecteurs d'écran. */
+@container (max-width: 330px) {
+  .sachet-ouvert > .ecran-bouton {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  .sachet-ouvert > .ecran-bouton .ecran-bouton-texte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* L'écran filmé : en gris au repos, en couleur quand on le regarde. */
+.ecran {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+}
+.ecran-barre {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 10px;
+  background: var(--color-tisse);
+  border-bottom: 1px solid #262626;
+}
+.ecran-barre span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 10px;
+  background: var(--color-noir);
+  border: 1px solid #262626;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-chine);
+}
+.ecran-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-noir);
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+  transition: filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .ecran:hover .ecran-video {
+    filter: none;
+  }
+}
+/* L'écran du sachet, sujet du premier écran, est regardé dès l'arrivée. */
+.sachet-ouvert .ecran-video,
+.ecran.is-vu .ecran-video {
+  filter: none;
+}
+.ecran-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-carton);
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.ecran-bouton:hover {
+  color: var(--color-blanc);
+  border-color: var(--color-graphite);
+}
+.ecran-bouton .icone {
+  font-size: 16px;
+}
+
+/* L'étiquette de la pièce, en plus grand que dans la capsule. */
+.tag-vitrine {
+  padding: 56px 32px 30px;
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%, 0 28px);
+}
+@media (min-width: 1024px) {
+  .tag-vitrine {
+    rotate: 1.5deg;
+  }
+}
+.tag-vitrine .oeillet {
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  background: radial-gradient(
+    circle,
+    var(--color-noir) 0 5px,
+    #9c9c98 6px 8px,
+    #d8d8d4 9px 10px,
+    #77776f 11px 12px
+  );
+}
+.vitrine-nom {
+  font-size: clamp(3.75rem, 6.4vw, 5.75rem);
+}
+.tag-vitrine .relie {
+  display: block;
+}
+
+/* La preuve : une étiquette de suivi tissée, deux faits datés côte à côte. */
+.suivi {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 18px 20px 18px 34px;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+}
+.suivi::before {
+  content: "";
+  position: absolute;
+  inset: 4px 4px 4px 15px;
+  border: 1px dashed #3b3b3a;
+  pointer-events: none;
+}
+.suivi::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 9px;
+  background: #0f0f0f;
+  border-right: 1px solid #262626;
+}
+.suivi > div:first-child {
+  padding-right: 18px;
+}
+.suivi > div + div {
+  padding-left: 18px;
+  border-left: 1px solid #262626;
+}
+.suivi dt {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+.suivi dd {
+  margin-top: 10px;
+}
+.suivi dd b {
+  display: block;
+  font-size: clamp(2.5rem, 3.6vw, 3.5rem);
+  line-height: 0.9;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  color: var(--color-carton);
+}
+.suivi dd span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: #c9c9c5;
+}
+
+@media (max-width: 1023.98px) {
+  .tag-vitrine {
+    padding-top: 46px;
+  }
+  .tag-vitrine .oeillet {
+    top: 12px;
+  }
+  .suivi {
+    padding-block: 14px;
+  }
+}
+
+/* Écran d'ordinateur bas (1366 × 768, 1280 × 720) : l'étiquette se resserre
+   pour que l'action reste dans le premier écran. */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .vitrine {
+    padding-top: 100px;
+    row-gap: 18px;
+  }
+  .vitrine-fiche {
+    gap: 18px;
+  }
+  .tag-vitrine {
+    padding: 44px 28px 22px;
+  }
+  .tag-vitrine .oeillet {
+    top: 12px;
+  }
+  .vitrine-nom {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+  }
+  .tag-vitrine .piece-tagline {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .tag-vitrine .piece-soin {
+    margin-top: 16px;
+    padding-top: 10px;
+    gap: 6px;
+  }
+  .suivi {
+    padding-block: 12px;
+  }
+  .suivi dd b {
+    font-size: 2.5rem;
+  }
+}
+
+/* Les looks : un moment du produit par rangée, en lookbook alterné. */
+.look {
+  display: grid;
+  gap: 28px;
+  padding-top: clamp(72px, 9vw, 136px);
+}
+@media (min-width: 1024px) {
+  .look {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 64px;
+  }
+  .look[data-sens="inverse"],
+  .look[data-ecran="navigateur"] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .look[data-ecran="navigateur"][data-sens="inverse"] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .look[data-sens="inverse"] .look-media {
+    order: 2;
+  }
+}
+.look-media {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.look[data-ecran="telephone"] .ecran {
+  width: min(100%, 340px);
+}
+.look[data-ecran="navigateur"] .ecran {
+  width: 100%;
+}
+.look-nom {
+  font-size: clamp(3rem, 6.2vw, 5.75rem);
+  line-height: 0.86;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.look-legende {
+  margin-top: 20px;
+  max-width: 42ch;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.look-donnees {
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+
+/* Comment c'est cousu : l'étiquette d'entretien, dépliée. */
+.cousu-intro {
+  margin-top: 28px;
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.cousu-intro p + p {
+  margin-top: 0.8em;
+}
+.cousu {
+  position: relative;
+  display: grid;
+  gap: 40px;
+  margin-top: clamp(40px, 6vw, 72px);
+  padding: clamp(28px, 4vw, 52px) clamp(20px, 3.5vw, 48px) clamp(28px, 4vw, 52px)
+    calc(clamp(20px, 3.5vw, 48px) + 16px);
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+}
+.cousu::before {
+  content: "";
+  position: absolute;
+  inset: 6px 6px 6px 22px;
+  border: 1px dashed #3b3b3a;
+  pointer-events: none;
+}
+.cousu::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  background: #0f0f0f;
+  border-right: 1px solid #262626;
+}
+@media (min-width: 1024px) {
+  .cousu {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 56px;
+  }
+}
+.cousu-titre {
+  font-size: 12px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 110;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+.cousu-titre ~ .cousu-titre {
+  margin-top: 36px;
+}
+/* La composition garde la casse des outils (tRPC, pnpm, Next.js). */
+.cousu-composition {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+.cousu-interfaces {
+  margin-top: 12px;
+  display: grid;
+  gap: 16px;
+}
+.cousu-interfaces p:first-child {
+  font-size: 15px;
+  font-weight: 750;
+}
+.cousu-interfaces p + p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: #c9c9c5;
+}
+.cousu-interfaces a {
+  text-decoration: underline;
+}
+.cousu .piece-liens {
+  margin-top: 8px;
+}
+.coutures {
+  display: grid;
+  column-gap: 40px;
+}
+@media (min-width: 720px) {
+  .coutures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.coutures > div {
+  padding-block: 18px 20px;
+  border-top: 1px solid #262626;
+}
+.coutures dt {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.coutures dd {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: #c9c9c5;
+}
+
+/* La suite : l'autre pièce, et le chemin du retour. */
+.suite {
+  padding: clamp(80px, 10vw, 152px) 16px 0;
+}
+@media (min-width: 640px) {
+  .suite {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .suite {
+    padding-inline: 64px;
+  }
+}
+.suite-contenu {
+  display: grid;
+  gap: 48px;
+  align-items: end;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .suite-contenu {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+  }
+}
+.suite-piece {
+  display: block;
+  max-width: 480px;
+  text-decoration: none;
+}
+.suite-piece .tag-piece,
+.suite-nom,
+.suite-piece .piece-tagline {
+  display: block;
+}
+.suite-nom {
+  margin-top: 12px;
+  font-size: clamp(3rem, 5.4vw, 4.75rem);
+}
+.suite-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 2px solid var(--color-noir);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.suite-action .icone {
+  font-size: 18px;
+  transition: translate 0.3s ease;
+}
+.suite-piece:hover .suite-action {
+  text-decoration: underline;
+}
+.suite-piece:hover .suite-action .icone {
+  translate: 4px 0;
+}
+.suite-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  justify-self: start;
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: 0.9;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-carton);
+  transition: color 0.25s ease;
+}
+.suite-retour .icone {
+  width: 0.55em;
+  height: 0.55em;
+  transition: translate 0.3s ease;
+}
+.suite-retour:hover {
+  color: var(--color-blanc);
+}
+.suite-retour:hover .icone {
+  translate: -6px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecran-video,
+  .ecran-bouton,
+  .suite-action .icone,
+  .suite-retour,
+  .suite-retour .icone {
+    transition: none;
+  }
 }
 
 /* ==========================================================================

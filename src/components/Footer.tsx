@@ -3,7 +3,7 @@ import { insecable } from "@/lib/typo";
 import Icon from "./Icon";
 
 /** Pied de page — l'étiquette tissée cousue au bas du vêtement. */
-export default function Footer() {
+export default function Footer({ haut = "#drop" }: { haut?: string }) {
   const { footer, identity, site, ui } = content;
 
   return (
@@ -14,7 +14,7 @@ export default function Footer() {
           {insecable(`${footer.note} · © ${site.year}`)}
         </small>
       </p>
-      <a className="haut" href="#drop">
+      <a className="haut" href={haut}>
         {ui.top}
         <Icon name="fleche-haut" />
       </a>

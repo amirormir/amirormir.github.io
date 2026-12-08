@@ -1,9 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Availability, NavItem } from "@/data/content";
+import type { Availability } from "@/data/content";
 import { insecable } from "@/lib/typo";
 import Icon from "./Icon";
+
+/** Une entrée de navigation : une ancre de la page ou une autre page. */
+export interface MenuLien {
+  id: string;
+  label: string;
+  href: string;
+  /** Repère affiché devant le libellé, ex. "01". */
+  index?: string;
+  /** Ancre suivie par la section courante (accueil). */
+  ancre?: boolean;
+  /** La page où l'on se trouve. */
+  courant?: boolean;
+  /** Le chemin du retour, précédé d'une flèche. */
+  retour?: boolean;
+}
 
 /**
  * Menu — la navigation au téléphone : un panneau plein écran, ouvert par
@@ -11,13 +26,13 @@ import Icon from "./Icon";
  * dans le panneau tant qu'il est ouvert.
  */
 export default function Menu({
-  nav,
+  liens,
   labels,
   cv,
   name,
   origin,
 }: {
-  nav: NavItem[];
+  liens: MenuLien[];
   labels: { menu: string; close: string; mainNav: string };
   cv: Availability["cv"];
   name: string;
@@ -120,11 +135,17 @@ export default function Menu({
 
         <nav aria-label={labels.mainNav}>
           <ul className="menu-liens">
-            {nav.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`} data-nav={item.id} onClick={versLien}>
-                  <span className="idx">{item.index}</span>
-                  {item.label}
+            {liens.map((lien) => (
+              <li key={lien.id}>
+                <a
+                  href={lien.href}
+                  data-nav={lien.ancre ? lien.id : undefined}
+                  aria-current={lien.courant ? "page" : undefined}
+                  onClick={versLien}
+                >
+                  {lien.index && <span className="idx">{lien.index}</span>}
+                  {lien.retour && <Icon name="fleche-gauche" />}
+                  {lien.label}
                 </a>
               </li>
             ))}
