@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T05:13:30.767Z",
+  "title": "Design System: Le Drop — IRADI Amir",
+  "extensions": {
+    "colorMeta": {
+      "blanc": {
+        "role": "primary",
+        "displayName": "Blanc de production",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "chine": {
+        "role": "secondary",
+        "displayName": "Gris chiné",
+        "canonical": "#8a8a87",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeee"
+        ]
+      },
+      "noir": {
+        "role": "neutral",
+        "displayName": "Noir textile",
+        "canonical": "#0b0b0b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "tisse": {
+        "role": "neutral",
+        "displayName": "Noir tissé",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "carton": {
+        "role": "neutral",
+        "displayName": "Carton d'étiquette",
+        "canonical": "#efefec",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "trame": {
+        "role": "neutral",
+        "displayName": "Trame",
+        "canonical": "#2a2a29",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#4a4a47",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#42423f",
+          "#61615e",
+          "#82827f",
+          "#a5a5a2",
+          "#c9c9c7",
+          "#eeeeee"
+        ]
+      },
+      "lisiere": {
+        "role": "neutral",
+        "displayName": "Lisière",
+        "canonical": "#262626",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "surpiqure": {
+        "role": "neutral",
+        "displayName": "Surpiqûre",
+        "canonical": "#3b3b3a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "impression-noir": {
+        "role": "neutral",
+        "displayName": "Impression ton sur ton (noir)",
+        "canonical": "#151515",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "impression-tisse": {
+        "role": "neutral",
+        "displayName": "Impression ton sur ton (tissé)",
+        "canonical": "#1f1f1e",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titres de section en capitales, condensé noir (wdth 62), en blanc. En page : clamp(3.5rem, 10.5vw, 8.5rem) ; le frontmatter garde le plafond. Même voix pour le nom de l'étiquette (7.375 u), les titres de collab (clamp(3rem, 9vw, 8rem)), le titre de contact (clamp(4rem, 15vw, 13rem)) et les liens du menu mobile."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nom d'une pièce sur son étiquette. En page : clamp(3rem, 6.2vw, 5.75rem). « Hors-série » prend cette voix en gris chiné : clamp(2.5rem, 6vw, 4.5rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Noms en liste (index de la capsule, collab du hero) : 850, wdth 72, capitales. Les valeurs de contact montent à clamp(1.5rem, 4.4vw, 3.25rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant en carton sur le noir, paragraphes en text-wrap: pretty."
+      },
+      "body-lead": {
+        "displayName": "Body lead",
+        "purpose": "Introductions de section : clamp(1.0625rem, 1.35vw, 1.25rem) sur 58ch au plus ; résumés de collab en 18px sur 52ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "L'impression du carton et des coutures : métadonnées, légendes, sommaires, en capitales espacées. Famille de 11 à 13px, 600 à 800, 0.12 à 0.28em ; jamais sous 11px."
+      },
+      "label-bouton": {
+        "displayName": "Label bouton",
+        "purpose": "Libellé des boutons plein et contour : 13px, 800, 0.18em, capitales."
+      },
+      "label-tissee": {
+        "displayName": "Label tissé",
+        "purpose": "Le nom sur l'étiquette tissée : 15px au bureau, 13px au téléphone, 800, wdth 112, 0.28em, capitales."
+      }
+    },
+    "shadows": [
+      {
+        "name": "etiquette-pendue",
+        "value": "filter: drop-shadow(0 1.75em 2.25em rgb(0 0 0 / 0.55))",
+        "purpose": "Sous l'étiquette suspendue du hero, en em de --u (28px 36px à u = 16). Ombre physique d'un objet qui pend."
+      },
+      {
+        "name": "autocollant",
+        "value": "box-shadow: 0 10px 24px rgb(0 0 0 / 0.45)",
+        "purpose": "Sous l'autocollant « Scellé » posé de travers sur le sachet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ressort-etiquette",
+        "value": "ressort amorti : raideur 34, amortissement 2.1, repos -3.5deg (requestAnimationFrame)",
+        "purpose": "Le seul moment écrit : l'étiquette pend, se balance, réagit au pointeur (±28 au plus) et au défilement (±6). Absent sous prefers-reduced-motion."
+      },
+      {
+        "name": "retournement",
+        "value": "transform 0.9s cubic-bezier(0.2, 0.75, 0.25, 1)",
+        "purpose": "rotateY(180deg) de l'étiquette ; l'icône Retourner tourne en 0.6s sur la même courbe. Instantané sous prefers-reduced-motion."
+      },
+      {
+        "name": "ease-detache",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Les gestes de matière : souche qui se détache (0.5s), mini-étiquette (0.4s), captures qui prennent leur couleur (0.8s), + de l'étiquette d'entretien (0.4s), hauteur du details (0.5s), lignes de contact (0.35s)."
+      },
+      {
+        "name": "transition-etat",
+        "value": "ease, 0.25s à 0.4s",
+        "purpose": "Changements de couleur : navigation 0.25s, boutons 0.3s, prochaine collab 0.35s, en-tête 0.4s."
+      },
+      {
+        "name": "fil",
+        "value": "GSAP expo.out : traits 1.2s décalés de 0.22s, libellés 0.8s décalés de 0.11s depuis opacity 0 et 8px, à partir de 0.35s",
+        "purpose": "Les cordons de la capsule se tracent une fois, quand le portant entre à 72 % de l'écran. Déjà tracés sous prefers-reduced-motion."
+      },
+      {
+        "name": "defilement",
+        "value": "Lenis : duration 1.1, easing min(1, 1.001 - 2^(-10t))",
+        "purpose": "Défilement doux branché sur le ticker GSAP ; défilement natif sous prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "patron-reduit",
+        "value": "max-width: 559px"
+      },
+      {
+        "name": "tablette",
+        "value": "640px"
+      },
+      {
+        "name": "contact-colonnes",
+        "value": "768px"
+      },
+      {
+        "name": "bureau",
+        "value": "1024px"
+      },
+      {
+        "name": "portant-horizontal",
+        "value": "1200px"
+      },
+      {
+        "name": "hero-compose",
+        "value": "1280px"
+      },
+      {
+        "name": "ecran-bas",
+        "value": "min-width: 1024px and max-height: 760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton plein",
+      "kind": "button",
+      "refersTo": "bouton-plein",
+      "description": "L'action pleine : carton et encre noire, qui passe au blanc au survol (« On en parle », le CV au contact et au pied du menu).",
+      "html": "<div class='ds-bp-fond'><a class='ds-bouton-plein' href='#contact'>On en parle<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M4 12h15M12.5 5.5 19 12l-6.5 6.5'/></svg></a></div>",
+      "css": ".ds-bp-fond{padding:32px;background:var(--color-noir,#0b0b0b)} .ds-bouton-plein{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border:1px solid var(--color-carton,#efefec);background:var(--color-carton,#efefec);color:var(--color-noir,#0b0b0b);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif);font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background-color .3s ease,color .3s ease} .ds-bouton-plein svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square} .ds-bouton-plein:hover{background:var(--color-blanc,#fff);border-color:var(--color-blanc,#fff)} .ds-bouton-plein:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:4px}"
+    },
+    {
+      "name": "Bouton contour",
+      "kind": "button",
+      "refersTo": "bouton",
+      "description": "L'action secondaire : bord et libellé blancs sur le tissu ; le bouton se remplit de blanc au survol.",
+      "html": "<div class='ds-bc-fond'><a class='ds-bouton-contour' href='/CV_Amir_IRADI.pdf' download>Télécharger le CV<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M12 4v15M5.5 12.5 12 19l6.5-6.5'/></svg></a></div>",
+      "css": ".ds-bc-fond{padding:32px;background:var(--color-noir,#0b0b0b)} .ds-bouton-contour{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border:1px solid var(--color-blanc,#fff);background:transparent;color:var(--color-blanc,#fff);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif);font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background-color .3s ease,color .3s ease} .ds-bouton-contour svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square} .ds-bouton-contour:hover{background:var(--color-blanc,#fff);color:var(--color-noir,#0b0b0b)} .ds-bouton-contour:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:4px}"
+    },
+    {
+      "name": "Bouton Menu",
+      "kind": "button",
+      "refersTo": "menu-bouton",
+      "description": "Au téléphone : une étiquette tissée de 44px qui ouvre le panneau de navigation plein écran. Pas d'état de survol propre.",
+      "html": "<div class='ds-mb-fond'><button type='button' class='ds-menu-bouton' aria-expanded='false'>Menu<span class='ds-menu-barres' aria-hidden='true'><span></span><span></span><span></span></span></button></div>",
+      "css": ".ds-mb-fond{padding:24px;background:var(--color-noir,#0b0b0b)} .ds-menu-bouton{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--color-tisse,#141414);border:1px solid #262626;font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif);font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--color-carton,#efefec);cursor:pointer} .ds-menu-barres{display:grid;gap:4px;width:16px} .ds-menu-barres span{height:1.5px;background:currentColor} .ds-menu-bouton:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:4px}"
+    },
+    {
+      "name": "Étiquette tissée",
+      "kind": "custom",
+      "refersTo": "tissee",
+      "description": "Le logo cousu en haut à gauche et au pied de page : tissé, lisière de 1px, surpiqûre pointillée, repli sur le bord gauche.",
+      "html": "<div class='ds-ti-fond'><a class='ds-tissee' href='#drop'><b>IRADI Amir</b><small>Montpellier&nbsp;· 34</small></a></div>",
+      "css": ".ds-ti-fond{padding:24px;background:var(--color-noir,#0b0b0b)} .ds-tissee{position:relative;display:inline-flex;flex-direction:column;gap:3px;padding:11px 22px 10px 28px;background:var(--color-tisse,#141414);border:1px solid #262626;color:var(--color-carton,#efefec);text-decoration:none;font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif)} .ds-tissee::before{content:'';position:absolute;inset:4px 4px 4px 11px;border:1px dashed #3b3b3a;pointer-events:none} .ds-tissee::after{content:'';position:absolute;inset:0 auto 0 0;width:7px;background:#0f0f0f;border-right:1px solid #262626} .ds-tissee b{font-size:15px;font-weight:800;font-variation-settings:'wdth' 112;letter-spacing:.28em;line-height:1.1;text-transform:uppercase} .ds-tissee small{font-size:11px;font-weight:600;letter-spacing:.28em;line-height:1.2;text-transform:uppercase;color:var(--color-chine,#8a8a87)} .ds-tissee:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:4px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-lien",
+      "description": "Les liens de l'en-tête au bureau : chiné au repos, carton au survol, blanc souligné pour la section courante (aria-current).",
+      "html": "<div class='ds-nav-fond'><nav class='ds-nav' aria-label='Navigation principale'><a href='#drop' aria-current='location'>Le drop</a><a href='#capsule'>La capsule</a><a href='#collabs'>Les collabs</a><a href='#contact'>Contact</a></nav></div>",
+      "css": ".ds-nav-fond{padding:16px 32px;background:var(--color-noir,#0b0b0b)} .ds-nav{display:flex;flex-wrap:wrap;gap:0 36px;font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif)} .ds-nav a{display:block;padding-block:8px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--color-chine,#8a8a87);transition:color .25s ease} .ds-nav a:hover{color:var(--color-carton,#efefec)} .ds-nav a[aria-current]{color:var(--color-blanc,#fff);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px} .ds-nav a:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:4px}"
+    },
+    {
+      "name": "Étiquette de pièce",
+      "kind": "card",
+      "refersTo": "tag-piece-live",
+      "description": "Une pièce de la capsule : carton blanc si elle tourne en production, gris chiné sinon ; coins hauts coupés, œillet, nom en Headline, composition et statut en liste. Le statut n'est jamais un badge. Dans l'aperçu, le nom est réduit à 56px et le logo de la pièce est omis.",
+      "html": "<div class='ds-tag-fond'><article class='ds-tag' data-live='false'><span class='ds-tag-oeillet' aria-hidden='true'></span><h3 class='ds-tag-nom'>Garden</h3><p class='ds-tag-ligne'><span>01</span><span>Projet phare&nbsp;· 2023&nbsp;—&nbsp;aujourd'hui</span></p><p class='ds-tag-accroche'>Un Transfermarkt pour une ligue amateur League of Legends&nbsp;: l'écosystème complet.</p><dl class='ds-tag-soin'><div><dt>Composition</dt><dd>Turborepo&nbsp;· pnpm&nbsp;· Next.js&nbsp;15&nbsp;· TypeScript&nbsp;· tRPC&nbsp;11&nbsp;· Prisma&nbsp;· PostgreSQL&nbsp;· MongoDB&nbsp;· Auth.js&nbsp;·&nbsp;Discord&nbsp;· Redis&nbsp;·&nbsp;Upstash&nbsp;· Socket.io&nbsp;· Riot&nbsp;API&nbsp;· Cloudinary&nbsp;· Tailwind&nbsp;4</dd></div><div><dt>Statut</dt><dd>Hébergement en pause</dd></div></dl><a class='ds-tag-lien' href='https://github.com/Amirormir/thegardenTM' target='_blank' rel='noopener noreferrer'>GitHub<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8.5 7H17v8.5'/></svg></a></article><article class='ds-tag' data-live='false'><span class='ds-tag-oeillet' aria-hidden='true'></span><h3 class='ds-tag-nom'>BTS Tierlist</h3><p class='ds-tag-ligne'><span>HS</span><span>Side-project&nbsp;· 2026</span></p><p class='ds-tag-accroche'>Arirang&nbsp;: une SPA pour classer et noter en ligne les 14&nbsp;titres du nouvel album de BTS.</p><dl class='ds-tag-soin'><div><dt>Composition</dt><dd>React&nbsp;19&nbsp;· Vite&nbsp;8&nbsp;· Tailwind&nbsp;4&nbsp;· Framer&nbsp;Motion&nbsp;· @dnd-kit</dd></div><div><dt>Statut</dt><dd>Pour le fun</dd></div></dl><a class='ds-tag-lien' href='https://github.com/Amirormir/arirang' target='_blank' rel='noopener noreferrer'>GitHub<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8.5 7H17v8.5'/></svg></a></article></div>",
+      "css": ".ds-tag-fond{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;padding:32px;background:var(--color-noir,#0b0b0b)} .ds-tag{position:relative;padding:48px 28px 28px;color:var(--color-noir,#0b0b0b);background:var(--color-chine,#8a8a87);clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%,0 22px);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif)} .ds-tag[data-live='true']{background:var(--color-blanc,#fff)} .ds-tag-oeillet{position:absolute;left:50%;top:14px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle,var(--color-noir,#0b0b0b) 0 4px,#9c9c98 5px 7px,#77776f 8px 10px)} .ds-tag-nom{margin:0;font-size:56px;line-height:.84;font-weight:900;font-variation-settings:'wdth' 62;letter-spacing:-.01em;text-transform:uppercase;overflow-wrap:break-word} .ds-tag-ligne{display:flex;justify-content:space-between;gap:1em;margin:16px 0 0;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.2em;text-transform:uppercase} .ds-tag-accroche{margin:16px 0 0;max-width:34ch;font-size:18px;line-height:1.4;font-weight:600;text-wrap:pretty} .ds-tag-soin{display:grid;gap:10px;margin:22px 0 0;padding-top:14px;border-top:2px solid var(--color-noir,#0b0b0b);font-size:14px;line-height:1.45} .ds-tag-soin div{display:grid;grid-template-columns:112px 1fr;gap:12px} .ds-tag-soin dt{padding-top:2px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase} .ds-tag-soin dd{margin:0;text-wrap:pretty} .ds-tag-lien{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:20px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em} .ds-tag-lien svg{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;transition:translate .3s ease} .ds-tag-lien:hover svg{translate:2px -2px} .ds-tag-lien:focus-visible{outline:2px solid var(--color-noir,#0b0b0b);outline-offset:4px}"
+    },
+    {
+      "name": "Étiquette suspendue",
+      "kind": "custom",
+      "refersTo": "etiquette",
+      "description": "La signature : l'étiquette cartonnée du hero, figée à son angle de repos (-3,5°), avec sa souche CV qui se détache au survol. Le ressort et le retournement vivent dans HangTag.tsx ; ici u = 12px.",
+      "html": "<div class='ds-et-fond'><svg class='ds-et-cordon' viewBox='0 0 120 100' preserveAspectRatio='none' aria-hidden='true' focusable='false'><path d='M36 0C40 38 54 72 60 100' stroke='#d4d4cf'/><path d='M84 0C80 38 66 72 60 100' stroke='#b9b9b3'/></svg><div class='ds-et-pendule'><div class='ds-et-corps'><span class='ds-et-oeillet' aria-hidden='true'></span><p class='ds-et-nom'><span>IRADI</span> <span>Amir</span></p><p class='ds-et-role'>Développeur <span class='ds-et-insecable'>full-stack</span> <span class='ds-et-statut'>en alternance</span></p><div class='ds-et-filet' aria-hidden='true'></div><dl class='ds-et-entretien'><dt>Taille</dt><dd>24&nbsp;mois</dd><dt>Coupe</dt><dd>3&nbsp;sem. entreprise&nbsp;/ 1&nbsp;sem. école</dd><dt>École</dt><dd>Mastère IA, Dev &amp; Data&nbsp;· IPSSI</dd><dt>Composition</dt><dd>TypeScript&nbsp;· Next.js&nbsp;· Node&nbsp;· Python</dd><dt>Statut</dt><dd class='ds-et-fort'>Disponible immédiatement</dd></dl><div class='ds-et-pied'><div class='ds-et-code-barres'><svg viewBox='0 0 63 40' preserveAspectRatio='none' aria-hidden='true' focusable='false'><rect x='0' y='0' width='2' height='40'/><rect x='3' y='0' width='1' height='40'/><rect x='7' y='0' width='1' height='40'/><rect x='10' y='0' width='2' height='40'/><rect x='13' y='0' width='3' height='40'/><rect x='17' y='0' width='1' height='40'/><rect x='20' y='0' width='1' height='40'/><rect x='22' y='0' width='2' height='40'/><rect x='27' y='0' width='1' height='40'/><rect x='30' y='0' width='1' height='40'/><rect x='32' y='0' width='3' height='40'/><rect x='37' y='0' width='1' height='40'/><rect x='39' y='0' width='2' height='40'/><rect x='42' y='0' width='3' height='40'/><rect x='46' y='0' width='2' height='40'/><rect x='49' y='0' width='1' height='40'/><rect x='52' y='0' width='2' height='40'/><rect x='55' y='0' width='1' height='40'/><rect x='59' y='0' width='1' height='40'/><rect x='61' y='0' width='2' height='40'/></svg><small><span>Drop 2026</span><span>IA-0034</span><span>ALT-2026</span></small></div><button type='button' class='ds-et-retourner'>Voir le dos<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15'/></svg></button></div></div><a class='ds-et-souche' href='/CV_Amir_IRADI.pdf' download><b>Télécharger le CV<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M12 4v15M5.5 12.5 12 19l6.5-6.5'/></svg></b><small>Détacher ici&nbsp;· PDF</small></a></div></div>",
+      "css": ".ds-et-fond{--u:12px;position:relative;display:flex;justify-content:center;padding:0 16px 48px;background-color:var(--color-noir,#0b0b0b);background-image:repeating-linear-gradient(45deg,rgb(255 255 255 / .018) 0 1px,transparent 1px 3px);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif)} .ds-et-cordon{position:absolute;left:50%;top:0;width:120px;height:calc(var(--u) * 5.6875);margin-left:-60px;overflow:visible;pointer-events:none} .ds-et-cordon path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke} .ds-et-pendule{position:relative;width:calc(var(--u) * 24.5);margin-top:calc(var(--u) * 4);font-size:var(--u);transform:rotate(-3.5deg);transform-origin:50% 1.6875em;filter:drop-shadow(0 1.75em 2.25em rgb(0 0 0 / .55))} .ds-et-corps{position:relative;display:flex;flex-direction:column;min-height:34.375em;padding:3.875em 2.125em 1.75em;color:var(--color-noir,#0b0b0b);background:radial-gradient(120% 80% at 30% 10%,rgb(255 255 255 / .55),transparent 60%),linear-gradient(180deg,#f2f2ef,#e7e7e3);clip-path:polygon(2.125em 0,calc(100% - 2.125em) 0,100% 2.125em,100% 100%,0 100%,0 2.125em);-webkit-mask:radial-gradient(circle at 0 100%,#0000 .625em,#000 .65em),radial-gradient(circle at 100% 100%,#0000 .625em,#000 .65em);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 0 100%,#0000 .625em,#000 .65em),radial-gradient(circle at 100% 100%,#0000 .625em,#000 .65em);mask-composite:intersect} .ds-et-corps::after{content:'';position:absolute;left:.875em;right:.875em;bottom:.25em;border-top:2px dashed #9e9e98} .ds-et-oeillet{position:absolute;left:50%;top:.875em;width:1.625em;height:1.625em;margin-left:-.8125em;border-radius:50%;background:radial-gradient(circle,var(--color-noir,#0b0b0b) 0 .375em,#9c9c98 .4375em .5625em,#d8d8d4 .625em .6875em,#77776f .75em .8125em)} .ds-et-nom{margin:.15em 0 0;font-size:7.375em;line-height:.82;font-weight:900;font-variation-settings:'wdth' 62;letter-spacing:-.02em;text-transform:uppercase} .ds-et-nom span{display:block} .ds-et-role{margin:1em 0 0;font-size:max(12px,.875em);line-height:1.2;font-weight:750;font-variation-settings:'wdth' 100;letter-spacing:.16em;text-transform:uppercase} .ds-et-insecable{white-space:nowrap} .ds-et-statut{display:block} .ds-et-filet{height:.125em;margin:1.125em 0 .75em;background:var(--color-noir,#0b0b0b)} .ds-et-entretien{display:grid;grid-template-columns:minmax(max-content,calc(var(--u) * 7.25)) 1fr;row-gap:calc(var(--u) * .375);margin:0;font-size:max(11px,.71875em);line-height:1.15;letter-spacing:.03em;text-transform:uppercase} .ds-et-entretien dt{padding-right:.75em;font-weight:800;font-variation-settings:'wdth' 110} .ds-et-entretien dd{margin:0;font-weight:500;text-wrap:balance} .ds-et-entretien .ds-et-fort{font-weight:850} .ds-et-pied{margin-top:auto;padding-top:1em;display:flex;align-items:flex-end;gap:.875em} .ds-et-code-barres{flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;gap:.875em} .ds-et-code-barres svg{flex:0 1 11.875em;min-width:3.5em;height:2.625em;fill:currentColor} .ds-et-code-barres small{flex:none;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.14em;line-height:1.15;text-transform:uppercase} .ds-et-code-barres small span{display:block} .ds-et-retourner{flex:none;display:inline-flex;align-items:center;gap:.5em;min-height:44px;margin:0 -.25em -1em 0;padding:0 .25em;border:0;background:none;font:inherit;font-size:max(11px,.6875em);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--color-noir,#0b0b0b);cursor:pointer} .ds-et-retourner svg{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;transition:rotate .6s cubic-bezier(.2,.75,.25,1)} .ds-et-retourner:hover svg{rotate:180deg} .ds-et-retourner:focus-visible{outline:2px solid var(--color-noir,#0b0b0b);outline-offset:4px} .ds-et-souche{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.375em;height:6.375em;padding:0 2.125em;background:var(--color-noir,#0b0b0b);color:var(--color-blanc,#fff);text-decoration:none;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1);-webkit-mask:radial-gradient(circle at 0 0,#0000 .625em,#000 .65em),radial-gradient(circle at 100% 0,#0000 .625em,#000 .65em);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 0 0,#0000 .625em,#000 .65em),radial-gradient(circle at 100% 0,#0000 .625em,#000 .65em);mask-composite:intersect} .ds-et-souche b{display:flex;align-items:center;gap:.25em;white-space:nowrap;font-size:1.6875em;line-height:1;font-weight:900;font-variation-settings:'wdth' 92;letter-spacing:.02em;text-transform:uppercase} .ds-et-souche b svg{width:.7em;height:.7em;flex:none;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:square} .ds-et-souche small{font-size:max(11px,.6875em);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#a3a39e} .ds-et-souche:hover,.ds-et-souche:focus-visible{transform:translateY(.45em) rotate(1.4deg)} .ds-et-souche:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:-6px} @media (prefers-reduced-motion:reduce){.ds-et-souche,.ds-et-retourner svg{transition:none}}"
+    },
+    {
+      "name": "Étiquette d'entretien",
+      "kind": "custom",
+      "refersTo": "entretien-plie",
+      "description": "Sous chaque étiquette de pièce : un details tissé et surpiqué qui range la description et les points forts ; le + tourne de 45° et la hauteur s'ouvre en 0,5s. Extrait de Garden.",
+      "html": "<div class='ds-en-fond'><details class='ds-entretien' open><summary>Lire l'étiquette d'entretien<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M12 5v14M5 12h14'/></svg></summary><div class='ds-entretien-contenu'><p>Garden est une plateforme web qui traite une ligue amateur de League of Legends comme une vraie compétition&nbsp;: valeurs des joueurs, marché des transferts, classements, matchs, stats et un draft en temps réel. C'est le cœur de l'écosystème.</p><p>L'ensemble vit dans un monorepo Turborepo + pnpm&nbsp;: le site (apps/web), un serveur temps réel dédié au draft (apps/realtime), et des packages partagés (base de données, moteur de draft, types et config) réutilisés partout.</p><dl><div><dt>Architecture monorepo</dt><dd>apps/web (le site), apps/realtime (serveur Socket.io pour le draft&nbsp;: timer, état pick/ban, persistance Redis), packages/db (Prisma + seed), packages/draft-engine (logique de draft réutilisable), plus des packages de types et de config partagés.</dd></div><div><dt>Zone publique</dt><dd>Homepage, transfermarket (valeurs des joueurs, comparaison, fiches détaillées), league (classement, matchs, stats, rulebook, historique), draft, rank, news et customs.</dd></div></dl></div></details></div>",
+      "css": ".ds-en-fond{padding:24px;background:var(--color-noir,#0b0b0b)} .ds-entretien{position:relative;max-width:520px;background:var(--color-tisse,#141414);border:1px solid #262626;color:var(--color-carton,#efefec);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif)} .ds-entretien::before{content:'';position:absolute;inset:4px;border:1px dashed #3b3b3a;pointer-events:none} .ds-entretien summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:0 20px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;list-style:none;cursor:pointer;color:var(--color-carton,#efefec)} .ds-entretien summary::-webkit-details-marker{display:none} .ds-entretien summary:hover{color:var(--color-blanc,#fff)} .ds-entretien summary:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:-6px} .ds-entretien summary svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;transition:rotate .4s cubic-bezier(.2,.8,.2,1)} .ds-entretien[open] summary svg{rotate:45deg} .ds-entretien-contenu{padding:6px 20px 26px;font-size:15px;line-height:1.6} .ds-entretien-contenu p{margin:0} .ds-entretien-contenu>p+p{margin-top:.75em} .ds-entretien-contenu dl{display:grid;gap:16px;margin:22px 0 0} .ds-entretien-contenu dt{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--color-blanc,#fff)} .ds-entretien-contenu dd{margin:4px 0 0;color:#c9c9c5} @supports (interpolate-size:allow-keywords){.ds-entretien{interpolate-size:allow-keywords} .ds-entretien::details-content{height:0;overflow:clip;transition:height .5s cubic-bezier(.2,.8,.2,1),content-visibility .5s allow-discrete} .ds-entretien[open]::details-content{height:auto}} @media (prefers-reduced-motion:reduce){.ds-entretien summary svg{transition:none} .ds-entretien::details-content{transition:none}}"
+    },
+    {
+      "name": "Loi de couleur",
+      "kind": "custom",
+      "refersTo": "index-piece-live",
+      "description": "Les coins du hero : pièces en production en blanc, hors production en chiné (hors-série compris), dernière collab terminée en chiné, prochaine collab en contour vide qui se remplit au survol ou au focus.",
+      "html": "<div class='ds-loi'><nav class='ds-loi-index' aria-label='Pièces de la capsule'><ol><li><a href='#garden' data-live='false'><span class='ds-loi-idx'>01</span><span class='ds-loi-nom'>Garden</span></a></li><li><a href='#replay-service' data-live='false'><span class='ds-loi-idx'>02</span><span class='ds-loi-nom'>Replay-service</span></a></li><li><a href='#bot-discord' data-live='true'><span class='ds-loi-idx'>03</span><span class='ds-loi-nom'>Bot Discord</span></a></li><li><a href='#tcgarden' data-live='false'><span class='ds-loi-idx'>04</span><span class='ds-loi-nom'>TCGarden</span></a></li><li class='ds-loi-hs'><a href='#bts-tierlist' data-live='false'><span class='ds-loi-idx'>HS</span><span class='ds-loi-nom'>BTS Tierlist</span></a></li></ol><a class='ds-loi-legende' href='#capsule'>La capsule Garden<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M12 4v15M5.5 12.5 12 19l6.5-6.5'/></svg></a></nav><div class='ds-loi-collab' data-etat='archive'><p class='ds-loi-collab-nom'>IRADI <span aria-hidden='true'>×</span><span class='ds-loi-sr'>avec</span> Equans Ineo</p><p class='ds-loi-detail'>mai 2025&nbsp;—&nbsp;octobre 2026&nbsp;· Supervision IoT photovoltaïque</p><a class='ds-loi-prochaine' href='#contact'><span>Prochaine collab&nbsp;:</span> <span>la tienne<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M4 12h15M12.5 5.5 19 12l-6.5 6.5'/></svg></span></a></div></div>",
+      "css": ".ds-loi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px 48px;padding:32px;background:var(--color-noir,#0b0b0b);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif);font-size:16px} .ds-loi-index ol{display:grid;gap:.25em;margin:0;padding:0;list-style:none} .ds-loi-index li a{display:inline-flex;align-items:baseline;gap:1em;font-size:1.625em;line-height:1.05;font-weight:850;font-variation-settings:'wdth' 72;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;color:var(--color-blanc,#fff)} .ds-loi-index li a[data-live='false']{color:var(--color-chine,#8a8a87)} .ds-loi-index li a:hover .ds-loi-nom{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em} .ds-loi-index a:focus-visible,.ds-loi-prochaine:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:4px} .ds-loi-hs{margin-top:.5em} .ds-loi-legende{display:inline-flex;align-items:center;gap:.75em;margin-top:1.25em;padding-block:.5em;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--color-chine,#8a8a87)} .ds-loi-legende svg{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square} .ds-loi-legende:hover{color:var(--color-carton,#efefec)} .ds-loi-idx{width:1.9em;font-size:11px;font-weight:600;letter-spacing:.16em;font-variation-settings:'wdth' 100;font-variant-numeric:tabular-nums;color:var(--color-chine,#8a8a87)} .ds-loi-collab{max-width:20em;text-align:right} .ds-loi-collab-nom{margin:0;font-size:1.625em;line-height:1.05;font-weight:850;font-variation-settings:'wdth' 72;text-transform:uppercase;color:var(--color-blanc,#fff)} .ds-loi-collab[data-etat='archive'] .ds-loi-collab-nom{color:var(--color-chine,#8a8a87)} .ds-loi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .ds-loi-detail{margin:.5em 0 0;font-size:11px;font-weight:600;letter-spacing:.16em;line-height:1.6;text-transform:uppercase;color:var(--color-chine,#8a8a87)} .ds-loi-prochaine{display:inline-block;margin-top:.85em;padding-block:.1em;font-size:1.875em;line-height:1.05;font-weight:700;font-variation-settings:'wdth' 80;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;color:transparent;-webkit-text-stroke:1px var(--color-blanc,#fff);transition:color .35s ease} .ds-loi-prochaine>span{display:block} .ds-loi-prochaine svg{display:inline-block;width:1em;height:1em;margin-left:.3em;vertical-align:-.1em;fill:none;stroke:var(--color-blanc,#fff);stroke-width:1.5;stroke-linecap:square;transition:translate .35s ease} .ds-loi-prochaine:hover,.ds-loi-prochaine:focus-visible{color:var(--color-blanc,#fff)} .ds-loi-prochaine:hover svg{translate:.2em 0} @media (prefers-reduced-motion:reduce){.ds-loi-prochaine,.ds-loi-prochaine svg{transition:none}}"
+    },
+    {
+      "name": "Ligne de contact",
+      "kind": "custom",
+      "refersTo": "contact-lien",
+      "description": "Une grande ligne cliquable : libellé chiné, valeur blanche en Title, flèche ; au survol elle se remplit de carton, glisse de 16px et passe à l'encre noire.",
+      "html": "<div class='ds-ct-fond'><ul class='ds-contact'><li><a href='https://www.linkedin.com/in/amir-iradi-93343a296/' target='_blank' rel='noopener noreferrer'><span class='ds-contact-label'>LinkedIn</span><span class='ds-contact-valeur'>linkedin.com/in/amir-iradi</span><svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8.5 7H17v8.5'/></svg></a></li><li><a href='https://github.com/Amirormir' target='_blank' rel='noopener noreferrer'><span class='ds-contact-label'>GitHub</span><span class='ds-contact-valeur'>github.com/amirormir</span><svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8.5 7H17v8.5'/></svg></a></li></ul></div>",
+      "css": ".ds-ct-fond{padding:32px;background:var(--color-noir,#0b0b0b)} .ds-contact{margin:0;padding:0;list-style:none;border-top:1px solid var(--color-trame,#2a2a29);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif)} .ds-contact a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;padding:22px 0;border-bottom:1px solid var(--color-trame,#2a2a29);text-decoration:none;transition:background-color .35s ease,color .35s ease,padding .35s cubic-bezier(.2,.8,.2,1)} .ds-contact-label{grid-column:1;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--color-chine,#8a8a87)} .ds-contact-valeur{grid-column:1;font-size:clamp(1.5rem,4.4vw,3.25rem);line-height:1.05;font-weight:850;font-variation-settings:'wdth' 72;overflow-wrap:anywhere;color:var(--color-blanc,#fff)} .ds-contact svg{grid-column:2;grid-row:1 / span 2;width:clamp(22px,2.6vw,36px);height:clamp(22px,2.6vw,36px);fill:none;stroke:var(--color-blanc,#fff);stroke-width:1.5;stroke-linecap:square} .ds-contact a:hover{padding-inline:16px;background:var(--color-carton,#efefec)} .ds-contact a:hover .ds-contact-label,.ds-contact a:hover .ds-contact-valeur{color:var(--color-noir,#0b0b0b)} .ds-contact a:hover svg{stroke:var(--color-noir,#0b0b0b)} .ds-contact a:focus-visible{outline:2px solid var(--color-blanc,#fff);outline-offset:4px} @media (min-width:768px){.ds-contact a{grid-template-columns:140px 1fr auto;gap:24px} .ds-contact-valeur{grid-column:2} .ds-contact svg{grid-column:3;grid-row:1}} @media (prefers-reduced-motion:reduce){.ds-contact a{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le Drop",
+    "overview": "Le portfolio est mis en scène comme le drop d'une capsule streetwear. Amir est l'étiquette suspendue : un carton qui pend à son cordon au centre du premier écran, imprimé des faits de l'alternance comme une étiquette d'entretien, et dont la souche détachable est le CV. Les projets sont les pièces de la capsule, chacune étiquetée (composition, statut, entretien) et reliée aux autres par ses vraies interfaces ; les entreprises sont des collabs ; le contact est la prochaine collab, un emplacement encore vide. Tout le vocabulaire visuel vient de la confection et du merch de rap : étiquettes cartonnées à œillet et cordon, étiquettes tissées surpiquées, étiquettes d'entretien, codes-barres, perforations, sachet scellé.\n\nL'atmosphère tient dans les mots d'Amir : sombre, artistique, esthétique rappeur en noir, blanc et gris, minimaliste. Le fond est un noir textile tissé en sergé, les objets sont en carton ou en tissu, et la couleur n'existe que dans les captures des projets, révélée quand on les regarde. Une seule famille, Archivo, va du condensé noir des noms au large des étiquettes tissées. La densité est celle d'un lookbook : peu d'objets par écran, des titres immenses, et de petits libellés en capitales espacées qui jouent l'impression sur le carton.\n\nLe monde refuse le portfolio de développeur par défaut : la grille de cartes égales, les pastilles de technos, le dégradé néon sur noir. Un seul moment est écrit, l'étiquette qui se balance et se retourne ; le reste est visible d'emblée, et seuls les liens de la capsule se tracent au défilement.",
+    "keyCharacteristics": [
+      "Achromatique : noir textile, gris chiné, carton d'étiquette, blanc pur ; aucune couleur hors des captures.",
+      "Le statut se lit dans la matière : blanc pour ce qui tourne en production ou la collab en cours, gris chiné pour l'archive, contour vide pour la prochaine collab.",
+      "Une seule famille, Archivo, pilotée par son axe de largeur (wdth 62 à 115) et sa graisse (300 à 900).",
+      "Les composants sont des objets de confection : étiquette cartonnée, étiquette tissée, étiquette d'entretien, code-barres, sachet scellé.",
+      "Angles droits ; le carton a ses coins hauts coupés, seul l'œillet est rond.",
+      "Plat : la profondeur vient de la matière (sergé, ton sur ton, carton qui pend), pas des ombres.",
+      "Un seul moment écrit, l'étiquette suspendue, avec un chemin sans mouvement."
+    ],
+    "rules": [
+      {
+        "name": "The Production White Rule",
+        "body": "Le blanc pur marque seulement ce qui tourne en production ou la collab en cours ; le gris chiné marque l'archive et le secondaire ; la prochaine collab est un contour vide (`-webkit-text-stroke` blanc, remplissage transparent) qui ne se remplit qu'au survol ou au focus. La loi est portée par l'objet lui-même (le carton, l'encre du nom, le contour), jamais par un badge ou une pastille.",
+        "section": "colors"
+      },
+      {
+        "name": "The Color In Captures Rule",
+        "body": "La couleur n'existe que dans les captures des pièces : en niveaux de gris au repos, révélée quand on les regarde. Les logos s'impriment en noir sur le carton (niveaux de gris et `multiply`).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tone-on-Tone Rule",
+        "body": "Les impressions ton sur ton sont un décor de l'OWN-WORLD, un cran au-dessus de leur fond : « DROP 26 » en #151515 sur le noir du hero (1,08:1), « IRADI » en #151515 derrière le contact (1,08:1), « TCGarden » en #1f1f1e sur le sachet #141414 (1,12:1). Elles sont `aria-hidden` et répètent un texte lisible posé juste à côté (« Drop 2026 » sur l'étiquette, l'étiquette tissée IRADI AMIR toujours à l'écran, le nom de la pièce sur son étiquette). Le détecteur les signale toujours, en conseil pour « DROP 26 » et en avertissement pour « IRADI » : c'est un écart accepté (du texte purement décoratif, hors des exigences de contraste), pas un contraste validé, et aucune information ne repose jamais sur elles.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo seulement. La hiérarchie se règle par la largeur (wdth 62 pour les noms, 66 à 92 pour les noms en liste, 100 pour le texte et les libellés, 110 à 115 pour les étiquettes tissées), la graisse et la casse, jamais par une seconde famille.",
+        "section": "typography"
+      },
+      {
+        "name": "The 11px Floor Rule",
+        "body": "Aucun texte fonctionnel sous 11px. Une taille relative à l'étiquette (en em de `--u`) passe par `max(11px, …)`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Unbroken Line Rule",
+        "body": "Une ligne ne commence jamais par « · », « / », « : », « ; », « ? », « ! » ou « » », un guillemet ne quitte pas son contenu, un nombre ne quitte pas ce qu'il compte (« 100 % », « 18 mois ») et une période (« mai 2025 — octobre 2026 ») ne se coupe pas. Tout texte qui peut en porter passe par `insecable()` (`src/lib/typo.ts`) : texte courant, libellés, métadonnées, légendes, titre ponctué (« On en parle ? »). Une composition passe par `composition()` et `<MotsComposes>`, qui gardent aussi entiers les mots composés (« full-stack ») des libellés.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lookbook Rule",
+        "body": "Jamais de grille de cartes égales : une pièce occupe toute la largeur du contenu, étiquette et visuel en 5/7, et le sens alterne d'une pièce à la suivante.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Glass Rule",
+        "body": "Rien ne transparaît : ni verre, ni flou d'arrière-plan, ni panneau translucide. L'en-tête est transparent en haut de page puis plein, le menu mobile est un panneau noir opaque.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Physical Shadow Rule",
+        "body": "Une ombre n'existe que sous un objet physique qui se détache du tissu (l'étiquette qui pend, l'autocollant posé). Pas d'ombre d'élévation sur un bloc, un bouton ou une étiquette posée à plat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Clipped Corner Rule",
+        "body": "Une étiquette cartonnée a ses deux coins hauts coupés, jamais arrondis, et tout autre conteneur reste à angles droits. Seul l'œillet est rond.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Moment Rule",
+        "body": "Un seul moment écrit : l'étiquette qui tombe, se balance et se retourne. Le seul autre mouvement est le fil de la capsule qui se trace au défilement ; le reste se limite à des transitions d'état (couleur, souche qui se détache, captures qui prennent leur couleur), tout est visible par défaut, et chaque mouvement a un chemin `prefers-reduced-motion` où le contenu est déjà là.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do réserver le blanc pur, comme marque de statut, aux pièces en production et à la collab en cours ; passer tout le reste en gris chiné (#8a8a87) et la prochaine collab en contour vide.",
+      "Do bâtir un nouvel élément à partir des objets existants (étiquette cartonnée, étiquette tissée, étiquette d'entretien, code-barres, sachet) plutôt qu'avec une carte générique.",
+      "Do régler la hiérarchie par l'axe wdth d'Archivo : 62 pour les noms, 100 pour le texte, 110 à 115 pour les étiquettes tissées.",
+      "Do écrire une stack comme une ligne de composition séparée par « · ».",
+      "Do garder les captures en `grayscale(1) contrast(1.08) brightness(0.9)` au repos et les révéler au survol, ou à l'écran au toucher.",
+      "Do mettre en tête d'une galerie la capture qui prouve le plus : une vue remplie avant une vue vide.",
+      "Do écrire le texte dans `src/data/content.ts` et le passer par `insecable()`, `composition()` ou `<MotsComposes>`.",
+      "Do donner à chaque mouvement un chemin `prefers-reduced-motion` où le contenu est déjà là.",
+      "Do garder le focus visible : anneau blanc de 2px décalé de 4px, noir sur le carton."
+    ],
+    "donts": [
+      "Don't poser de kicker ou de surtitre au-dessus d'un titre.",
+      "Don't numéroter ce dont l'ordre ne dit rien (légendes, réalisations) : seuls les repères de l'axe et les pièces de la capsule portent un numéro.",
+      "Don't descendre sous 11px pour un texte fonctionnel.",
+      "Don't descendre sous 4,5:1 pour un texte qui porte une information : le chiné sur noir, à 5,7:1, est le plancher pratique.",
+      "Don't utiliser d'icône glyphe, d'emoji ou de police d'icônes : seulement les SVG d'`Icon.tsx`, au trait 1.75 et bouts carrés.",
+      "Don't exprimer un statut par un badge, une pastille ou un point de couleur, ni une stack par des pastilles de technos.",
+      "Don't introduire de couleur hors des captures : ni accent, ni dégradé néon sur noir.",
+      "Don't aligner les projets en grille de cartes égales.",
+      "Don't arrondir un conteneur, un bouton ou une étiquette : seul l'œillet est rond.",
+      "Don't ajouter de verre, de flou d'arrière-plan ou d'ombre d'élévation.",
+      "Don't confier une information à une impression ton sur ton : elle répète toujours un texte lisible posé à côté.",
+      "Don't ajouter un second moment écrit : l'étiquette reste le seul, le fil qui se trace est le seul autre mouvement.",
+      "Don't montrer une carte TCGarden réelle : une pièce privée se montre en sachet scellé.",
+      "Don't générer d'image : les captures et les logos sont ceux d'Amir, avec leur provenance dans leurs métadonnées."
+    ]
+  }
+}

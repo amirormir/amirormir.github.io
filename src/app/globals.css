@@ -1,181 +1,2040 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   THEME TOKENS — palette « Atlas système », sobre & sombre + 1 dégradé
+   LE DROP — le portfolio mis en scène comme le drop d'une capsule.
+   Noir textile tissé en sergé, gris chiné, carton d'étiquette, et le blanc
+   pur réservé à ce qui tourne en production. Une seule famille : Archivo,
+   du condensé noir (noms) au large (étiquettes tissées).
    ========================================================================== */
 @theme {
-  /* Surfaces */
-  --color-ink: #0a0a0b; /* fond principal (near-black) */
-  --color-void: #08080a; /* sections creuses, plus profond */
-  --color-raise: #101013; /* surfaces légèrement levées */
+  --color-noir: #0b0b0b; /* le tissu */
+  --color-tisse: #141414; /* étiquettes tissées */
+  --color-trame: #2a2a29; /* filets, coutures */
+  --color-chine: #8a8a87; /* gris chiné : secondaire, archive */
+  --color-graphite: #4a4a47; /* traits discrets : sachet, repères de l'axe */
+  --color-carton: #efefec; /* carton d'étiquette, texte courant */
+  --color-blanc: #ffffff; /* réservé à ce qui est en production */
 
-  /* Texte */
-  --color-mist: #e8e8ec; /* texte principal (off-white) */
-  --color-ash: #8a8a94; /* texte secondaire */
-  --color-faint: #55555f; /* texte ténu, annotations */
-
-  /* Filets / bordures */
-  --color-line: rgba(255, 255, 255, 0.09);
-  --color-line-strong: rgba(255, 255, 255, 0.16);
-
-  /* Dégradé signature (violet → cyan) */
-  --color-iris: #a594ff;
-  --color-cyan: #5ad1c4;
-
-  /* Polices (variables injectées par next/font dans layout.tsx) */
-  --font-display: var(--font-bricolage), "Times New Roman", serif;
-  --font-sans: var(--font-hanken), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
 }
 
 /* ==========================================================================
    BASE
    ========================================================================== */
-* {
-  border-color: var(--color-line);
-}
-
 html {
-  scroll-behavior: auto; /* Lenis gère le smooth scroll */
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+  scrollbar-color: var(--color-trame) var(--color-noir);
 }
 
 body {
-  background-color: var(--color-ink);
-  color: var(--color-mist);
+  background-color: var(--color-noir);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgb(255 255 255 / 0.018) 0 1px,
+    transparent 1px 3px
+  );
+  color: var(--color-carton);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv01";
+  font-variation-settings: "wdth" 100;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  caret-color: var(--color-blanc);
 }
 
-/* Sélection */
 ::selection {
-  background: color-mix(in oklab, var(--color-iris) 35%, transparent);
-  color: #fff;
+  background: var(--color-carton);
+  color: var(--color-noir);
 }
 
-/* Focus visible élégant et accessible */
 :focus-visible {
-  outline: 2px solid var(--color-iris);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline: 2px solid var(--color-blanc);
+  outline-offset: 4px;
 }
 
-/* Scrollbar discrète */
+/* Sur carton ou sur blanc, l'anneau passe au noir. */
+.sur-clair :focus-visible {
+  outline-color: var(--color-noir);
+}
+
+/* Cibles d'ancre : focus programmatique sans cadre géant. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+code {
+  font-family: inherit;
+}
+
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-ink);
+  background: var(--color-noir);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-line-strong);
-  border-radius: 99px;
+  background: var(--color-trame);
+  border: 2px solid var(--color-noir);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-chine);
+}
+
+.icone {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: square;
 }
 
 /* ==========================================================================
-   UTILITAIRES MAISON
+   ÉTIQUETTE TISSÉE (logo, menu, pied de page)
    ========================================================================== */
-
-/* Texte en dégradé signature */
-.text-gradient {
-  background: linear-gradient(
-    100deg,
-    var(--color-iris) 0%,
-    var(--color-cyan) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.tissee {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 18px 9px 24px;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+  color: var(--color-carton);
+  text-decoration: none;
 }
-
-/* Étiquette monospace (eyebrow / data) */
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-ash);
-}
-
-/* Grain / noise overlay — texture filmique très subtile */
-.grain::after {
+.tissee::before {
   content: "";
+  position: absolute;
+  inset: 4px 4px 4px 11px;
+  border: 1px dashed #3b3b3a;
+  pointer-events: none;
+}
+.tissee::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7px;
+  background: #0f0f0f;
+  border-right: 1px solid #262626;
+}
+.tissee b,
+.tissee small {
+  text-transform: uppercase;
+}
+.tissee b {
+  font-size: 13px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: 0.28em;
+  line-height: 1.1;
+}
+.tissee small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.2;
+  color: var(--color-chine);
+}
+@media (min-width: 1024px) {
+  .tissee {
+    padding: 11px 22px 10px 28px;
+  }
+  .tissee b {
+    font-size: 15px;
+  }
+  .tissee small {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   EN-TÊTE FIXE + AXE DES SECTIONS
+   ========================================================================== */
+.tete {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    padding 0.4s ease;
+}
+/* Plein et opaque : pas de verre dans ce monde, rien ne transparaît. */
+.tete[data-solid="true"] {
+  background: var(--color-noir);
+  border-bottom-color: var(--color-trame);
+  padding-block: 10px;
+}
+@media (min-width: 1024px) {
+  .tete {
+    padding: 40px 64px 0;
+  }
+  .tete[data-solid="true"] {
+    padding: 12px 64px;
+  }
+}
+
+.nav {
+  display: none;
+}
+.nav ul {
+  display: flex;
+  gap: 36px;
+}
+.nav a {
+  display: block;
+  padding-block: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-chine);
+  transition: color 0.25s ease;
+}
+.nav a:hover {
+  color: var(--color-carton);
+}
+.nav a[aria-current] {
+  color: var(--color-blanc);
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+@media (min-width: 1024px) {
+  .nav {
+    display: block;
+  }
+}
+
+.menu-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-carton);
+  cursor: pointer;
+}
+.menu-bouton .barres-menu {
+  display: grid;
+  gap: 4px;
+  width: 16px;
+}
+.menu-bouton .barres-menu span {
+  height: 1.5px;
+  background: currentColor;
+}
+@media (min-width: 1024px) {
+  .menu-bouton {
+    display: none;
+  }
+}
+
+.menu-panneau {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 32px;
+  background: var(--color-noir);
+  overflow-y: auto;
+}
+.menu-panneau[hidden] {
+  display: none;
+}
+.menu-panneau .menu-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu-liens {
+  margin-top: 48px;
+  display: grid;
+  gap: 6px;
+}
+.menu-liens a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-block: 6px;
+  font-size: clamp(2.75rem, 13vw, 4.5rem);
+  line-height: 0.95;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-blanc);
+}
+.menu-liens .idx {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-variation-settings: "wdth" 100;
+  color: var(--color-chine);
+  font-variant-numeric: tabular-nums;
+}
+.menu-pied {
+  margin-top: auto;
+  padding-top: 40px;
 }
 
-/* Lueur de fond ambiante (dégradé radial très diffus) */
-.aura {
+.axe {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .axe {
+    position: fixed;
+    left: 40px;
+    top: 130px;
+    bottom: 40px;
+    z-index: 30;
+    display: block;
+    width: 1px;
+  }
+  .axe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-trame);
+  }
+}
+.axe-plein {
   position: absolute;
-  border-radius: 9999px;
-  filter: blur(120px);
-  opacity: 0.5;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at center,
-    color-mix(in oklab, var(--color-iris) 60%, transparent) 0%,
-    transparent 70%
-  );
+  inset: 0;
+  background: var(--color-chine);
+  transform-origin: top;
+  transform: scaleY(0);
 }
-
-/* Bordure « hairline » lumineuse au survol */
-.hair-hover {
-  position: relative;
-  transition: border-color 0.5s ease;
+.axe-repere {
+  position: absolute;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  translate: 0 -50%;
+  padding-block: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  color: var(--color-chine);
+  transition: color 0.3s ease;
 }
-.hair-hover::before {
+.axe-repere::after {
   content: "";
-  position: absolute;
-  left: 0;
-  top: -1px;
+  width: 9px;
   height: 1px;
-  width: 0;
-  background: linear-gradient(90deg, var(--color-iris), var(--color-cyan));
-  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--color-graphite);
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
 }
-.hair-hover:hover::before {
-  width: 100%;
+.axe-repere[data-on="true"] {
+  color: var(--color-blanc);
+}
+.axe-repere[data-on="true"]::after {
+  width: 14px;
+  background: var(--color-blanc);
 }
 
 /* ==========================================================================
-   ÉTATS D'ANIMATION (GSAP pilote, le CSS pose l'état initial)
+   00 · LE DROP — l'étiquette suspendue
    ========================================================================== */
+.drop {
+  /* 80vw : penchée, la souche reste dans l'écran. */
+  --u: min(16px, calc(80vw / 24.5));
+  --tag-top: 104px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: 0 16px 72px;
+  overflow: clip;
+}
 
-/* Lignes masquées : conteneur qui clippe */
-.reveal-mask {
-  overflow: hidden;
+.drop-print {
+  position: absolute;
+  left: 50%;
+  top: 150px;
+  z-index: -1;
+  translate: -50% 0;
+  font-size: 44vw;
+  line-height: 0.8;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #151515;
+  user-select: none;
+  pointer-events: none;
+}
+/* Sur téléphone l'étiquette couvre tout : l'impression n'y serait que des
+   fragments illisibles. */
+@media (max-width: 639px) {
+  .drop-print {
+    display: none;
+  }
+}
+
+.cordon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 120px;
+  height: calc(var(--tag-top) + var(--u) * 1.6875);
+  margin-left: -60px;
+  overflow: visible;
+  pointer-events: none;
+}
+.cordon path {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Le pendule porte la rotation (écrite par HangTag), l'étiquette porte le
+   retournement : deux transformations qui ne se marchent jamais dessus. */
+.pendule {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--u) * 24.5);
+  margin-top: var(--tag-top);
+  font-size: var(--u);
+  transform: rotate(-3.5deg);
+  transform-origin: 50% 1.6875em;
+  perspective: 100em;
+  filter: drop-shadow(0 1.75em 2.25em rgb(0 0 0 / 0.55));
+}
+
+.etiquette {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.etiquette[data-face="dos"] {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  color: var(--color-noir);
+}
+.face--dos {
+  transform: rotateY(180deg);
+}
+
+.tag-corps {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 34.375em;
+  padding: 3.875em 2.125em 1.75em;
+  background:
+    radial-gradient(120% 80% at 30% 10%, rgb(255 255 255 / 0.55), transparent 60%),
+    linear-gradient(180deg, #f2f2ef, #e7e7e3);
+  clip-path: polygon(
+    2.125em 0,
+    calc(100% - 2.125em) 0,
+    100% 2.125em,
+    100% 100%,
+    0 100%,
+    0 2.125em
+  );
+  -webkit-mask:
+    radial-gradient(circle at 0 100%, #0000 0.625em, #000 0.65em),
+    radial-gradient(circle at 100% 100%, #0000 0.625em, #000 0.65em);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 0 100%, #0000 0.625em, #000 0.65em),
+    radial-gradient(circle at 100% 100%, #0000 0.625em, #000 0.65em);
+  mask-composite: intersect;
+}
+/* La perforation, juste au-dessus de la souche. */
+.tag-corps::after {
+  content: "";
+  position: absolute;
+  left: 0.875em;
+  right: 0.875em;
+  bottom: 0.25em;
+  border-top: 2px dashed #9e9e98;
+}
+
+.oeillet {
+  position: absolute;
+  left: 50%;
+  top: 0.875em;
+  width: 1.625em;
+  height: 1.625em;
+  margin-left: -0.8125em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-noir) 0 0.375em,
+    #9c9c98 0.4375em 0.5625em,
+    #d8d8d4 0.625em 0.6875em,
+    #77776f 0.75em 0.8125em
+  );
+}
+
+.drop-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: max(11px, 0.6875em);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.nom {
+  margin-top: 0.15em;
+  font-size: 7.375em;
+  line-height: 0.82;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.nom > span {
   display: block;
 }
 
-/* Quand JS est actif, on cache l'état initial pour éviter le flash */
-.js [data-reveal] {
-  opacity: 0;
+.role {
+  margin-top: 1em;
+  font-size: max(12px, 0.875em);
+  line-height: 1.2;
+  font-weight: 750;
+  /* Un libellé du carton, à la largeur des libellés : le poste tient sur une
+     ligne dès 390 px, « en alternance » passe dessous. */
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-.js [data-reveal-line] > span {
-  transform: translateY(110%);
+
+.role-statut {
+  display: block;
+}
+
+.filet {
+  height: 0.125em;
+  margin: 1.125em 0 0.75em;
+  background: var(--color-noir);
+}
+
+/* L'étiquette d'entretien du croquis : colonne de libellés à 7,25 u,
+   jamais plus étroite que « COMPOSITION » plus son blanc. */
+.entretien {
+  display: grid;
+  grid-template-columns: minmax(max-content, calc(var(--u) * 7.25)) 1fr;
+  row-gap: calc(var(--u) * 0.375);
+  font-size: max(11px, 0.71875em);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.entretien dt {
+  padding-right: 0.75em;
+  font-weight: 800;
+  font-variation-settings: "wdth" 110;
+}
+.entretien dd {
+  font-weight: 500;
+  text-wrap: balance;
+}
+.entretien dd.fort {
+  font-weight: 850;
+}
+
+/* Pied de l'étiquette : le code-barres (qui cède de la place) et le bouton. */
+.tag-pied {
+  margin-top: auto;
+  padding-top: 1em;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.875em;
+}
+.code-barres {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.875em;
+}
+.code-barres svg {
+  flex: 0 1 11.875em;
+  min-width: 3.5em;
+  height: 2.625em;
+}
+.code-barres small {
+  flex: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-size: max(11px, 0.625em);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  /* Des capitales seules : l'interligne serré garde la hauteur du pied. */
+  line-height: 1.15;
+}
+
+.retourner {
+  flex: none;
+  display: none;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  /* Le texte s'aligne sur la dernière ligne du code. */
+  margin: 0 -0.25em -1em 0;
+  padding: 0 0.25em;
+  font-size: max(11px, 0.6875em);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-noir);
+  cursor: pointer;
+}
+.retourner .icone {
+  font-size: 1.5em;
+  transition: rotate 0.6s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.retourner:hover .icone {
+  rotate: 180deg;
+}
+.js .retourner {
+  display: inline-flex;
+}
+
+.souche {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375em;
+  height: 6.375em;
+  padding: 0 2.125em;
+  background: var(--color-noir);
+  color: var(--color-blanc);
+  text-decoration: none;
+  transform-origin: 0 0;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-mask:
+    radial-gradient(circle at 0 0, #0000 0.625em, #000 0.65em),
+    radial-gradient(circle at 100% 0, #0000 0.625em, #000 0.65em);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 0 0, #0000 0.625em, #000 0.65em),
+    radial-gradient(circle at 100% 0, #0000 0.625em, #000 0.65em);
+  mask-composite: intersect;
+}
+.souche b {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  white-space: nowrap;
+  font-size: 1.6875em;
+  line-height: 1;
+  font-weight: 900;
+  font-variation-settings: "wdth" 92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.souche b .icone {
+  font-size: 0.7em;
+  stroke-width: 2.75;
+}
+.souche small {
+  font-size: max(11px, 0.6875em);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a3a39e;
+}
+/* La souche se détache quand on la vise. */
+.souche:hover,
+.souche:focus-visible {
+  transform: translateY(0.45em) rotate(1.4deg);
+}
+.souche:focus-visible {
+  outline-color: var(--color-blanc);
+  outline-offset: -6px;
+}
+
+/* Dos de l'étiquette : le label. */
+.dos-phrase {
+  margin-top: 0;
+  font-size: 2.125em;
+  line-height: 0.9;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.dos-texte {
+  margin-top: 1em;
+  display: grid;
+  gap: 0.75em;
+  font-size: max(13px, 0.8125em);
+  line-height: 1.5;
+}
+.dos-focus {
+  margin-top: 1.25em;
+  padding-top: 0.75em;
+  border-top: 0.125em solid var(--color-noir);
+  font-size: max(11.5px, 0.75em);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dos-focus b {
+  font-weight: 850;
+  margin-right: 0.75em;
+}
+/* Au pied du dos, les pictos d'entretien : ils occupent le blanc au-dessus
+   du code-barres, comme sur une vraie étiquette. */
+.soin-pictos {
+  margin-top: auto;
+  padding-top: 1.5em;
+  display: flex;
+  gap: 0.875em;
+  font-size: 1.375em;
+}
+.soin-pictos + .tag-pied {
+  margin-top: 0;
+}
+
+/* Coins du hero : la capsule à gauche, la collab à droite. */
+.capsule-index,
+.coin-collab {
+  font-size: 16px;
+  width: 100%;
+  max-width: 24.5rem;
+}
+.capsule-index {
+  margin-top: 56px;
+}
+.capsule-index ol {
+  display: grid;
+  gap: 0.25em;
+}
+.capsule-index li a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1em;
+  font-size: 1.625em;
+  line-height: 1.05;
+  font-weight: 850;
+  font-variation-settings: "wdth" 72;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-blanc);
+}
+.capsule-index li a[data-live="false"] {
+  color: var(--color-chine);
+}
+.capsule-index li a:hover .nom-piece {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.capsule-index .idx {
+  width: 1.9em;
+  font-size: max(11px, 0.42em);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-variation-settings: "wdth" 100;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-chine);
+}
+.capsule-index li.hors-serie {
+  margin-top: 0.5em;
+}
+.legende-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 1.25em;
+  padding-block: 0.5em;
+  font-size: max(11px, 0.6875em);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-chine);
+}
+.legende-lien:hover {
+  color: var(--color-carton);
+}
+
+.coin-collab {
+  margin-top: 40px;
+}
+.collab-nom {
+  font-size: 1.625em;
+  line-height: 1.05;
+  font-weight: 850;
+  font-variation-settings: "wdth" 72;
+  text-transform: uppercase;
+  color: var(--color-blanc);
+}
+/* La règle de couleur : une collab terminée passe en gris chiné. */
+.coin-collab[data-etat="archive"] .collab-nom {
+  color: var(--color-chine);
+}
+.collab-detail {
+  margin-top: 0.5em;
+  font-size: max(11px, 0.6875em);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+/* Deux lignes, « Prochaine collab : » puis « la tienne » : le bloc reste
+   étroit et l'étiquette passe à côté sans le toucher. */
+.prochaine {
   display: inline-block;
+  margin-top: 0.85em;
+  padding-block: 0.1em;
+  font-size: 1.875em;
+  line-height: 1.05;
+  font-weight: 700;
+  font-variation-settings: "wdth" 80;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-blanc);
+  transition: color 0.35s ease;
+}
+.prochaine > span {
+  display: block;
+}
+.prochaine .icone {
+  display: inline-block;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  stroke: var(--color-blanc);
+  stroke-width: 1.5;
+  transition: translate 0.35s ease;
+}
+/* L'emplacement vide se remplit quand on le vise. */
+.prochaine:hover,
+.prochaine:focus-visible {
+  color: var(--color-blanc);
+}
+.prochaine:hover .icone {
+  translate: 0.2em 0;
+}
+
+@media (min-width: 640px) {
+  .capsule-index,
+  .coin-collab {
+    max-width: 30rem;
+  }
+}
+
+/* Entre 1024 et 1279 px : l'étiquette reste au centre, les coins passent
+   dessous, côte à côte. */
+@media (min-width: 1024px) {
+  .drop {
+    /* 900 px de haut donnent u = 16 : les mesures exactes du croquis. */
+    --u: clamp(12px, calc((100svh - 100px) / 50), 18px);
+    --tag-top: calc(var(--u) * 9.25);
+    padding: 0 64px 72px;
+  }
+  .drop-print {
+    top: calc(var(--u) * 11.125);
+    font-size: min(33vw, 60svh);
+  }
+  .drop-coins {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 48px;
+  }
+  .coin-collab {
+    text-align: right;
+  }
+}
+
+/* À partir de 1280 px : la composition du croquis, coins posés au sol. */
+@media (min-width: 1280px) {
+  .drop {
+    display: block;
+    min-height: max(100svh, 720px);
+    padding: 0;
+  }
+  .drop .pendule {
+    position: absolute;
+    left: 50%;
+    top: var(--tag-top);
+    margin: 0 0 0 calc(var(--u) * -12.25);
+  }
+  .drop-coins {
+    display: contents;
+  }
+  .capsule-index,
+  .coin-collab {
+    position: absolute;
+    bottom: 64px;
+    margin: 0;
+    font-size: var(--u);
+  }
+  .capsule-index {
+    left: 64px;
+    width: 21em;
+  }
+  /* Assez étroit pour que l'étiquette, au plus fort de son balancement
+     (-9,6°), passe à plus de 24 px de la collab. */
+  .coin-collab {
+    right: 64px;
+    width: 20em;
+  }
+}
+/* Écran bas : l'étiquette prend toute la hauteur. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .drop {
+    --u: clamp(12px, calc((100svh - 60px) / 50), 18px);
+  }
+}
+/* Sous 1280 px, l'en-tête occupe le haut de l'axe central : le cordon
+   sort du noir juste sous lui. */
+@media (max-width: 1279px) {
+  .cordon {
+    -webkit-mask-image: linear-gradient(transparent calc(var(--tag-top) - 34px), #000 calc(var(--tag-top) - 6px));
+    mask-image: linear-gradient(transparent calc(var(--tag-top) - 34px), #000 calc(var(--tag-top) - 6px));
+  }
 }
 
 /* ==========================================================================
-   REDUCED MOTION — on fige tout sur l'état final
+   SECTIONS
+   ========================================================================== */
+/* Un seul souffle entre deux sections (~270 px à 1440) : le haut porte
+   l'essentiel, le bas n'en ajoute qu'un tiers. */
+.section {
+  position: relative;
+  padding: clamp(96px, 13vw, 184px) 16px clamp(48px, 6vw, 88px);
+}
+@media (min-width: 640px) {
+  .section {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .section {
+    padding-inline: 64px;
+  }
+}
+.contenu {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.titre-section {
+  font-size: clamp(3.5rem, 10.5vw, 8.5rem);
+  line-height: 0.84;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--color-blanc);
+}
+
+.intro {
+  margin-top: 28px;
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   01 · LA CAPSULE — le portant et le fil
+   ========================================================================== */
+.portant {
+  position: relative;
+  margin-top: clamp(56px, 8vw, 112px);
+  padding-left: 22px;
+}
+/* La barre du portant (verticale au téléphone, horizontale sur grand écran). */
+.portant::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6b6b68, #3a3a38);
+}
+.fil-chaine {
+  display: grid;
+}
+.fil-maillon {
+  position: relative;
+}
+.mini-tag {
+  position: relative;
+  display: inline-grid;
+  gap: 2px;
+  width: 190px;
+  margin-left: 28px;
+  padding: 30px 18px 16px;
+  color: var(--color-noir);
+  background: var(--color-chine);
+  text-decoration: none;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mini-tag[data-live="true"] {
+  background: var(--color-blanc);
+}
+.mini-tag:hover {
+  translate: 0 3px;
+}
+.mini-tag {
+  transform-origin: 12px 21px;
+  rotate: -1.5deg;
+}
+.fil-maillon:nth-child(even) .mini-tag {
+  rotate: 1.5deg;
+}
+/* La ficelle qui relie le portant à l'étiquette. */
+.fil-maillon::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -22px;
+  top: 21px;
+  width: 62px;
+  height: 1px;
+  background: #6b6b68;
+}
+.mini-tag .oeillet {
+  left: 0;
+  top: 15px;
+  margin-left: 6px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, var(--color-noir) 0 3px, #77776f 4px 6px);
+}
+.mini-idx {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+}
+.mini-nom {
+  font-size: 26px;
+  line-height: 0.95;
+  font-weight: 900;
+  font-variation-settings: "wdth" 66;
+  text-transform: uppercase;
+}
+.mini-kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lien {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 112px;
+  margin-left: 28px;
+  padding-block: 10px;
+}
+.lien-cordon {
+  grid-row: 1 / span 2;
+  width: 44px;
+  height: 100%;
+  min-height: 96px;
+  overflow: visible;
+}
+.lien-cordon--h {
+  display: none;
+}
+.lien-cordon path {
+  fill: none;
+  stroke: var(--color-carton);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.lien-via {
+  justify-self: start;
+  align-self: end;
+  position: relative;
+  padding: 6px 12px 5px;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  color: var(--color-blanc);
+  white-space: nowrap;
+}
+.lien-via::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed #3b3b3a;
+  pointer-events: none;
+}
+.lien-label {
+  align-self: start;
+  max-width: 34ch;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-chine);
+  text-wrap: pretty;
+}
+.portant figcaption {
+  margin-top: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+
+@media (min-width: 1200px) {
+  .portant {
+    padding: 64px 0 0;
+  }
+  .portant::before {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+    background: linear-gradient(180deg, #6b6b68, #3a3a38);
+  }
+  .fil-chaine {
+    display: flex;
+    align-items: flex-start;
+  }
+  .fil-maillon {
+    display: flex;
+    align-items: flex-start;
+    flex: 1 1 0;
+  }
+  .fil-maillon:last-child {
+    flex: 0 0 auto;
+  }
+  .fil-maillon::before {
+    left: 95px;
+    top: -64px;
+    width: 1px;
+    height: 82px;
+  }
+  .mini-tag {
+    flex: none;
+    margin-left: 0;
+    transform-origin: 50% 18px;
+  }
+  .mini-tag .oeillet {
+    left: 50%;
+    top: 12px;
+    margin-left: -6px;
+  }
+  .lien {
+    flex: 1;
+    grid-template-columns: 1fr;
+    grid-template-rows: 64px auto auto;
+    justify-items: center;
+    min-height: 0;
+    margin: 40px 0 0;
+    padding: 0 12px;
+    text-align: center;
+  }
+  .lien-cordon--v {
+    display: none;
+  }
+  .lien-cordon--h {
+    display: block;
+    grid-row: 1;
+    width: calc(100% + 24px);
+    height: 64px;
+    min-height: 0;
+    margin-inline: -12px;
+  }
+  .lien-via {
+    justify-self: center;
+    margin-top: -22px;
+  }
+  .lien-label {
+    margin-top: 12px;
+    max-width: 26ch;
+  }
+  .portant figcaption {
+    margin-top: 40px;
+  }
+}
+
+/* ==========================================================================
+   LES PIÈCES
+   ========================================================================== */
+.piece {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-top: clamp(88px, 11vw, 160px);
+  scroll-margin-top: 72px;
+}
+@media (min-width: 1024px) {
+  .piece {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .piece[data-sens="inverse"] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .piece[data-sens="inverse"] .piece-etiquette {
+    order: 2;
+  }
+  .piece-etiquette {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+.tag-piece {
+  position: relative;
+  padding: 48px 28px 28px;
+  color: var(--color-noir);
+  background: var(--color-chine);
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
+}
+.tag-piece[data-live="true"] {
+  background: var(--color-blanc);
+}
+.tag-piece .oeillet {
+  top: 14px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  background: radial-gradient(circle, var(--color-noir) 0 4px, #9c9c98 5px 7px, #77776f 8px 10px);
+}
+.tag-logo {
+  position: absolute;
+  right: 28px;
+  top: 12px;
+  width: auto;
+  height: 28px;
+  max-width: 56px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.35);
+  mix-blend-mode: multiply;
+}
+.tag-logo[data-inverse] {
+  filter: grayscale(1) invert(1) contrast(1.4);
+}
+.tag-piece .drop-ligne {
+  margin-top: 16px;
+  font-size: 11px;
+}
+.piece-nom {
+  margin-top: 0;
+  font-size: clamp(3rem, 6.2vw, 5.75rem);
+  line-height: 0.84;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.piece-tagline {
+  margin-top: 16px;
+  max-width: 34ch;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+.piece-soin {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 2px solid var(--color-noir);
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.piece-soin > div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+}
+.piece-soin dd {
+  text-wrap: pretty;
+}
+.piece-soin dt {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+.piece-soin a {
+  font-weight: 750;
+  text-decoration: underline;
+}
+.piece-soin code {
+  font-weight: 700;
+}
+.piece-liens {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.piece-liens a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+.piece-liens a .icone {
+  transition: translate 0.3s ease;
+}
+.piece-liens a:hover .icone {
+  translate: 2px -2px;
+}
+
+/* L'étiquette d'entretien, pliée sous l'étiquette de la pièce. */
+.entretien-plie {
+  position: relative;
+  margin-top: 10px;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+}
+.entretien-plie::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed #3b3b3a;
+  pointer-events: none;
+}
+.entretien-plie summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+  color: var(--color-carton);
+}
+.entretien-plie summary::-webkit-details-marker {
+  display: none;
+}
+.entretien-plie summary:hover {
+  color: var(--color-blanc);
+}
+.entretien-plie summary .icone {
+  font-size: 18px;
+  transition: rotate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.entretien-plie[open] summary .icone {
+  rotate: 45deg;
+}
+.entretien-plie summary:focus-visible {
+  outline-offset: -6px;
+}
+.entretien-contenu {
+  padding: 6px 20px 26px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.entretien-contenu > p + p {
+  margin-top: 0.75em;
+}
+.entretien-contenu dl {
+  margin-top: 22px;
+  display: grid;
+  gap: 16px;
+}
+.entretien-contenu dt {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-blanc);
+}
+.entretien-contenu dd {
+  margin-top: 4px;
+  color: #c9c9c5;
+}
+@supports (interpolate-size: allow-keywords) {
+  .entretien-plie {
+    interpolate-size: allow-keywords;
+  }
+  .entretien-plie::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      content-visibility 0.5s allow-discrete;
+  }
+  .entretien-plie[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Les captures : en gris, en couleur quand on les regarde. */
+.galerie {
+  display: grid;
+  gap: 28px;
+}
+.galerie--duo {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+}
+.regard {
+  display: grid;
+  gap: 12px;
+}
+.regard-cadre {
+  overflow: hidden;
+  border: 1px solid var(--color-trame);
+  background: var(--color-tisse);
+}
+.regard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+  transition: filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .regard:hover img {
+    filter: none;
+  }
+}
+.regard.is-vu img {
+  filter: none;
+}
+.regard figcaption {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+@media (min-width: 1024px) {
+  .galerie--decale .regard:nth-child(2) {
+    width: 78%;
+    margin-left: auto;
+  }
+}
+
+/* Le patron : la fiche technique d'une pièce sans capture. */
+.patron {
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--color-trame);
+  background-color: #0e0e0e;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgb(255 255 255 / 0.035) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgb(255 255 255 / 0.035) 23px 24px);
+}
+.patron-flux {
+  display: grid;
+  justify-items: start;
+  gap: 40px;
+}
+.patron-flux > li {
+  position: relative;
+}
+/* La flèche qui descend d'une étape à la suivante. */
+.patron-flux > li + li::before,
+.patron-flux > li + li::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+}
+.patron-flux > li + li::before {
+  top: -34px;
+  height: 28px;
+  border-left: 1px solid var(--color-chine);
+}
+.patron-flux > li + li::after {
+  top: -13px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-right: 1px solid var(--color-chine);
+  border-bottom: 1px solid var(--color-chine);
+  rotate: 45deg;
+}
+.patron-etape {
+  text-wrap: pretty;
+  padding: 12px 16px;
+  border: 1px solid var(--color-carton);
+  background: var(--color-noir);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.patron-etape--entree,
+.patron-etape--sortie {
+  font-weight: 850;
+  font-variation-settings: "wdth" 80;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.patron-etape--sortie {
+  background: var(--color-blanc);
+  color: var(--color-noir);
+  border-color: var(--color-blanc);
+}
+/* Un dessin, pas une zone à faire défiler : il se resserre sur petit écran. */
+.patron-gabarit {
+  margin-top: 28px;
+  overflow: hidden;
+}
+.patron-gabarit table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.patron-legende {
+  text-wrap: pretty;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+.patron-gabarit th {
+  padding: 8px 6px;
+  text-align: left;
+  font-weight: 800;
+  color: var(--color-carton);
+  border-bottom: 1px solid var(--color-carton);
+}
+.patron-gabarit td {
+  height: 26px;
+  padding: 0 6px;
+  border-bottom: 1px dashed #3b3b3a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-carton);
+}
+.patron-gabarit tbody th {
+  width: 56px;
+  font-weight: 800;
+  border-bottom: 1px dashed #3b3b3a;
+}
+.patron-gabarit tr[data-camp="red"] :is(th, td) {
+  color: var(--color-chine);
+}
+@media (max-width: 559px) {
+  .patron-gabarit :is(th, td):nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* Le sachet scellé : une pièce privée qu'on ne montre pas. Dessiné au trait
+   et imprimé ton sur ton, comme le reste du site : ni reflet ni transparence. */
+.sachet {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+}
+.sachet-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sachet-trace path {
+  fill: none;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.sachet-trace .sachet-corps {
+  fill: var(--color-tisse);
+  stroke: var(--color-graphite);
+}
+.sachet-trace .sachet-plis {
+  stroke: var(--color-trame);
+}
+.sachet-trace .sachet-soudures {
+  stroke: var(--color-graphite);
+}
+.sachet-trace .sachet-dechirure {
+  stroke: var(--color-graphite);
+  stroke-dasharray: 3 5;
+}
+/* L'impression fait partie du dessin : ton sur ton, comme celle du hero. */
+.sachet-print {
+  font-size: 88px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  fill: #1f1f1e;
+  user-select: none;
+}
+.sachet-sticker {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 13%;
+  padding: 18px 20px 20px;
+  background: var(--color-blanc);
+  color: var(--color-noir);
+  rotate: -3deg;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.45);
+}
+.sachet-sticker b {
+  display: block;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  line-height: 0.85;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+}
+.sachet-sticker p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+/* Le hors-série, détaché de la capsule. */
+.bloc-hors-serie {
+  margin-top: clamp(96px, 12vw, 176px);
+  padding-top: clamp(48px, 6vw, 80px);
+  border-top: 2px dashed var(--color-trame);
+}
+.titre-hors-serie {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 0.9;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+.bloc-hors-serie .piece {
+  padding-top: 48px;
+}
+
+/* ==========================================================================
+   02 · LES COLLABS — la règle de couleur à l'état pur
+   ========================================================================== */
+.collabs {
+  margin-top: clamp(48px, 7vw, 96px);
+}
+.collab {
+  padding-block: clamp(48px, 7vw, 96px);
+  border-top: 1px solid var(--color-trame);
+}
+/* Le dernier emplacement laisse le souffle de section faire seul la pause. */
+.collab:last-child {
+  padding-bottom: 0;
+}
+.collab-titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.16em;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.86;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-blanc);
+}
+.collab-titre .fois {
+  font-weight: 300;
+  font-variation-settings: "wdth" 100;
+}
+.collab[data-etat="archive"] .collab-titre {
+  color: var(--color-chine);
+}
+/* L'étiquette d'entretien de la collab : tissée, un fait par ligne. */
+.collab-entretien {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 20px;
+  max-width: 440px;
+  margin-bottom: 32px;
+  padding: 17px 22px 16px;
+  background: var(--color-tisse);
+  border: 1px solid #262626;
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.collab-entretien::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed #3b3b3a;
+  pointer-events: none;
+}
+.collab-entretien > div {
+  display: contents;
+}
+.collab-entretien dt,
+.collab-entretien dd {
+  padding-block: 5px;
+}
+.collab-entretien dt {
+  font-weight: 800;
+  font-variation-settings: "wdth" 110;
+  letter-spacing: 0.16em;
+  color: var(--color-chine);
+}
+.collab-entretien dd {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+  color: var(--color-carton);
+}
+/* L'état suit la loi : blanc pour la collab en cours, chiné pour l'archive. */
+.collab-entretien .etat dd {
+  color: var(--color-chine);
+}
+.collab[data-etat="en-cours"] .collab-entretien .etat dd {
+  color: var(--color-blanc);
+}
+.collab-corps {
+  margin-top: 36px;
+  display: grid;
+  gap: 36px;
+}
+@media (min-width: 1024px) {
+  .collab-corps {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+  }
+}
+.collab-resume {
+  max-width: 52ch;
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.composition {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-chine);
+}
+.composition b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-carton);
+}
+.collab-reals h4 {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.collab-reals li {
+  padding-block: 14px;
+  border-top: 1px solid var(--color-trame);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* L'emplacement vide : la collab à venir, en contour. */
+.collab--vide .collab-titre {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-blanc);
+}
+.collab--vide .collab-titre .fois {
+  -webkit-text-stroke-width: 1px;
+}
+.collab-prochaine {
+  margin-top: 22px;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 850;
+  font-variation-settings: "wdth" 80;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+/* Son étiquette n'est pas encore cousue : sa place, tracée en pointillé. */
+.collab-entretien--vide {
+  margin: 28px 0 0;
+  background: transparent;
+  border: 1px dashed var(--color-chine);
+}
+.collab-entretien--vide::before {
+  display: none;
+}
+.collab-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+/* Boutons : en contour par défaut, remplis au survol. */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1px solid var(--color-blanc);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-blanc);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.bouton:hover {
+  background: var(--color-blanc);
+  color: var(--color-noir);
+}
+.bouton--plein {
+  background: var(--color-carton);
+  border-color: var(--color-carton);
+  color: var(--color-noir);
+}
+.bouton--plein:hover {
+  background: var(--color-blanc);
+  border-color: var(--color-blanc);
+}
+.bouton .icone {
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   03 · CONTACT
+   ========================================================================== */
+/* L'impression ton sur ton du bas, comme « DROP 26 » en haut : la signature,
+   que l'étiquette tissée IRADI AMIR répète en lisible. */
+.contact {
+  isolation: isolate;
+  overflow: clip;
+}
+.contact-print {
+  position: absolute;
+  left: 50%;
+  top: clamp(40px, 6vw, 96px);
+  z-index: -1;
+  translate: -50% 0;
+  font-size: 40vw;
+  line-height: 0.8;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #151515;
+  user-select: none;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .contact-print {
+    display: none;
+  }
+}
+.contact-titre {
+  font-size: clamp(4rem, 15vw, 13rem);
+  line-height: 0.82;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--color-blanc);
+}
+.contact-liens {
+  margin-top: clamp(48px, 6vw, 80px);
+  border-top: 1px solid var(--color-trame);
+}
+.contact-liens a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-trame);
+  text-decoration: none;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.contact-liens .label {
+  grid-column: 1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-chine);
+}
+.contact-liens .valeur {
+  grid-column: 1;
+  font-size: clamp(1.5rem, 4.4vw, 3.25rem);
+  line-height: 1.05;
+  font-weight: 850;
+  font-variation-settings: "wdth" 72;
+  overflow-wrap: anywhere;
+  color: var(--color-blanc);
+}
+.contact-liens .icone {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: clamp(22px, 2.6vw, 36px);
+  stroke-width: 1.5;
+  color: var(--color-blanc);
+}
+.contact-liens a:hover {
+  padding-inline: 16px;
+  background: var(--color-carton);
+}
+.contact-liens a:hover .label,
+.contact-liens a:hover .valeur,
+.contact-liens a:hover .icone {
+  color: var(--color-noir);
+}
+@media (min-width: 768px) {
+  .contact-liens a {
+    grid-template-columns: 140px 1fr auto;
+    gap: 24px;
+  }
+  .contact-liens .valeur {
+    grid-column: 2;
+  }
+  .contact-liens .icone {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+.contact-cv {
+  margin-top: 40px;
+}
+
+/* ==========================================================================
+   PIED DE PAGE
+   ========================================================================== */
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 16px 40px;
+  border-top: 1px solid var(--color-trame);
+}
+@media (min-width: 1024px) {
+  .pied {
+    padding-inline: 64px;
+  }
+}
+.pied a.haut {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-chine);
+}
+.pied a.haut:hover {
+  color: var(--color-carton);
+}
+
+/* ==========================================================================
+   REDUCED MOTION — l'étiquette pend, immobile ; tout est déjà là.
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js [data-reveal-line] > span {
-    opacity: 1 !important;
-    transform: none !important;
+  .etiquette,
+  .souche,
+  .regard img,
+  .retourner .icone,
+  .entretien-plie summary .icone,
+  .prochaine,
+  .prochaine .icone,
+  .mini-tag,
+  .contact-liens a,
+  .tete {
+    transition: none;
   }
-  .aura {
-    opacity: 0.3;
-  }
-  * {
-    scroll-behavior: auto !important;
+  .entretien-plie::details-content {
+    transition: none;
   }
 }

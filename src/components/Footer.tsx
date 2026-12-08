@@ -1,19 +1,23 @@
 import { content } from "@/data/content";
+import { insecable } from "@/lib/typo";
+import Icon from "./Icon";
 
-/** Pied de page — mention discrète + stack, en monospace. */
+/** Pied de page — l'étiquette tissée cousue au bas du vêtement. */
 export default function Footer() {
-  const { footer, identity, site } = content;
+  const { footer, identity, site, ui } = content;
 
   return (
-    <footer className="border-t border-line px-6 py-10 md:px-10">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-3 font-mono text-[0.7rem] tracking-[0.16em] text-faint md:flex-row md:items-center md:justify-between">
-        <span>
-          © {site.year} {identity.name.toUpperCase()} — {footer.note}
-        </span>
-        {footer.builtWith && (
-          <span className="text-ash">{footer.builtWith}</span>
-        )}
-      </div>
+    <footer className="pied">
+      <p className="tissee">
+        <b>{identity.name}</b>
+        <small>
+          {insecable(`${footer.note} · © ${site.year}`)}
+        </small>
+      </p>
+      <a className="haut" href="#drop">
+        {ui.top}
+        <Icon name="fleche-haut" />
+      </a>
     </footer>
   );
 }

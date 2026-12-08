@@ -5,144 +5,134 @@ import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /**
- * Motion — orchestration centrale du mouvement.
+ * Motion — tout ce qui bouge en dehors de l'étiquette (HangTag).
  *
  *  • Smooth scroll via Lenis, branché au ticker GSAP et à ScrollTrigger.
- *  • Reveal d'entrée du hero (lignes masquées + fondus).
- *  • Reveals au scroll pour tout élément [data-reveal].
- *  • Parallaxe légère pour [data-parallax].
- *  • Tracé de la ligne d'écosystème [data-ecosystem-path] au scroll.
- *  • Barre de progression [data-progress].
- *  • Respecte intégralement prefers-reduced-motion (état final figé).
+ *  • Ancres internes : défilement sous l'en-tête, puis focus sur la cible.
+ *  • En-tête plein dès qu'on quitte le haut de page.
+ *  • Section courante : repère de l'axe allumé, aria-current dans la nav.
+ *  • Axe de gauche rempli au fil de la lecture.
+ *  • Le fil de la capsule se trace quand le portant entre dans l'écran.
+ *  • Au toucher (pas de survol), les captures passent en couleur à l'écran.
+ *  • prefers-reduced-motion : défilement natif, fil déjà tracé.
+ *
+ * Tout est visible par défaut : les états de départ ne sont posés qu'ici.
  */
 export default function Motion({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    // --- Reduced motion : on rend tout visible et on s'arrête là. ----------
-    // On pose un transform inline (yPercent:0) qui prime sur la règle CSS
-    // « translateY(110%) » — surtout PAS de clearProps, sinon le CSS
-    // re-cache les lignes masquées (titre + mot géant).
-    if (reduce) {
-      gsap.set("[data-reveal]", { opacity: 1, y: 0 });
-      gsap.set("[data-reveal-line] > span", { yPercent: 0, opacity: 1 });
-      return;
-    }
-
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const header = document.querySelector<HTMLElement>("[data-header]");
     let lenis: Lenis | undefined;
     const raf = (time: number) => lenis?.raf(time * 1000);
 
+    // --- Ancres internes ------------------------------------------------
+    const versAncre = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+      const lien = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      const id = lien?.getAttribute("href");
+      if (!id || id === "#") return;
+      const cible = document.getElementById(id.slice(1));
+      if (!cible) return;
+      e.preventDefault();
+      const decalage = (header?.offsetHeight ?? 0) + 12;
+      if (lenis) {
+        lenis.scrollTo(cible, { offset: id === "#drop" ? 0 : -decalage });
+      } else {
+        cible.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      }
+      history.replaceState(null, "", id);
+      cible.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", versAncre);
+
+    // --- Couleur à l'écran, au toucher ------------------------------------
+    let regard: IntersectionObserver | undefined;
+    if (matchMedia("(hover: none)").matches) {
+      regard = new IntersectionObserver(
+        (entrees) =>
+          entrees.forEach((e) => e.target.classList.toggle("is-vu", e.isIntersecting)),
+        { threshold: 0.6 }
+      );
+      document.querySelectorAll("[data-regard]").forEach((el) => regard?.observe(el));
+    }
+
     const ctx = gsap.context(() => {
       // --- Smooth scroll -------------------------------------------------
-      lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-      });
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add(raf);
-      gsap.ticker.lagSmoothing(0);
-
-      // Navigation interne : on délègue les ancres à Lenis.
-      const anchors =
-        root.current?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [];
-      anchors.forEach((a) => {
-        a.addEventListener("click", (e) => {
-          const id = a.getAttribute("href");
-          if (!id || id === "#") return;
-          const target = document.querySelector(id);
-          if (!target) return;
-          e.preventDefault();
-          lenis?.scrollTo(target as HTMLElement, { offset: -40 });
+      if (!reduce) {
+        lenis = new Lenis({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
-      });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(raf);
+        gsap.ticker.lagSmoothing(0);
+      }
 
-      // --- États initiaux (cohérents avec le CSS pour éviter le flash) ---
-      gsap.set("[data-reveal]", { opacity: 0, y: 30 });
-      gsap.set("[data-reveal-line] > span", { yPercent: 110 });
-
-      // --- Timeline d'entrée du hero -------------------------------------
-      const intro = gsap.timeline({
-        defaults: { ease: "expo.out" },
-        delay: 0.15,
-      });
-      intro
-        .to("#hero [data-reveal-line] > span", {
-          yPercent: 0,
-          duration: 1.2,
-          stagger: 0.1,
-        })
-        .to(
-          "#hero [data-reveal]",
-          { opacity: 1, y: 0, duration: 1, stagger: 0.09, ease: "power3.out" },
-          "-=0.75"
-        );
-
-      // --- Reveals au scroll (hors hero) ---------------------------------
-      gsap.utils
-        .toArray<HTMLElement>("[data-reveal]")
-        .filter((el) => !el.closest("#hero"))
-        .forEach((el) => {
-          gsap.to(el, {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 88%" },
-          });
-        });
-
-      // --- Parallaxe légère ----------------------------------------------
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        const speed = parseFloat(el.dataset.parallax || "0.15");
-        gsap.to(el, {
-          yPercent: -speed * 100,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
+      // --- En-tête plein hors du haut de page ------------------------------
+      if (header) {
+        // La fin dépasse le bas de page : l'en-tête reste plein tout en bas.
+        ScrollTrigger.create({
+          start: 24,
+          end: () => ScrollTrigger.maxScroll(window) + 100,
+          onToggle: (self) => {
+            header.dataset.solid = String(self.isActive);
           },
         });
+      }
+
+      // --- Section courante -----------------------------------------------
+      const allumer = (id: string) => {
+        document.querySelectorAll<HTMLElement>("[data-nav]").forEach((a) => {
+          if (a.dataset.nav === id) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+        document.querySelectorAll<HTMLElement>("[data-axe]").forEach((t) => {
+          t.dataset.on = String(t.dataset.axe === id);
+        });
+      };
+      document.querySelectorAll<HTMLElement>("[data-axe]").forEach((t) => {
+        const section = document.getElementById(t.dataset.axe ?? "");
+        if (!section) return;
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top 45%",
+          end: "bottom 45%",
+          onToggle: (self) => self.isActive && allumer(section.id),
+        });
       });
 
-      // --- Tracé des lignes d'écosystème (un connecteur par lien) --------
-      root.current
-        ?.querySelectorAll<SVGPathElement>("[data-ecosystem-path]")
-        .forEach((path) => {
-          const len = path.getTotalLength();
-          gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-          gsap.to(path, {
-            strokeDashoffset: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: path.closest("[data-ecosystem]") as HTMLElement,
-              start: "top 85%",
-              end: "bottom 65%",
-              scrub: true,
+      // --- Axe rempli au fil de la lecture ---------------------------------
+      gsap.fromTo(
+        "[data-axe-plein]",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: { start: 0, end: "max", scrub: true },
+        }
+      );
+
+      // --- Le fil de la capsule se trace -----------------------------------
+      if (!reduce) {
+        gsap.utils.toArray<HTMLElement>("[data-fil]").forEach((fil) => {
+          const traits = fil.querySelectorAll("[data-fil-trait]");
+          const etiquettes = fil.querySelectorAll("[data-fil-label]");
+          gsap.set(traits, { strokeDasharray: 1, strokeDashoffset: 1 });
+          gsap.set(etiquettes, { opacity: 0, y: 8 });
+          ScrollTrigger.create({
+            trigger: fil,
+            start: "top 72%",
+            once: true,
+            onEnter: () => {
+              gsap
+                .timeline({ defaults: { ease: "expo.out" } })
+                .to(traits, { strokeDashoffset: 0, duration: 1.2, stagger: 0.22 })
+                .to(etiquettes, { opacity: 1, y: 0, duration: 0.8, stagger: 0.11 }, 0.35);
             },
           });
         });
-
-      // --- Barre de progression ------------------------------------------
-      const progress = root.current?.querySelector<HTMLElement>(
-        "[data-progress]"
-      );
-      if (progress) {
-        gsap.fromTo(
-          progress,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
-          }
-        );
       }
 
       // Recalage après chargement des polices.
@@ -150,6 +140,8 @@ export default function Motion({ children }: { children: React.ReactNode }) {
     }, root);
 
     return () => {
+      document.removeEventListener("click", versAncre);
+      regard?.disconnect();
       ctx.revert();
       gsap.ticker.remove(raf);
       lenis?.destroy();

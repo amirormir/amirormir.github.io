@@ -1,16 +1,14 @@
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
+import Drop from "@/components/Drop";
+import Capsule from "@/components/Capsule";
+import Collabs from "@/components/Collabs";
 import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
+      <Drop />
+      <Capsule />
+      <Collabs />
       <Contact />
     </>
   );
