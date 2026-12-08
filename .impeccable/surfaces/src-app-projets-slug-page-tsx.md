@@ -35,6 +35,7 @@ FIRST VIEWPORT:
 - L'autocollant blanc « Échantillon » est posé de travers sur le corps du sachet.
 - Sur 5 colonnes à droite, l'étiquette chinée de la pièce, puis la preuve : deux chiffres datés en carton.
 - Action principale, en bouton plein sous la preuve : « Ouvrir la démo » pour Garden, « Voir les looks » pour TCGarden.
+- Au téléphone, pour tenir l'essentiel dans un écran : le sachet, la preuve, l'action, puis l'étiquette, qui ne porte aucun lien (relecture de finition, 2026-12-09).
 
 FORM: « Le sachet ouvert », sixième de ma liste ordonnée, tiré en tête. seed:e3dcd15632096352
 

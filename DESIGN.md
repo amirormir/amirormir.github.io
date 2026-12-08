@@ -46,6 +46,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
     fontVariation: '"wdth" 100'
+  chiffre:
+    fontFamily: "Archivo, 'Arial Narrow', system-ui, sans-serif"
+    fontSize: "3.5rem"
+    fontWeight: 900
+    lineHeight: 0.9
+    fontVariation: '"wdth" 62'
   label:
     fontFamily: "Archivo, 'Arial Narrow', system-ui, sans-serif"
     fontSize: "12px"
@@ -174,6 +180,36 @@ components:
     backgroundColor: "{colors.carton}"
     textColor: "{colors.noir}"
     padding: "22px 16px"
+  tag-vitrine:
+    backgroundColor: "{colors.chine}"
+    textColor: "{colors.noir}"
+    rounded: "{rounded.none}"
+    padding: "56px 32px 30px"
+  suivi:
+    backgroundColor: "{colors.tisse}"
+    textColor: "{colors.carton}"
+    typography: "{typography.chiffre}"
+    rounded: "{rounded.none}"
+    padding: "18px 20px 18px 34px"
+  ecran:
+    backgroundColor: "{colors.tisse}"
+    rounded: "{rounded.none}"
+  ecran-bouton:
+    backgroundColor: "{colors.tisse}"
+    textColor: "{colors.carton}"
+    rounded: "{rounded.none}"
+    padding: "0px 16px"
+    height: "44px"
+  ecran-bouton-hover:
+    textColor: "{colors.blanc}"
+  cousu:
+    backgroundColor: "{colors.tisse}"
+    textColor: "{colors.carton}"
+    rounded: "{rounded.none}"
+  suite-retour:
+    textColor: "{colors.carton}"
+  suite-retour-hover:
+    textColor: "{colors.blanc}"
 ---
 
 # Design System: Le Drop — IRADI Amir
@@ -184,18 +220,20 @@ components:
 
 Le portfolio est mis en scène comme le drop d'une capsule streetwear. Amir est l'étiquette suspendue : un carton qui pend à son cordon au centre du premier écran, imprimé des faits de l'alternance comme une étiquette d'entretien, et dont la souche détachable est le CV. Les projets sont les pièces de la capsule, chacune étiquetée (composition, statut, entretien) et reliée aux autres par ses vraies interfaces ; les entreprises sont des collabs ; le contact est la prochaine collab, un emplacement encore vide. Tout le vocabulaire visuel vient de la confection et du merch de rap : étiquettes cartonnées à œillet et cordon, étiquettes tissées surpiquées, étiquettes d'entretien, codes-barres, perforations, sachet scellé.
 
-L'atmosphère tient dans les mots d'Amir : sombre, artistique, esthétique rappeur en noir, blanc et gris, minimaliste. Le fond est un noir textile tissé en sergé, les objets sont en carton ou en tissu, et la couleur n'existe que dans les captures des projets, révélée quand on les regarde. Une seule famille, Archivo, va du condensé noir des noms au large des étiquettes tissées. La densité est celle d'un lookbook : peu d'objets par écran, des titres immenses, et de petits libellés en capitales espacées qui jouent l'impression sur le carton.
+L'atmosphère tient dans les mots d'Amir : sombre, artistique, esthétique rappeur en noir, blanc et gris, minimaliste. Le fond est un noir textile tissé en sergé, les objets sont en carton ou en tissu, et la couleur n'existe que dans les captures et les sessions filmées des projets, révélée quand on les regarde. Une seule famille, Archivo, va du condensé noir des noms au large des étiquettes tissées. La densité est celle d'un lookbook : peu d'objets par écran, des titres immenses, et de petits libellés en capitales espacées qui jouent l'impression sur le carton.
 
 Le monde refuse le portfolio de développeur par défaut : la grille de cartes égales, les pastilles de technos, le dégradé néon sur noir. Un seul moment est écrit, l'étiquette qui se balance et se retourne ; le reste est visible d'emblée, et seuls les liens de la capsule se tracent au défilement.
 
+Deux pièces ont aussi leur vitrine, une page à elles (`/projets/garden/`, `/projets/tcgarden/`) : la pièce une fois ouverte. Le sachet de la capsule y est déchiré à son pointillé, sa tête arrachée pend de travers, et le produit en sort déjà en marche, filmé sur une vraie session dans un téléphone ou une fenêtre de navigateur. Le même monde, sans changement de matière : l'étiquette chinée de la pièce, une étiquette de suivi tissée pour la preuve d'usage, les looks du produit en lookbook alterné, puis l'étiquette d'entretien dépliée. Là, le moment écrit n'est plus l'étiquette mais le produit qui tourne dans son écran.
+
 **Key Characteristics:**
-- Achromatique : noir textile, gris chiné, carton d'étiquette, blanc pur ; aucune couleur hors des captures.
+- Achromatique : noir textile, gris chiné, carton d'étiquette, blanc pur ; aucune couleur hors des captures et des écrans filmés.
 - Le statut se lit dans la matière : blanc pour ce qui tourne en production ou la collab en cours, gris chiné pour l'archive, contour vide pour la prochaine collab.
 - Une seule famille, Archivo, pilotée par son axe de largeur (wdth 62 à 115) et sa graisse (300 à 900).
-- Les composants sont des objets de confection : étiquette cartonnée, étiquette tissée, étiquette d'entretien, code-barres, sachet scellé.
+- Les composants sont des objets de confection : étiquette cartonnée, étiquette tissée, étiquette d'entretien, code-barres, sachet scellé, sachet ouvert.
 - Angles droits ; le carton a ses coins hauts coupés, seul l'œillet est rond.
 - Plat : la profondeur vient de la matière (sergé, ton sur ton, carton qui pend), pas des ombres.
-- Un seul moment écrit, l'étiquette suspendue, avec un chemin sans mouvement.
+- Un seul moment écrit par page : l'étiquette suspendue sur l'accueil, le produit filmé dans son écran sur une vitrine ; chacun a un chemin sans mouvement.
 
 ## Colors
 
@@ -215,14 +253,14 @@ Une palette achromatique de matières (tissu, fil, carton) où le blanc pur n'es
 - **Graphite** (#4a4a47): Les traits discrets : le sachet scellé (contour, soudures, déchirure) et le tiret des repères de l'axe au repos.
 - **Lisière** (#262626) et **Surpiqûre** (#3b3b3a): Le bord et la couture pointillée de chaque étiquette tissée. Ce sont des littéraux de `globals.css` (pas de variable `@theme`), repris à l'identique sur toutes les étiquettes tissées.
 - **Impression noir** (#151515) et **Impression tissé** (#1f1f1e): Les encres ton sur ton (voir la règle plus bas).
-- Les petits rendus de matière restent des littéraux locaux : cordon (#d4d4cf, #b9b9b3), anneaux d'œillet (#9c9c98, #d8d8d4, #77776f), perforation (#9e9e98), barre du portant (#6b6b68 vers #3a3a38), papier du patron (#0e0e0e), note de la souche (#a3a39e, 7,8:1 sur noir), texte de l'étiquette d'entretien dépliée (#c9c9c5).
+- Les petits rendus de matière restent des littéraux locaux : cordon (#d4d4cf, #b9b9b3), anneaux d'œillet (#9c9c98, #d8d8d4, #77776f), perforation (#9e9e98), barre du portant (#6b6b68 vers #3a3a38), papier du patron (#0e0e0e), note de la souche (#a3a39e, 7,8:1 sur noir), repli des étiquettes tissées et dos du sachet ouvert (#0f0f0f), texte secondaire sur tissé (#c9c9c5 : étiquette d'entretien dépliée, détail des faits de suivi, coutures et interfaces d'une vitrine).
 
 ### Named Rules
 **The Production White Rule.** Le blanc pur marque seulement ce qui tourne en production ou la collab en cours ; le gris chiné marque l'archive et le secondaire ; la prochaine collab est un contour vide (`-webkit-text-stroke` blanc, remplissage transparent) qui ne se remplit qu'au survol ou au focus. La loi est portée par l'objet lui-même (le carton, l'encre du nom, le contour), jamais par un badge ou une pastille.
 
-**The Color In Captures Rule.** La couleur n'existe que dans les captures des pièces : en niveaux de gris au repos, révélée quand on les regarde. Les logos s'impriment en noir sur le carton (niveaux de gris et `multiply`).
+**The Color In Captures Rule.** La couleur n'existe que dans ce que les pièces montrent d'elles-mêmes : les captures de la capsule et les écrans filmés des vitrines. Au repos, ils sont en `grayscale(1) contrast(1.08) brightness(0.9)` et prennent leur couleur quand on les regarde (survol, ou 60 % à l'écran au toucher, en 0.8s). Une seule exception : l'écran qui sort du sachet ouvert, sujet du premier écran d'une vitrine, est regardé dès l'arrivée et reste en couleur. Les logos s'impriment en noir sur le carton (niveaux de gris et `multiply`).
 
-**The Tone-on-Tone Rule.** Les impressions ton sur ton sont un décor de l'OWN-WORLD, un cran au-dessus de leur fond : « DROP 26 » en #151515 sur le noir du hero (1,08:1), « IRADI » en #151515 derrière le contact (1,08:1), « TCGarden » en #1f1f1e sur le sachet #141414 (1,12:1). Elles sont `aria-hidden` et répètent un texte lisible posé juste à côté (« Drop 2026 » sur l'étiquette, l'étiquette tissée IRADI AMIR toujours à l'écran, le nom de la pièce sur son étiquette). Le détecteur les signale toujours, en conseil pour « DROP 26 » et en avertissement pour « IRADI » : c'est un écart accepté (du texte purement décoratif, hors des exigences de contraste), pas un contraste validé, et aucune information ne repose jamais sur elles.
+**The Tone-on-Tone Rule.** Les impressions ton sur ton sont un décor de l'OWN-WORLD, un cran au-dessus de leur fond : « DROP 26 » en #151515 sur le noir du hero (1,08:1), « IRADI » en #151515 derrière le contact (1,08:1), « TCGarden » en #1f1f1e sur le sachet #141414 (1,12:1), et le nom de la pièce en #1f1f1e sur la face du sachet ouvert d'une vitrine (« GARDEN », « TCGARDEN », 128 unités de la grille du sachet). Elles sont `aria-hidden` et répètent un texte lisible posé juste à côté (« Drop 2026 » sur l'étiquette, l'étiquette tissée IRADI AMIR toujours à l'écran, le nom de la pièce sur son étiquette). Le détecteur les signale toujours, en conseil pour « DROP 26 » et en avertissement pour « IRADI » : c'est un écart accepté (du texte purement décoratif, hors des exigences de contraste), pas un contraste validé, et aucune information ne repose jamais sur elles.
 
 ## Typography
 
@@ -234,10 +272,11 @@ Une palette achromatique de matières (tissu, fil, carton) où le blanc pur n'es
 
 ### Hierarchy
 - **Display** (900, wdth 62, clamp(3.5rem, 10.5vw, 8.5rem), 0.84, -0.01em, capitales): Titres de section, en blanc. La même voix porte le nom sur l'étiquette du hero (7.375 u, 0.82, -0.02em), les titres de collab (clamp(3rem, 9vw, 8rem), 0.86), le titre de contact (clamp(4rem, 15vw, 13rem), 0.82, -0.015em) et les liens du menu mobile (clamp(2.75rem, 13vw, 4.5rem), 0.95). Le frontmatter retient le plafond du clamp.
-- **Headline** (900, wdth 62, clamp(3rem, 6.2vw, 5.75rem), 0.84, -0.01em, capitales): Le nom d'une pièce sur son étiquette. « Hors-série » prend cette voix en gris chiné (clamp(2.5rem, 6vw, 4.5rem), 0.9).
+- **Headline** (900, wdth 62, clamp(3rem, 6.2vw, 5.75rem), 0.84, -0.01em, capitales): Le nom d'une pièce sur son étiquette. « Hors-série » prend cette voix en gris chiné (clamp(2.5rem, 6vw, 4.5rem), 0.9). Sur une vitrine : le nom de la pièce, h1 de la page (clamp(3.75rem, 6.4vw, 5.75rem) ; clamp(3rem, 5vw, 4.5rem) sur un écran bas), le nom d'un look (même clamp que la pièce, 0.86, `balance`), le nom de l'autre pièce dans la suite (clamp(3rem, 5.4vw, 4.75rem)) et « Retour à la capsule » en carton (clamp(2.75rem, 7vw, 6rem), 0.9).
+- **Chiffre** (900, wdth 62, clamp(2.5rem, 3.6vw, 3.5rem), 0.9, carton): Les faits d'usage datés de l'étiquette de suivi d'une vitrine (« 61 », « 1,16 M ») ; 2.5rem sur un écran bas. Le frontmatter retient le plafond.
 - **Title** (850, wdth 72, 26px, 1.05, capitales): Les noms en liste (index de la capsule, dernière collab du hero) ; les valeurs de contact montent à clamp(1.5rem, 4.4vw, 3.25rem). Voisins de largeur : la mini-étiquette (26px, 900, wdth 66), la prochaine collab (wdth 80), l'entrée et la sortie du patron (18px, 850, wdth 80), la souche (1.6875 u, 900, wdth 92).
-- **Body** (400, wdth 100, 16px, 1.55): Texte courant en carton. Introductions en clamp(1.0625rem, 1.35vw, 1.25rem) sur 58ch au plus, résumés de collab en 18px sur 52ch, accroches de pièce en 18px, 600, 1.4, sur 34ch. `text-wrap: pretty` sur les paragraphes, `balance` sur les titres.
-- **Label** (700, 12px, 0.16em, capitales): L'impression du carton et des coutures : métadonnées, légendes, libellés de contact, sommaires. C'est une famille de 11 à 13px, en 600 à 800, interlettrée de 0.12 à 0.28em : boutons en 13px, 800, 0.18em ; étiquette tissée en 15px (13px au téléphone), 800, wdth 112, 0.28em ; ligne de rôle en wdth 115 ; libellés d'entretien en wdth 110. Index et numéros en `tabular-nums`.
+- **Body** (400, wdth 100, 16px, 1.55): Texte courant en carton. Introductions en clamp(1.0625rem, 1.35vw, 1.25rem) sur 58ch au plus, résumés de collab en 18px sur 52ch, accroches de pièce en 18px, 600, 1.4, sur 34ch. Sur une vitrine, la légende d'un look prend la voix d'introduction sur 42ch, l'introduction de « Comment c'est cousu » la même en 1.6 sur 58ch ; composition, interfaces et coutures en 15px, 1.6 (détails en #c9c9c5, 14 à 15px). `text-wrap: pretty` sur les paragraphes, `balance` sur les titres.
+- **Label** (700, 12px, 0.16em, capitales): L'impression du carton et des coutures : métadonnées, légendes, libellés de contact, sommaires. C'est une famille de 11 à 13px, en 600 à 800, interlettrée de 0.12 à 0.28em : boutons en 13px, 800, 0.18em ; étiquette tissée en 15px (13px au téléphone), 800, wdth 112, 0.28em ; ligne de rôle en wdth 115 ; libellés d'entretien en wdth 110. Index et numéros en `tabular-nums`. Sur une vitrine : libellés de suivi (11px, 800, 0.12em, chiné), bouton Pause / Lecture (11px, 700, 0.2em), mention des données sous un look (12px, 700, 0.16em, chiné), titres de l'étiquette cousue (12px, 800, wdth 110, 0.18em, chiné), titres des coutures (13px, 800, 0.12em). L'adresse de la barre du navigateur filmé est la seule ligne en bas de casse de cette famille (11px, 600, 0.02em, chiné) : c'est l'adresse réelle de la démo.
 
 ### Named Rules
 **The One Family Rule.** Archivo seulement. La hiérarchie se règle par la largeur (wdth 62 pour les noms, 66 à 92 pour les noms en liste, 100 pour le texte et les libellés, 110 à 115 pour les étiquettes tissées), la graisse et la casse, jamais par une seconde famille.
@@ -248,7 +287,7 @@ Une palette achromatique de matières (tissu, fil, carton) où le blanc pur n'es
 
 ## Layout
 
-Une page, une colonne de sections : 00 Le drop (le hero, 100svh), 01 La capsule, 02 Les collabs, 03 Contact, puis le pied. Le contenu tient dans 1440px au plus, centré.
+L'accueil est une colonne de sections : 00 Le drop (le hero, 100svh), 01 La capsule, 02 Les collabs, 03 Contact, puis le pied. Chaque vitrine (`/projets/<id>/`, une page statique par pièce qui en a une) est une autre colonne : le sachet ouvert (premier écran), Les looks, Comment c'est cousu, La suite, puis le même Contact et le même pied. Le contenu tient dans 1440px au plus, centré.
 
 - **Gouttières :** 16px au téléphone, 32px dès 640px, 64px dès 1024px. Au bureau, 64px est aussi l'écart entre colonnes et la marge des coins du hero.
 - **Souffle :** un seul souffle entre deux sections, clamp(96px, 13vw, 184px) en haut et clamp(48px, 6vw, 88px) en bas (environ 270px à 1440px). Chaque pièce prend clamp(88px, 11vw, 160px) au-dessus d'elle ; le hors-série s'en détache par clamp(96px, 12vw, 176px) et un pointillé de 2px en trame.
@@ -257,8 +296,13 @@ Une page, une colonne de sections : 00 Le drop (le hero, 100svh), 01 La capsule,
 - **Unité de l'étiquette :** `--u` règle toute l'étiquette ; min(16px, 80vw / 24.5) au téléphone, clamp(12px, (100svh - 100px) / 50, 18px) au bureau, (100svh - 60px) / 50 sous 760px de haut. À u = 16 (900px de haut), l'étiquette fait environ 392 × 650px, les mesures du croquis. Au téléphone elle prend 80vw : le contrat visait 86 %, le build garde 80vw pour que la souche, penchée, reste dans l'écran.
 - **Cadre fixe :** en-tête à 16px des bords (40px et 64px au bureau), axe des sections à 40px du bord gauche dès 1024px. Les ancres s'arrêtent sous l'en-tête (`scroll-padding-top: 88px`, décalage égal à la hauteur de l'en-tête plus 12px).
 - **Réagencements :** le portant est vertical au téléphone (barre à gauche, pièces pendues à droite) et horizontal dès 1200px (barre en haut, pièces qui pendent dessous) ; le contact gagne une colonne de libellés de 140px dès 768px ; le gabarit du patron perd ses dernières colonnes sous 560px ; l'impression « DROP 26 » disparaît sous 640px, où elle ne serait que des fragments.
+- **Premier écran d'une vitrine :** dès 1024px, une grille 7/5 de 100svh au moins (padding 120px 64px 48px, 1440px de contenu) : le sachet ouvert centré sur les 7 colonnes, et sur les 5 autres, centrées verticalement, l'étiquette de la pièce, l'étiquette de suivi puis l'action (480px au plus, 24px d'écart). Sur un écran bas (1024px et plus, 860px de haut au plus), l'étiquette se resserre pour que l'action reste dans le premier écran. Au téléphone, une colonne dans l'ordre de l'œil : le sachet, la preuve, l'action, puis l'étiquette (480px au plus, 22px d'écart).
+- **Scène du sachet :** une grille de 600 unités de large (`--u` = 100cqw / 600, conteneur de requête), haute de 760 pour un téléphone et 572 pour un navigateur ; sa largeur suit la hauteur de l'écran (min(100 %, (100svh - 176px) × 600 / h) au bureau, min(100 %, 560px, 43svh × 600 / h) au téléphone).
+- **Looks :** un look par rangée, séparés par clamp(72px, 9vw, 136px). Dès 1024px, grille 5/7 (écran, texte) alternée ; un écran de navigateur, plus large, prend les 7 colonnes et l'alternance s'inverse en conséquence. Un téléphone filmé fait 340px au plus, un navigateur toute sa colonne.
+- **Étiquette cousue :** un bloc tissé, 4/8 dès 1024px (composition, interfaces et sources ; coutures), les coutures en deux colonnes dès 720px.
+- **La suite :** 5/7 dès 1024px, l'étiquette de l'autre pièce (480px au plus) puis « Retour à la capsule », alignés en bas.
 
-**The Lookbook Rule.** Jamais de grille de cartes égales : une pièce occupe toute la largeur du contenu, étiquette et visuel en 5/7, et le sens alterne d'une pièce à la suivante.
+**The Lookbook Rule.** Jamais de grille de cartes égales : une pièce occupe toute la largeur du contenu, étiquette et visuel en 5/7, et le sens alterne d'une pièce à la suivante. Les looks d'une vitrine suivent la même loi : un moment du produit par rangée, écran et texte en 5/7, en alternance, jamais une grille de fonctionnalités.
 
 ## Elevation & Depth
 
@@ -266,16 +310,18 @@ Plat, en couches de matière plutôt qu'en ombres. Le tissu est un sergé, `repe
 
 ### Shadow Vocabulary
 - **Ombre de l'étiquette pendue** (`filter: drop-shadow(0 1.75em 2.25em rgb(0 0 0 / 0.55))`, en em de `--u`): Sous l'étiquette suspendue du hero, qui pend dans le vide.
-- **Ombre de l'autocollant** (`box-shadow: 0 10px 24px rgb(0 0 0 / 0.45)`): Sous l'autocollant « Scellé » posé de travers sur le sachet.
+- **Ombre de l'autocollant** (`box-shadow: 0 10px 24px rgb(0 0 0 / 0.45)`): Sous l'autocollant posé de travers sur le sachet : « Scellé » dans la capsule, « Échantillon » sur le sachet ouvert d'une vitrine.
+
+Le sachet ouvert se lit en trois plans sans ombre : le dos (#0f0f0f, contour graphite) et sa tête arrachée, puis l'écran qui sort de l'ouverture, puis la face (tissé, contour graphite) qui passe devant l'écran sans lui voler le survol ; l'autocollant et le bouton Pause par-dessus.
 
 ### Named Rules
 **The No Glass Rule.** Rien ne transparaît : ni verre, ni flou d'arrière-plan, ni panneau translucide. L'en-tête est transparent en haut de page puis plein, le menu mobile est un panneau noir opaque.
 
-**The Physical Shadow Rule.** Une ombre n'existe que sous un objet physique qui se détache du tissu (l'étiquette qui pend, l'autocollant posé). Pas d'ombre d'élévation sur un bloc, un bouton ou une étiquette posée à plat.
+**The Physical Shadow Rule.** Une ombre n'existe que sous un objet physique qui se détache du tissu (l'étiquette qui pend, l'autocollant posé). L'écran filmé n'a pas d'ombre : il est posé dans le sachet, cadré de lisière. Pas d'ombre d'élévation sur un bloc, un bouton ou une étiquette posée à plat.
 
 ## Shapes
 
-Angles droits partout (`border-radius: 0`). Les étiquettes cartonnées ont leurs deux coins hauts coupés à 45° par `clip-path` : 2.125 u sur l'étiquette du hero (34px à u = 16), 22px sur l'étiquette de pièce, 14px sur la mini-étiquette. Seul l'œillet est rond (anneaux concentriques en dégradé radial) ; la barre du portant n'est adoucie que de 2px. La ligne de déchirure se dessine par un pointillé de 2px (#9e9e98) et deux encoches demi-rondes (0.625 u) taillées par `mask` là où la souche se détache. Les coutures sont des bordures pointillées de 1px posées à 3 ou 4px à l'intérieur du bord. Le sachet a des bords dentelés (dents de 16px), des plis de scellage et une encoche. Les filets séparent : 1px trame sur le noir, 2px noir sur le carton. Les objets suspendus penchent : l'étiquette du hero repose à -3,5°, les mini-étiquettes à ±1,5° en alternance, l'autocollant du sachet à -3°.
+Angles droits partout (`border-radius: 0`). Les étiquettes cartonnées ont leurs deux coins hauts coupés à 45° par `clip-path` : 2.125 u sur l'étiquette du hero (34px à u = 16), 28px sur l'étiquette de pièce d'une vitrine (œillet de 24px), 22px sur l'étiquette de pièce de la capsule et de la suite, 14px sur la mini-étiquette. Seul l'œillet est rond (anneaux concentriques en dégradé radial) ; la barre du portant n'est adoucie que de 2px. La ligne de déchirure se dessine par un pointillé de 2px (#9e9e98) et deux encoches demi-rondes (0.625 u) taillées par `mask` là où la souche se détache. Les coutures sont des bordures pointillées de 1px posées à 3 ou 4px à l'intérieur du bord. Le sachet a des bords dentelés (dents de 16px), des plis de scellage et une encoche. Ouvert, il garde ses dents, ses soudures et ses plis, mais son bord haut est déchiré à la main (accrocs irréguliers de ±3,5 unités tous les 25) sur le dos comme sur la face, et sa tête arrachée (une bande dentelée de 340 × 70, plis et soudure) pend du coin haut droit. Les filets séparent : 1px trame sur le noir, 2px noir sur le carton. Les objets posés ou suspendus penchent, chacun d'un angle fixe : l'étiquette du hero repose à -3,5°, les mini-étiquettes à ±1,5° en alternance, l'autocollant « Scellé » à -3° ; sur une vitrine, le sachet ouvert à -2,5°, sa tête à 17°, l'écran à +1,5° dans l'ouverture, l'autocollant « Échantillon » à +3,5°, et l'étiquette de la pièce à +1,5° dès 1024px (droite au téléphone). L'écran filmé est un rectangle à angles droits cadré de 1px lisière ; le navigateur a une barre de 30px et un champ d'adresse noir, sans boutons de fenêtre.
 
 **The Clipped Corner Rule.** Une étiquette cartonnée a ses deux coins hauts coupés, jamais arrondis, et tout autre conteneur reste à angles droits. Seul l'œillet est rond.
 
@@ -289,6 +335,8 @@ Imprimés, carrés, en capitales espacées : un bouton est un libellé qu'on pre
 - **Secondary:** Le bouton en contour : bord 1px blanc, libellé blanc, fond transparent.
 - **Menu:** Une étiquette tissée de 44px de haut (12px, 700, 0.24em) et trois barres de 1.5px dessinées ; « Fermer » prend la même forme avec la croix.
 - **Retourner:** Un bouton texte imprimé sur le carton (11px, 800, 0.16em), dont l'icône tourne de 180° au survol ; il n'existe que si JS tourne (classe `.js`).
+- **Pause / Lecture:** Sous chaque écran filmé, une petite étiquette tissée de 44px (lisière 1px, padding 0 16px, 11px, 700, 0.2em, carton) avec le picto pause ou lecture ; au survol le libellé passe au blanc et le bord au graphite (0.25s). Sur le sachet ouvert, elle est posée en bas à droite de la face ; quand la scène fait 330px ou moins, elle ne montre que son picto (44 × 44) et garde son nom pour les lecteurs d'écran.
+- L'action d'une vitrine est un bouton plein sous la preuve : « Ouvrir la démo » (flèche droite) ou « Voir les looks » (flèche bas, ancre).
 - L'action principale de la page, la souche du CV, n'est pas un bouton mais un morceau de l'étiquette (voir L'étiquette suspendue).
 
 ### Cards / Containers
@@ -304,10 +352,11 @@ Pas de cartes : des étiquettes.
 - **Téléphone :** le bouton Menu ouvre un panneau noir plein écran (dialogue modal, focus piégé, Échap ou « Fermer ») ; liens en Display blanc avec leur index chiné de 12px, bouton plein du CV posé en bas.
 - **Axe des sections (dès 1024px) :** trait de 1px en trame à 40px du bord gauche, repères 00 à 03 (11px, 600, 0.12em, chiné, tiret de 9px en graphite), rempli en chiné au fil de la lecture ; le repère courant passe en blanc avec un tiret de 14px. Il double la navigation pour la souris (`aria-hidden`).
 - **Index de la capsule :** en bas à gauche du hero, les pièces en Title, blanches en production, chinées sinon, soulignées de 2px au survol.
-- **Pied de page :** l'étiquette tissée (nom, « Grind · © 2026 ») et « Retour en haut » en Label chiné.
+- **Sur une vitrine :** l'étiquette tissée ramène à l'accueil ; les liens deviennent « ← La capsule » (flèche gauche), les pièces qui ont une vitrine (la courante en blanc soulignée, `aria-current="page"`), puis Contact. Le menu du téléphone porte les mêmes liens, les pièces précédées de leur index. L'axe des sections, propre à l'accueil, disparaît. Dans la capsule, une pièce qui a une vitrine y mène par le premier de ses liens (« Ouvrir la pièce », « Ouvrir le sachet », flèche droite qui glisse de 3px) ; ailleurs, `adressePiece()` envoie vers la vitrine si elle existe, sinon vers la pièce dans la capsule.
+- **Pied de page :** l'étiquette tissée (nom, « Grind · © 2026 ») et « Retour en haut » en Label chiné, qui remonte au drop ou au haut de la vitrine.
 
 ### Icons
-- SVG d'`Icon.tsx` seulement : viewBox 24, trait 1.75, bouts carrés, sans remplissage, `aria-hidden` (le texte voisin porte le sens). Flèches (bas, haut, droite, diagonale), retourner, plus, fermer, et cinq pictos d'entretien au dos de l'étiquette (lavage, sans chlore, sans séchage, repassage, sans nettoyage).
+- SVG d'`Icon.tsx` seulement : viewBox 24, trait 1.75, bouts carrés, sans remplissage, `aria-hidden` (le texte voisin porte le sens). Flèches (bas, haut, droite, gauche, diagonale), retourner, plus, fermer, pause et lecture (le triangle de lecture est fermé mais reste au trait, sans remplissage), et cinq pictos d'entretien au dos de l'étiquette (lavage, sans chlore, sans séchage, repassage, sans nettoyage).
 - Trois compensations optiques existent : 2.75 sur la flèche de la souche (à côté d'un 900), 1.5 sur la flèche en contour de la prochaine collab et sur les grandes flèches du contact. Elles ne valent pas permission de varier le trait ailleurs.
 
 ### L'étiquette suspendue (signature)
@@ -321,7 +370,7 @@ Le moment de la page : une étiquette cartonnée pend par son cordon au centre d
 - **Mouvement :** le pendule porte la rotation, l'étiquette porte le retournement. Ressort amorti (raideur 34, amortissement 2.1) autour de -3,5°, avec une impulsion quand elle vient d'être accrochée ; le pointeur qui la frôle la pousse (bras de levier plus fort vers le bas) ; le défilement la secoue à peine. Retourner : `rotateY(180deg)` en 0.9s `cubic-bezier(0.2, 0.75, 0.25, 1)`, le focus suit la face visible et la face cachée est `inert`.
 - **Sans mouvement :** elle pend, immobile, à -3,5°, et se retourne sans rotation.
 
-**The One Moment Rule.** Un seul moment écrit : l'étiquette qui tombe, se balance et se retourne. Le seul autre mouvement est le fil de la capsule qui se trace au défilement ; le reste se limite à des transitions d'état (couleur, souche qui se détache, captures qui prennent leur couleur), tout est visible par défaut, et chaque mouvement a un chemin `prefers-reduced-motion` où le contenu est déjà là.
+**The One Moment Rule.** Un seul moment écrit par page. Sur l'accueil, l'étiquette qui tombe, se balance et se retourne, et le seul autre mouvement est le fil de la capsule qui se trace au défilement. Sur une vitrine, le produit qui tourne dans son écran : des sessions réelles en boucle muette, qui ne jouent que visibles (20 % à l'écran), s'arrêtent d'un bouton Pause et restent sur leur affiche sous `prefers-reduced-motion` (le bouton dit alors « Lecture » et le choix revient au visiteur) ; le sachet est déjà ouvert à l'arrivée, sans animation de déchirure. Le reste se limite à des transitions d'état (couleur, souche qui se détache, captures et écrans qui prennent leur couleur, flèches qui glissent), tout est visible par défaut, et chaque mouvement a un chemin `prefers-reduced-motion` où le contenu est déjà là.
 
 ### Le portant et le fil
 Les pièces pendues côte à côte, reliées par leurs vraies interfaces (`Capsule`).
@@ -336,7 +385,18 @@ Une pièce en lookbook : son étiquette, l'étiquette d'entretien pliée dessous
 - **Étiquette d'entretien pliée :** un `details` tissé ; sommaire « Lire l'étiquette d'entretien » en Label et « + » qui tourne de 45° à l'ouverture ; hauteur animée en 0.5s là où `::details-content` est pris en charge ; contenu en 15px, 1.6, titres des points forts en blanc (12px, 800).
 - **Galerie :** cadre 1px trame sur tissé ; image en `grayscale(1) contrast(1.08) brightness(0.9)`, en couleur au survol (0.8s) ou, au toucher, quand elle est visible à 60 % ; légende en Label chiné, sans numéro. La capture qui prouve le plus passe devant (chez Arirang, les notes avant la tierlist encore vide). Deux grandes captures : la seconde décalée à 78 % sur la droite ; de petites captures (Discord) restent côte à côte à leur taille réelle. Les captures (`public/projects/*`) et les logos (`public/logos/*`) sont ceux d'Amir, leur origine est inscrite dans les métadonnées de chaque fichier, et aucune image n'est générée ; `logo-loli.jpg` n'est plus utilisé par la page.
 - **Patron :** la fiche technique d'une pièce sans capture, dessinée sur papier quadrillé : étapes encadrées de 1px carton sur noir (15px, 650), entrée et sortie en capitales (18px, 850, wdth 80), la sortie remplie de blanc, flèches tracées en chiné ; gabarit de sortie en tableau (11px, 0.12em, lignes pointillées, l'équipe rouge en chiné). Le gabarit est un décor `aria-hidden` : la sortie est dite en clair au-dessus.
-- **Sachet scellé :** une pièce privée se montre fermée. Dessin SVG de 400 × 500 : corps tissé, contour, soudures et déchirure en graphite, plis de scellage en trame, bords dentelés, nom imprimé ton sur ton ; autocollant blanc « Scellé » posé à -3° (titre 900, wdth 62 ; note 14px). Ni reflet ni transparence.
+- **Sachet scellé :** dans la capsule, une pièce privée se montre fermée (TCGarden) ; sa vitrine l'ouvre, avec des cartes fictives (voir La vitrine). Dessin SVG de 400 × 500 : corps tissé, contour, soudures et déchirure en graphite, plis de scellage en trame, bords dentelés, nom imprimé ton sur ton ; autocollant blanc « Scellé » posé à -3° (titre 900, wdth 62 ; note 14px). Ni reflet ni transparence.
+
+### La vitrine
+La pièce de la capsule une fois ouverte, à sa propre adresse (`Vitrine`, `Ecran`).
+- **Sachet ouvert :** le dessin du sachet scellé, déchiré au pointillé, sur sa grille de 600 unités (voir Shapes) : dos et tête arrachée derrière, écran au milieu, face devant avec le nom imprimé ton sur ton, plis et soudure. Autocollant blanc « Échantillon » en bas à gauche de la face (236 unités, 150px au moins ; titre 900, wdth 62, 40 unités, 20px au moins ; note 14 unités, 12px au moins) qui dit ce que sont les données (« Ligue fictive, données de démonstration. », « Cartes fictives, session filmée en local. »).
+- **Écran filmé :** un téléphone (9:19,5, 318 unités de large) ou une fenêtre de navigateur (16:10, 452 unités, barre de 30px avec l'adresse de la démo). Fond tissé, lisière 1px, vidéo WebM VP9 muette en boucle avec son affiche WebP, dimensions réelles posées pour ne rien décaler ; l'`aria-label` dit ce que montre la session. Couleur selon la Color In Captures Rule.
+- **Étiquette de la pièce :** l'étiquette de pièce, en plus grand (padding 56px 32px 30px, coins à 28px, œillet de 24px, nom en h1), chinée tant que la pièce n'est pas en production ; la liste dit Statut, Échantillon (la nature des données montrées) et Relié à (chaque interface en `code`, une par ligne).
+- **Étiquette de suivi :** la preuve, une étiquette tissée à repli gauche de 9px et surpiqûre à 4px : deux faits datés côte à côte, séparés d'un filet lisière ; libellé chiné, chiffre en Chiffre carton, détail daté en 13px #c9c9c5. Un fait n'y entre que daté et vérifiable.
+- **Look :** un moment du produit dans son écran (Pause dessous, centré), puis son nom en Headline, sa légende, et la mention des données en Label chiné (« Session réelle filmée en local · ligue fictive »). Chaque look porte cette mention.
+- **Comment c'est cousu :** l'étiquette d'entretien dépliée en grand bloc tissé (repli gauche de 14px, surpiqûre à 6px) : à gauche Composition (15px, 600, la casse des outils gardée), Interfaces (lien vers la pièce reliée, `code`, phrase en #c9c9c5) et Sources ; à droite les coutures, des choix d'ingénierie chiffrés, séparées par des filets lisière, sans numéro.
+- **La suite :** l'étiquette de l'autre pièce entière, cliquable (« Ouvrir la pièce » sous un filet noir de 2px, flèche qui glisse de 4px), et « Retour à la capsule » en Headline carton, flèche gauche qui recule de 6px, blanc au survol.
+- **Démo figée :** `/projets/garden/demo/` est une copie figée de Garden servie telle quelle, avec ses propres styles et son bandeau « Démo figée ». C'est un artefact extérieur embarqué, pas une surface de ce système : rien de ce fichier ne s'y applique, et rien de ses styles ne revient ici.
 
 ### Les collabs
 La loi de couleur à l'état pur (`Collabs`).
@@ -357,7 +417,8 @@ La loi de couleur à l'état pur (`Collabs`).
 - **Do** bâtir un nouvel élément à partir des objets existants (étiquette cartonnée, étiquette tissée, étiquette d'entretien, code-barres, sachet) plutôt qu'avec une carte générique.
 - **Do** régler la hiérarchie par l'axe wdth d'Archivo : 62 pour les noms, 100 pour le texte, 110 à 115 pour les étiquettes tissées.
 - **Do** écrire une stack comme une ligne de composition séparée par « · ».
-- **Do** garder les captures en `grayscale(1) contrast(1.08) brightness(0.9)` au repos et les révéler au survol, ou à l'écran au toucher.
+- **Do** garder les captures et les écrans filmés en `grayscale(1) contrast(1.08) brightness(0.9)` au repos et les révéler au survol, ou à l'écran au toucher ; seul l'écran du sachet ouvert, sujet du premier écran d'une vitrine, est en couleur dès l'arrivée.
+- **Do** montrer un produit en marche par une vraie session filmée (WebM muet en boucle, affiche WebP, provenance dans le `.webp.json` voisin), avec la mention de ses données sous chaque look et un bouton Pause.
 - **Do** mettre en tête d'une galerie la capture qui prouve le plus : une vue remplie avant une vue vide.
 - **Do** écrire le texte dans `src/data/content.ts` et le passer par `insecable()`, `composition()` ou `<MotsComposes>`.
 - **Do** donner à chaque mouvement un chemin `prefers-reduced-motion` où le contenu est déjà là.
@@ -370,11 +431,12 @@ La loi de couleur à l'état pur (`Collabs`).
 - **Don't** descendre sous 4,5:1 pour un texte qui porte une information : le chiné sur noir, à 5,7:1, est le plancher pratique.
 - **Don't** utiliser d'icône glyphe, d'emoji ou de police d'icônes : seulement les SVG d'`Icon.tsx`, au trait 1.75 et bouts carrés.
 - **Don't** exprimer un statut par un badge, une pastille ou un point de couleur, ni une stack par des pastilles de technos.
-- **Don't** introduire de couleur hors des captures : ni accent, ni dégradé néon sur noir.
+- **Don't** introduire de couleur hors des captures et des écrans filmés : ni accent, ni dégradé néon sur noir.
 - **Don't** aligner les projets en grille de cartes égales.
 - **Don't** arrondir un conteneur, un bouton ou une étiquette : seul l'œillet est rond.
 - **Don't** ajouter de verre, de flou d'arrière-plan ou d'ombre d'élévation.
 - **Don't** confier une information à une impression ton sur ton : elle répète toujours un texte lisible posé à côté.
-- **Don't** ajouter un second moment écrit : l'étiquette reste le seul, le fil qui se trace est le seul autre mouvement.
-- **Don't** montrer une carte TCGarden réelle : une pièce privée se montre en sachet scellé.
-- **Don't** générer d'image : les captures et les logos sont ceux d'Amir, avec leur provenance dans leurs métadonnées.
+- **Don't** ajouter un second moment écrit sur une page : sur l'accueil, l'étiquette reste le seul et le fil qui se trace le seul autre mouvement ; sur une vitrine, le produit filmé est le seul, et le sachet ne se déchire pas sous les yeux.
+- **Don't** lancer une vidéo hors de l'écran ou sous `prefers-reduced-motion` : elle reste sur son affiche jusqu'à ce que le visiteur la lance.
+- **Don't** montrer une carte TCGarden réelle (les cartes sont de vraies personnes) : dans la capsule la pièce reste en sachet scellé, et sa vitrine ne filme que des cartes fictives, dites comme telles sur l'autocollant, l'étiquette et chaque look.
+- **Don't** générer d'image : les captures, les sessions filmées et les logos sont ceux d'Amir, avec leur provenance dans leurs métadonnées.
