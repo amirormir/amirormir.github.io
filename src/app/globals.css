@@ -420,6 +420,49 @@ code {
   vector-effect: non-scaling-stroke;
 }
 
+/* Un pendentif (Pendentif.tsx) : l'image rendue d'avance, au repos, est là dès
+   le premier affichage ; le canvas posé dessus prend le relais quand son shader
+   est compilé (data-vivant), dans la même image et au repos. Pas de fondu : le
+   métal ne transparaît jamais. */
+.pendentif {
+  position: relative;
+}
+.pendentif > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pendentif > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.pendentif[data-vivant] > canvas {
+  visibility: visible;
+}
+.pendentif[data-vivant] > img {
+  visibility: hidden;
+}
+
+/* La breloque : le pendentif « IA » en chrome, sa bélière refermée sur les
+   deux brins du cordon juste au-dessus de l'œillet. Il est cadré en 3:2 sur
+   l'axe de la bélière, à 18,4 % du haut : la translation pose la bélière sur
+   le cordon. Objet qui pend devant le carton, elle y porte son ombre. */
+.breloque {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tag-top) + var(--u) * 0.4);
+  z-index: 2;
+  width: calc(var(--u) * 5.3);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  translate: -50% -18.4%;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(var(--u) * 0.3) calc(var(--u) * 0.35) rgb(0 0 0 / 0.35));
+}
+
 /* Le pendule porte la rotation (écrite par HangTag), l'étiquette porte le
    retournement : deux transformations qui ne se marchent jamais dessus. */
 .pendule {
@@ -1881,32 +1924,30 @@ code {
 /* ==========================================================================
    03 · CONTACT
    ========================================================================== */
-/* L'impression ton sur ton du bas, comme « DROP 26 » en haut : la signature,
-   que l'étiquette tissée IRADI AMIR répète en lisible. */
-.contact {
-  isolation: isolate;
-  overflow: clip;
+/* La signature du bas : le pendentif « IA » en chrome, en grand, celui que la
+   breloque porte en petit sur le cordon. Au téléphone il se range à droite
+   sous l'introduction ; dès 1024px il prend la colonne de droite, sous le
+   titre, et l'introduction reste collée au titre. */
+.signature {
+  display: block;
+  width: min(60vw, 260px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 20px 0 0 auto;
 }
-.contact-print {
-  position: absolute;
-  left: 50%;
-  top: clamp(40px, 6vw, 96px);
-  z-index: -1;
-  translate: -50% 0;
-  font-size: 40vw;
-  line-height: 0.8;
-  font-weight: 900;
-  font-variation-settings: "wdth" 62;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #151515;
-  user-select: none;
-  pointer-events: none;
-}
-@media (max-width: 639px) {
-  .contact-print {
-    display: none;
+@media (min-width: 1024px) {
+  .contact-tete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 32px;
+  }
+  .contact-titre {
+    grid-column: 1 / -1;
+  }
+  .signature {
+    width: clamp(260px, 25vw, 380px);
+    margin: 0;
   }
 }
 .contact-titre {
@@ -2692,9 +2733,71 @@ code {
 }
 
 /* ==========================================================================
+   LA PELLICULE — le grain posé sur tout l'écran
+   ========================================================================== */
+/* Les points sont tirés au hasard par Grain.tsx. Le motif se répète tous les
+   160px : le calque déborde d'une demi-texture de chaque côté et saute dans
+   ce débord (±80px suffisent pour toutes les positions du motif), dix
+   positions par seconde comme une pellicule, sans jamais découvrir un bord. */
+.grain {
+  position: fixed;
+  inset: -80px;
+  z-index: 70;
+  pointer-events: none;
+  background-image: var(--bruit);
+  background-size: 160px 160px;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  animation: grain 0.7s steps(1) infinite;
+}
+/* La texture est tirée après le premier affichage : elle se développe en
+   fondu plutôt que d'apparaître d'un coup sur le carton. */
+.grain[data-pret] {
+  opacity: 0.3;
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  14% {
+    transform: translate(-70px, 50px);
+  }
+  28% {
+    transform: translate(55px, -80px);
+  }
+  42% {
+    transform: translate(60px, -30px);
+  }
+  57% {
+    transform: translate(-80px, 65px);
+  }
+  71% {
+    transform: translate(-30px, -60px);
+  }
+  85% {
+    transform: translate(-60px, 35px);
+  }
+}
+@media print {
+  .grain {
+    display: none;
+  }
+  /* Un canvas WebGL s'imprime souvent vide : le pendentif s'imprime en image. */
+  .pendentif > canvas {
+    display: none;
+  }
+  .pendentif[data-vivant] > img {
+    visibility: visible;
+  }
+}
+
+/* ==========================================================================
    REDUCED MOTION — l'étiquette pend, immobile ; tout est déjà là.
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
   .etiquette,
   .souche,
   .regard img,

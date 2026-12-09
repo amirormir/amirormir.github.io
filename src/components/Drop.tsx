@@ -4,6 +4,7 @@ import CodeBarres from "./CodeBarres";
 import HangTag from "./HangTag";
 import Icon from "./Icon";
 import MotsComposes from "./MotsComposes";
+import Pendentif from "./Pendentif";
 import { isLive } from "./Piece";
 
 /** Les pictos d'entretien, imprimés au pied du dos comme sur une vraie étiquette. */
@@ -17,7 +18,8 @@ const pictos = [
 
 /**
  * Drop — le hero. Une étiquette cartonnée pend au centre par son cordon,
- * devant « DROP 26 » imprimé ton sur ton. L'avant porte les faits de
+ * devant « DROP 26 » imprimé ton sur ton ; le pendentif « IA » en chrome est
+ * enfilé sur le cordon, juste au-dessus de l'œillet. L'avant porte les faits de
  * l'alternance, la souche noire est le CV. La capsule est listée en bas à
  * gauche ; en bas à droite, la dernière collab (blanche si elle est en cours,
  * gris chiné sinon) et l'emplacement vide de la prochaine.
@@ -131,6 +133,9 @@ export default function Drop() {
         <path d="M36 0C40 38 54 72 60 100" stroke="#d4d4cf" />
         <path d="M84 0C80 38 66 72 60 100" stroke="#b9b9b3" />
       </svg>
+
+      {/* Avant l'étiquette : elle écoute déjà quand l'étiquette est accrochée. */}
+      <Pendentif mode="breloque" className="breloque" />
 
       <HangTag
         front={avant}

@@ -12,8 +12,8 @@ related_targets: ["src/components","src/data/content.ts"]
 - Action principale : télécharger le CV. Secondaire : contact (email, LinkedIn, GitHub).
 - Preuve : les captures réelles de `content.ts`, les liens réels entre projets (interfaces citées dans `content.ts` et le README de TCGarden), l'alternance chez Equans Ineo (mai 2025 – octobre 2026).
 - Contraintes : export statique, tout le texte dans `content.ts`, aucune carte TCGarden réelle (membres du serveur), aucun prix ni panier malgré l'univers.
-- Moment mémorable : l'étiquette suspendue qui se balance, se retourne, et dont la souche est le CV.
-- Décisions ouvertes : textes TCGarden à relire par Amir. Tranché le 2026-12-08 : Garden et TCGarden, hors ligne (Vercel répond 402), ne sont plus « en production » ; les pseudos réels des captures restent visibles.
+- Moment mémorable : l'étiquette suspendue qui se balance, se retourne, et dont la souche est le CV ; le pendentif « IA » en chrome qui la suit sur son cordon, et qui revient en grand au contact.
+- Décisions ouvertes : textes TCGarden à relire par Amir. Tranché le 2026-12-08 : Garden et TCGarden, hors ligne (Vercel répond 402), ne sont plus « en production » ; les pseudos réels des captures restent visibles. Tranché le 2026-12-09 avec Amir : un pendentif « IA » en chrome (shader WebGL 2, sans image) en breloque sur le cordon de l'étiquette et en grand au contact, à la place de l'impression « IRADI », qui ajoute un second moment en bas de page ; et un grain de pellicule animé sur tout le site (fixe sous prefers-reduced-motion). DESIGN.md suit.
 
 ## Direction contract
 

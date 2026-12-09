@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import { content } from "@/data/content";
+import Grain from "@/components/Grain";
 import Motion from "@/components/Motion";
 
 // Une seule famille : Archivo, avec son axe de largeur (62 → 125).
@@ -36,6 +37,8 @@ export default function RootLayout({
         />
         {/* Chaque page pose son habillage (Frame, main, Footer). */}
         <Motion>{children}</Motion>
+        {/* La pellicule, par-dessus tout ce qui est à l'écran. */}
+        <Grain />
       </body>
     </html>
   );

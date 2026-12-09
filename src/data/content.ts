@@ -365,8 +365,6 @@ export interface Content {
   };
   contact: {
     title: string;
-    /** Impression ton sur ton derrière le contact. */
-    print: string;
     intro: string;
     links: ContactLink[];
   };
@@ -1136,7 +1134,6 @@ export const content: Content = {
   /* --- Contact ------------------------------------------------------------ */
   contact: {
     title: "On en parle ?",
-    print: "Iradi",
     intro:
       "Un projet, une opportunité, ou juste envie d'échanger sur l'un de ces chantiers.",
     links: [

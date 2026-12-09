@@ -11,12 +11,16 @@ const REPOS = -3.5;
 const RAIDEUR = 34;
 const AMORTI = 2.1;
 
+/** Chaque poussée sur l'étiquette, annoncée à la breloque du cordon (vitesse en °/s). */
+export const SECOUSSE = "etiquette:secousse";
+
 /**
  * HangTag — l'étiquette suspendue du hero, le seul moment écrit du site.
  *
  *  • Elle pend à son œillet, déjà visible, puis se balance (ressort amorti).
  *  • Le pointeur qui la frôle la pousse, plus fort vers le bas de l'étiquette.
  *  • Le bouton la retourne : l'avant (les faits) et le dos (le label).
+ *  • Chaque poussée est annoncée (SECOUSSE) : la breloque du cordon se tord.
  *  • prefers-reduced-motion : elle pend, immobile, et se retourne sans rotation.
  *
  * Le pendule porte la rotation, l'étiquette porte le retournement.
@@ -52,7 +56,9 @@ export default function HangTag({
     let raf = 0;
 
     const pas = (t: number) => {
-      const dt = Math.min(0.032, (t - dernier) / 1000);
+      // Une image restée en attente pendant une longue tâche porte une heure
+      // antérieure à la poussée : jamais de pas négatif, il emballerait le ressort.
+      const dt = Math.max(0, Math.min(0.032, (t - dernier) / 1000));
       dernier = t;
       vitesse += (-RAIDEUR * (angle - REPOS) - AMORTI * vitesse) * dt;
       angle += vitesse * dt;
@@ -69,6 +75,7 @@ export default function HangTag({
 
     pousser.current = (v) => {
       vitesse += v;
+      window.dispatchEvent(new CustomEvent(SECOUSSE, { detail: v }));
       if (raf) return;
       dernier = performance.now();
       raf = requestAnimationFrame(pas);

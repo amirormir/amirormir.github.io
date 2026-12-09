@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T23:18:42.452Z",
+  "generatedAt": "2026-12-09T03:58:40.293Z",
   "title": "Design System: Le Drop — IRADI Amir",
   "extensions": {
     "colorMeta": {
@@ -218,13 +218,18 @@
         "name": "autocollant",
         "value": "box-shadow: 0 10px 24px rgb(0 0 0 / 0.45)",
         "purpose": "Sous l'autocollant posé de travers sur le sachet : « Scellé » dans la capsule (-3°), « Échantillon » sur le sachet ouvert d'une vitrine (+3,5°)."
+      },
+      {
+        "name": "breloque",
+        "value": "filter: drop-shadow(0 calc(var(--u) * 0.3) calc(var(--u) * 0.35) rgb(0 0 0 / 0.35))",
+        "purpose": "Sous le pendentif qui pend devant le carton de l'étiquette. Le pendentif du contact tourne dans le noir, sans ombre."
       }
     ],
     "motion": [
       {
         "name": "ressort-etiquette",
         "value": "ressort amorti : raideur 34, amortissement 2.1, repos -3.5deg (requestAnimationFrame)",
-        "purpose": "Le seul moment écrit : l'étiquette pend, se balance, réagit au pointeur (±28 au plus) et au défilement (±6). Absent sous prefers-reduced-motion."
+        "purpose": "Le moment du haut de l'accueil : l'étiquette pend, se balance, réagit au pointeur (±28 au plus) et au défilement (±6) ; chaque poussée est annoncée à la breloque (événement etiquette:secousse). Pas de temps borné entre 0 et 32 ms. Absent sous prefers-reduced-motion."
       },
       {
         "name": "retournement",
@@ -255,6 +260,26 @@
         "name": "ecran-filme",
         "value": "vidéo WebM VP9 muette en boucle (preload none), jouée quand 20 % de l'écran est visible ; bouton Pause / Lecture",
         "purpose": "Le seul moment écrit d'une vitrine : le produit qui tourne dans son écran. Sous prefers-reduced-motion, il reste sur son affiche WebP et le bouton dit « Lecture ». Le sachet est déjà ouvert à l'arrivée, sans animation de déchirure."
+      },
+      {
+        "name": "breloque",
+        "value": "ressort de torsion : raideur 6, amortissement 2.4, repos 0.3 rad (requestAnimationFrame) ; poussée de l'étiquette × 0.1 (°/s en rad/s)",
+        "purpose": "Le pendentif chromé sur le cordon tourne autour de sa bélière quand l'étiquette est poussée : une cinquantaine de degrés à l'accroche, posé moins de 5 s plus tard. Image fixe de trois quarts, sans shader, sous prefers-reduced-motion."
+      },
+      {
+        "name": "signature",
+        "value": "ressort vers un tour plus loin : raideur 4, amortissement 3.2 (ζ 0.8) ; 90 % du tour en 1.5 s, 5° de dépassement, à 2° près en 3.5 s, immobile à 4.3 s",
+        "purpose": "Le moment du bas de l'accueil (et la fin de chaque vitrine) : le pendentif du contact fait un tour la première fois qu'il est visible à 35 %, au relais s'il est déjà en vue. Défilement (0.8 rad/s au plus) et pointeur (2 rad/s au plus) le font tressaillir. Image fixe de trois quarts, sans shader, sous prefers-reduced-motion."
+      },
+      {
+        "name": "pellicule",
+        "value": "fondu d'arrivée opacity 0.6s ease-out, puis steps(1), 0.7s en boucle : sept positions dans un débord de 80px (dix par seconde)",
+        "purpose": "Le grain posé sur tout l'écran (calque fixe, z-index 70, opacité 0.3, sans clic), développé en fondu quand sa texture est prête. Immobile sous prefers-reduced-motion, masqué à l'impression."
+      },
+      {
+        "name": "relais-pendentif",
+        "value": "aucun fondu : le canvas remplace l'image rendue d'avance dans la même image, au repos (data-vivant) ; les poussées reçues entre-temps attendent, usées avec une constante de 1.5 s",
+        "purpose": "Le métal est là dès le premier affichage ; le shader se compile sans bloquer la page (0.2 s sous Windows) et ne prend le relais qu'au repos, puis le mouvement commence. Sous prefers-reduced-motion ou sans WebGL 2, pas de relais : l'image reste."
       }
     ],
     "breakpoints": [
@@ -396,19 +421,27 @@
       "description": "La preuve d'une vitrine : une étiquette tissée à repli gauche et surpiqûre, deux faits d'usage datés côte à côte, chiffre en carton condensé.",
       "html": "<div class='ds-su-fond'><dl class='ds-suivi'><div><dt>Joueurs</dt><dd><b>61</b><span>classés en saison&nbsp;1 des customs, relevé du 13&nbsp;mai&nbsp;2026</span></dd></div><div><dt>Participations</dt><dd><b>1&nbsp;316</b><span>aux parties 5v5 de cette même saison</span></dd></div></dl></div>",
       "css": ".ds-su-fond{padding:32px;background:var(--color-noir,#0b0b0b);font-family:var(--font-sans,'Archivo','Arial Narrow',system-ui,sans-serif)} .ds-suivi{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px;margin:0;padding:18px 20px 18px 34px;background:var(--color-tisse,#141414);border:1px solid #262626;color:var(--color-carton,#efefec)} .ds-suivi::before{content:'';position:absolute;inset:4px 4px 4px 15px;border:1px dashed #3b3b3a;pointer-events:none} .ds-suivi::after{content:'';position:absolute;inset:0 auto 0 0;width:9px;background:#0f0f0f;border-right:1px solid #262626} .ds-suivi>div:first-child{padding-right:18px} .ds-suivi>div+div{padding-left:18px;border-left:1px solid #262626} .ds-suivi dt{font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--color-chine,#8a8a87)} .ds-suivi dd{margin:10px 0 0} .ds-suivi b{display:block;font-size:clamp(2.5rem,3.6vw,3.5rem);line-height:.9;font-weight:900;font-variation-settings:'wdth' 62;color:var(--color-carton,#efefec)} .ds-suivi span{display:block;margin-top:8px;font-size:13px;line-height:1.45;text-wrap:pretty;color:#c9c9c5}"
+    },
+    {
+      "name": "Pendentif chromé",
+      "kind": "custom",
+      "refersTo": "pendentif",
+      "description": "Le monogramme « IA » en métal : breloque sur le cordon de l'étiquette, signature en grand au contact. Le vrai est calculé à chaque image par le shader de lib/chrome.ts ; cet aperçu montre l'image rendue d'avance par ce même shader, au repos (de trois quarts) : celle qui tient la place avant le relais, et qui reste sans mouvement ou sans WebGL 2.",
+      "html": "<div class='ds-pd-fond'><img class='ds-pd-signature' src='/chrome/pendentif-signature.webp' alt='' width='760' height='760'><div class='ds-pd-carton'><img class='ds-pd-breloque' src='/chrome/pendentif-breloque.webp' alt='' width='288' height='192'></div></div>",
+      "css": ".ds-pd-fond{display:flex;align-items:center;gap:32px;padding:32px;background:var(--color-noir,#0b0b0b)} .ds-pd-signature{width:200px;height:auto} .ds-pd-carton{padding:24px 32px;background:var(--color-carton,#efefec)} .ds-pd-breloque{display:block;width:96px;height:auto;filter:drop-shadow(0 5px 6px rgb(0 0 0 / 0.35))}"
     }
   ],
   "narrative": {
     "northStar": "Le Drop",
-    "overview": "Le portfolio est mis en scène comme le drop d'une capsule streetwear. Amir est l'étiquette suspendue : un carton qui pend à son cordon au centre du premier écran, imprimé des faits de l'alternance comme une étiquette d'entretien, et dont la souche détachable est le CV. Les projets sont les pièces de la capsule, chacune étiquetée (composition, statut, entretien) et reliée aux autres par ses vraies interfaces ; les entreprises sont des collabs ; le contact est la prochaine collab, un emplacement encore vide. Tout le vocabulaire visuel vient de la confection et du merch de rap : étiquettes cartonnées à œillet et cordon, étiquettes tissées surpiquées, étiquettes d'entretien, codes-barres, perforations, sachet scellé.\n\nL'atmosphère tient dans les mots d'Amir : sombre, artistique, esthétique rappeur en noir, blanc et gris, minimaliste. Le fond est un noir textile tissé en sergé, les objets sont en carton ou en tissu, et la couleur n'existe que dans les captures et les sessions filmées des projets, révélée quand on les regarde. Une seule famille, Archivo, va du condensé noir des noms au large des étiquettes tissées. La densité est celle d'un lookbook : peu d'objets par écran, des titres immenses, et de petits libellés en capitales espacées qui jouent l'impression sur le carton.\n\nLe monde refuse le portfolio de développeur par défaut : la grille de cartes égales, les pastilles de technos, le dégradé néon sur noir. Un seul moment est écrit, l'étiquette qui se balance et se retourne ; le reste est visible d'emblée, et seuls les liens de la capsule se tracent au défilement.\n\nDeux pièces ont aussi leur vitrine, une page à elles (`/projets/garden/`, `/projets/tcgarden/`) : la pièce une fois ouverte. Le sachet de la capsule y est déchiré à son pointillé, sa tête arrachée pend de travers, et le produit en sort déjà en marche, filmé sur une vraie session dans un téléphone ou une fenêtre de navigateur. Le même monde, sans changement de matière : l'étiquette chinée de la pièce, une étiquette de suivi tissée pour la preuve d'usage, les looks du produit en lookbook alterné, puis l'étiquette d'entretien dépliée. Là, le moment écrit n'est plus l'étiquette mais le produit qui tourne dans son écran.",
+    "overview": "Le portfolio est mis en scène comme le drop d'une capsule streetwear. Amir est l'étiquette suspendue : un carton qui pend à son cordon au centre du premier écran, imprimé des faits de l'alternance comme une étiquette d'entretien, et dont la souche détachable est le CV. Les projets sont les pièces de la capsule, chacune étiquetée (composition, statut, entretien) et reliée aux autres par ses vraies interfaces ; les entreprises sont des collabs ; le contact est la prochaine collab, un emplacement encore vide. Tout le vocabulaire visuel vient de la confection et du merch de rap : étiquettes cartonnées à œillet et cordon, étiquettes tissées surpiquées, étiquettes d'entretien, codes-barres, perforations, sachet scellé.\n\nL'atmosphère tient dans les mots d'Amir : sombre, artistique, esthétique rappeur en noir, blanc et gris, minimaliste. Le fond est un noir textile tissé en sergé, les objets sont en carton ou en tissu, et la couleur n'existe que dans les captures et les sessions filmées des projets, révélée quand on les regarde. Une seule famille, Archivo, va du condensé noir des noms au large des étiquettes tissées. La densité est celle d'un lookbook : peu d'objets par écran, des titres immenses, et de petits libellés en capitales espacées qui jouent l'impression sur le carton.\n\nLe monde refuse le portfolio de développeur par défaut : la grille de cartes égales, les pastilles de technos, le dégradé néon sur noir. L'accueil écrit deux moments, un objet à chaque bout de la page : en haut, l'étiquette qui se balance et se retourne, avec le pendentif « IA » en chrome refermé sur son cordon, qui se tord quand on la pousse ; en bas, au contact, le même pendentif en grand, qui fait un tour en arrivant. Le reste est visible d'emblée, seuls les liens de la capsule se tracent au défilement, et une pellicule de grain passe sur tout l'écran.\n\nLe chrome est le seul métal du monde, la quincaillerie du merch : le monogramme « IA » en capitales noires condensées, gonflé comme un coussin, avec sa bélière. Il est calculé en direct par un shader (ni image ni bibliothèque) et reflète un studio noir et blanc : il reste achromatique comme le reste.\n\nDeux pièces ont aussi leur vitrine, une page à elles (`/projets/garden/`, `/projets/tcgarden/`) : la pièce une fois ouverte. Le sachet de la capsule y est déchiré à son pointillé, sa tête arrachée pend de travers, et le produit en sort déjà en marche, filmé sur une vraie session dans un téléphone ou une fenêtre de navigateur. Le même monde, sans changement de matière : l'étiquette chinée de la pièce, une étiquette de suivi tissée pour la preuve d'usage, les looks du produit en lookbook alterné, puis l'étiquette d'entretien dépliée. Là, le moment écrit n'est plus l'étiquette mais le produit qui tourne dans son écran.",
     "keyCharacteristics": [
       "Achromatique : noir textile, gris chiné, carton d'étiquette, blanc pur ; aucune couleur hors des captures et des écrans filmés.",
       "Le statut se lit dans la matière : blanc pour ce qui tourne en production ou la collab en cours, gris chiné pour l'archive, contour vide pour la prochaine collab.",
       "Une seule famille, Archivo, pilotée par son axe de largeur (wdth 62 à 115) et sa graisse (300 à 900).",
-      "Les composants sont des objets de confection : étiquette cartonnée, étiquette tissée, étiquette d'entretien, code-barres, sachet scellé, sachet ouvert.",
-      "Angles droits ; le carton a ses coins hauts coupés, seul l'œillet est rond.",
-      "Plat : la profondeur vient de la matière (sergé, ton sur ton, carton qui pend), pas des ombres.",
-      "Un seul moment écrit par page : l'étiquette suspendue sur l'accueil, le produit filmé dans son écran sur une vitrine ; chacun a un chemin sans mouvement."
+      "Les composants sont des objets de confection : étiquette cartonnée, étiquette tissée, étiquette d'entretien, code-barres, sachet scellé, sachet ouvert ; une seule pièce de métal, le pendentif chromé « IA ».",
+      "Angles droits ; le carton a ses coins hauts coupés ; seuls l'œillet et la bélière du pendentif sont ronds.",
+      "Plat : la profondeur vient de la matière (sergé, ton sur ton, carton qui pend, métal qui reflète), pas des ombres ; un grain de pellicule passe sur tout.",
+      "Des moments comptés : sur l'accueil, l'étiquette suspendue et sa breloque en haut, le pendentif qui tourne au contact en bas ; sur une vitrine, le produit filmé dans son écran. Chacun a un chemin sans mouvement."
     ],
     "rules": [
       {
@@ -423,7 +456,7 @@
       },
       {
         "name": "The Tone-on-Tone Rule",
-        "body": "Les impressions ton sur ton sont un décor de l'OWN-WORLD, un cran au-dessus de leur fond : « DROP 26 » en #151515 sur le noir du hero (1,08:1), « IRADI » en #151515 derrière le contact (1,08:1), « TCGarden » en #1f1f1e sur le sachet #141414 (1,12:1), et le nom de la pièce en #1f1f1e sur la face du sachet ouvert d'une vitrine (« GARDEN », « TCGARDEN », 128 unités de la grille du sachet). Elles sont `aria-hidden` et répètent un texte lisible posé juste à côté (« Drop 2026 » sur l'étiquette, l'étiquette tissée IRADI AMIR toujours à l'écran, le nom de la pièce sur son étiquette). Le détecteur les signale toujours, en conseil pour « DROP 26 » et en avertissement pour « IRADI » : c'est un écart accepté (du texte purement décoratif, hors des exigences de contraste), pas un contraste validé, et aucune information ne repose jamais sur elles.",
+        "body": "Les impressions ton sur ton sont un décor de l'OWN-WORLD, un cran au-dessus de leur fond : « DROP 26 » en #151515 sur le noir du hero (1,08:1), « TCGarden » en #1f1f1e sur le sachet #141414 (1,12:1), et le nom de la pièce en #1f1f1e sur la face du sachet ouvert d'une vitrine (« GARDEN », « TCGARDEN », 128 unités de la grille du sachet). Elles sont `aria-hidden` et répètent un texte lisible posé juste à côté (« Drop 2026 » sur l'étiquette, le nom de la pièce sur son étiquette). Le détecteur les signale toujours, en conseil pour « DROP 26 » : c'est un écart accepté (du texte purement décoratif, hors des exigences de contraste), pas un contraste validé, et aucune information ne repose jamais sur elles.",
         "section": "colors"
       },
       {
@@ -453,17 +486,17 @@
       },
       {
         "name": "The Physical Shadow Rule",
-        "body": "Une ombre n'existe que sous un objet physique qui se détache du tissu (l'étiquette qui pend, l'autocollant posé). L'écran filmé n'a pas d'ombre : il est posé dans le sachet, cadré de lisière. Pas d'ombre d'élévation sur un bloc, un bouton ou une étiquette posée à plat.",
+        "body": "Une ombre n'existe que sous un objet physique qui se détache du tissu (l'étiquette qui pend, la breloque qui pend devant elle, l'autocollant posé). L'écran filmé n'a pas d'ombre : il est posé dans le sachet, cadré de lisière. Pas d'ombre d'élévation sur un bloc, un bouton ou une étiquette posée à plat.",
         "section": "elevation"
       },
       {
         "name": "The Clipped Corner Rule",
-        "body": "Une étiquette cartonnée a ses deux coins hauts coupés, jamais arrondis, et tout autre conteneur reste à angles droits. Seul l'œillet est rond.",
+        "body": "Une étiquette cartonnée a ses deux coins hauts coupés, jamais arrondis, et tout autre conteneur reste à angles droits. Seuls l'œillet et la bélière du pendentif sont ronds : ce sont des anneaux, pas des conteneurs.",
         "section": "shapes"
       },
       {
         "name": "The One Moment Rule",
-        "body": "Un seul moment écrit par page. Sur l'accueil, l'étiquette qui tombe, se balance et se retourne, et le seul autre mouvement est le fil de la capsule qui se trace au défilement. Sur une vitrine, le produit qui tourne dans son écran : des sessions réelles en boucle muette, qui ne jouent que visibles (20 % à l'écran), s'arrêtent d'un bouton Pause et restent sur leur affiche sous `prefers-reduced-motion` (le bouton dit alors « Lecture » et le choix revient au visiteur) ; le sachet est déjà ouvert à l'arrivée, sans animation de déchirure. Le reste se limite à des transitions d'état (couleur, souche qui se détache, captures et écrans qui prennent leur couleur, flèches qui glissent), tout est visible par défaut, et chaque mouvement a un chemin `prefers-reduced-motion` où le contenu est déjà là.",
+        "body": "Des moments comptés, un objet à chaque bout de la page. Sur l'accueil, en haut, l'étiquette qui tombe, se balance et se retourne, et sa breloque qui se tord avec elle ; en bas, au contact, le pendentif qui fait un tour en arrivant puis se pose ; le seul autre mouvement est le fil de la capsule qui se trace au défilement. Le contact et son pendentif terminent aussi chaque vitrine. Sur une vitrine, le produit qui tourne dans son écran : des sessions réelles en boucle muette, qui ne jouent que visibles (20 % à l'écran), s'arrêtent d'un bouton Pause et restent sur leur affiche sous `prefers-reduced-motion` (le bouton dit alors « Lecture » et le choix revient au visiteur) ; le sachet est déjà ouvert à l'arrivée, sans animation de déchirure. Le reste se limite à des transitions d'état (couleur, souche qui se détache, captures et écrans qui prennent leur couleur, flèches qui glissent), tout est visible par défaut, et chaque mouvement a un chemin `prefers-reduced-motion` où le contenu est déjà là. La pellicule n'est pas un moment : c'est la matière de l'image, partout et toujours pareille.",
         "section": "components"
       }
     ],
@@ -477,6 +510,7 @@
       "Do mettre en tête d'une galerie la capture qui prouve le plus : une vue remplie avant une vue vide.",
       "Do écrire le texte dans `src/data/content.ts` et le passer par `insecable()`, `composition()` ou `<MotsComposes>`.",
       "Do donner à chaque mouvement un chemin `prefers-reduced-motion` où le contenu est déjà là.",
+      "Do faire bouger un pendentif parce qu'on le pousse (l'étiquette, le défilement, le pointeur) ou une fois en arrivant, puis le laisser se poser.",
       "Do garder le focus visible : anneau blanc de 2px décalé de 4px, noir sur le carton."
     ],
     "donts": [
@@ -488,13 +522,16 @@
       "Don't exprimer un statut par un badge, une pastille ou un point de couleur, ni une stack par des pastilles de technos.",
       "Don't introduire de couleur hors des captures et des écrans filmés : ni accent, ni dégradé néon sur noir.",
       "Don't aligner les projets en grille de cartes égales.",
-      "Don't arrondir un conteneur, un bouton ou une étiquette : seul l'œillet est rond.",
+      "Don't arrondir un conteneur, un bouton ou une étiquette : seuls l'œillet et la bélière du pendentif sont ronds.",
       "Don't ajouter de verre, de flou d'arrière-plan ou d'ombre d'élévation.",
       "Don't confier une information à une impression ton sur ton : elle répète toujours un texte lisible posé à côté.",
-      "Don't ajouter un second moment écrit sur une page : sur l'accueil, l'étiquette reste le seul et le fil qui se trace le seul autre mouvement ; sur une vitrine, le produit filmé est le seul, et le sachet ne se déchire pas sous les yeux.",
+      "Don't ajouter un moment de plus : sur l'accueil, l'étiquette et sa breloque en haut, le pendentif au contact en bas, et le fil qui se trace le seul autre mouvement ; sur une vitrine, le produit filmé, puis le pendentif du contact qui la termine ; le sachet ne se déchire pas sous les yeux.",
+      "Don't faire tourner un pendentif en boucle ni hors de l'écran : il se pose toujours, de trois quarts.",
+      "Don't laisser vide la place d'un pendentif ni le faire apparaître en fondu : un métal à demi transparent devient du verre. L'image rendue d'avance tient la place, le canvas la relaie au repos, dans la même image.",
+      "Don't ajouter un second métal, une couleur au chrome ou un reflet coloré : le studio est en noir et blanc.",
       "Don't lancer une vidéo hors de l'écran ou sous `prefers-reduced-motion` : elle reste sur son affiche jusqu'à ce que le visiteur la lance.",
       "Don't montrer une carte TCGarden réelle (les cartes sont de vraies personnes) : dans la capsule la pièce reste en sachet scellé, et sa vitrine ne filme que des cartes fictives, dites comme telles sur l'autocollant, l'étiquette et chaque look.",
-      "Don't générer d'image : les captures, les sessions filmées et les logos sont ceux d'Amir, avec leur provenance dans leurs métadonnées."
+      "Don't générer d'image : les captures, les sessions filmées et les logos sont ceux d'Amir, les images de secours du pendentif sont rendues par son propre shader, et chacun porte sa provenance dans ses métadonnées."
     ]
   }
 }
