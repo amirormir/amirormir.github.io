@@ -13,7 +13,7 @@
   --color-chine: #8a8a87; /* gris chiné : secondaire, archive */
   --color-graphite: #4a4a47; /* traits discrets : sachet, repères de l'axe */
   --color-carton: #efefec; /* carton d'étiquette, texte courant */
-  --color-blanc: #ffffff; /* réservé à ce qui est en production */
+  --color-blanc: #ffffff; /* les pièces de la capsule, la collab en cours */
 
   --font-sans: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
 }
@@ -463,8 +463,18 @@ code {
   filter: drop-shadow(0 calc(var(--u) * 0.3) calc(var(--u) * 0.35) rgb(0 0 0 / 0.35));
 }
 
-/* Le pendule porte la rotation (écrite par HangTag), l'étiquette porte le
-   retournement : deux transformations qui ne se marchent jamais dessus. */
+/* La suspension : le cordon, sa breloque et l'étiquette, d'un seul tenant.
+   Elle tourne autour de l'attache du cordon, hors du cadre, 14 u au-dessus
+   du bord ; le pendule tourne en plus autour de l'œillet, l'étiquette porte
+   le retournement : trois transformations qui ne se marchent jamais dessus
+   (rotations écrites par HangTag). */
+.suspension {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--u) * 24.5);
+  transform-origin: 50% calc(var(--u) * -14);
+  will-change: transform;
+}
 .pendule {
   position: relative;
   z-index: 1;
@@ -473,6 +483,7 @@ code {
   font-size: var(--u);
   transform: rotate(-3.5deg);
   transform-origin: 50% 1.6875em;
+  will-change: transform;
   perspective: 100em;
   filter: drop-shadow(0 1.75em 2.25em rgb(0 0 0 / 0.55));
 }
@@ -806,9 +817,6 @@ code {
   text-decoration: none;
   color: var(--color-blanc);
 }
-.capsule-index li a[data-live="false"] {
-  color: var(--color-chine);
-}
 .capsule-index li a:hover .nom-piece {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -943,11 +951,11 @@ code {
     min-height: max(100svh, 720px);
     padding: 0;
   }
-  .drop .pendule {
+  .drop .suspension {
     position: absolute;
     left: 50%;
-    top: var(--tag-top);
-    margin: 0 0 0 calc(var(--u) * -12.25);
+    top: 0;
+    margin-left: calc(var(--u) * -12.25);
   }
   .drop-coins {
     display: contents;
@@ -963,8 +971,8 @@ code {
     left: 64px;
     width: 21em;
   }
-  /* Assez étroit pour que l'étiquette, au plus fort de son balancement
-     (-9,6°), passe à plus de 24 px de la collab. */
+  /* Assez étroit pour que l'étiquette, au plus loin de son balancement
+     (son coin bas à moins de 17 u de l'axe), passe à plus de 24 px de la collab. */
   .coin-collab {
     right: 64px;
     width: 20em;
@@ -1029,73 +1037,96 @@ code {
 }
 
 /* ==========================================================================
-   01 · LA CAPSULE — le portant et le fil
+   01 · LA CAPSULE — le portant et ses cordons
    ========================================================================== */
+/* Sous 1280px, les pièces sont enfilées sur un même cordon qui descend de la
+   barre : il passe derrière chaque carton, de son œillet à la pièce suivante,
+   et porte entre deux pièces l'interface qui les relie. Dès 1280px, elles
+   pendent côte à côte sous la barre, chacune à sa ficelle, et les cordons
+   vont d'œillet en œillet (tracés par Portant). Portant les fait bouger :
+   la chaîne autour des œillets, le portant autour des accroches. */
 .portant {
+  --corde: #d4d4cf; /* le cordon de l'étiquette du hero */
+  --axe: 95px; /* le cordon de la chaîne : le milieu des mini-étiquettes */
   position: relative;
   margin-top: clamp(56px, 8vw, 112px);
-  padding-left: 22px;
 }
-/* La barre du portant (verticale au téléphone, horizontale sur grand écran). */
+/* La barre du portant : à la chaîne, juste assez large pour elle et ses
+   phrases ; au portant, toute la largeur. */
 .portant::before {
   content: "";
   position: absolute;
+  z-index: 2;
   left: 0;
   top: 0;
-  bottom: 0;
-  width: 3px;
+  width: min(100%, 420px);
+  height: 3px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #6b6b68, #3a3a38);
+  background: linear-gradient(180deg, #6b6b68, #3a3a38);
+}
+.portant-cordons {
+  display: none;
 }
 .fil-chaine {
+  position: relative;
+  z-index: 1;
   display: grid;
 }
 .fil-maillon {
   position: relative;
 }
+/* Une pièce, et le bout de cordon qui descend jusqu'à son œillet, devant le
+   carton. */
+.mini-pendu {
+  --tombe: 28px;
+  position: relative;
+  display: block;
+  width: 190px;
+  padding-top: var(--tombe);
+}
+.fil-maillon:first-child .mini-pendu {
+  --tombe: 44px;
+}
+.mini-pendu::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  width: 1.5px;
+  height: calc(var(--tombe) + 18px);
+  margin-left: -0.75px;
+  background: var(--corde);
+}
 .mini-tag {
   position: relative;
-  display: inline-grid;
+  display: grid;
   gap: 2px;
-  width: 190px;
-  margin-left: 28px;
   padding: 30px 18px 16px;
   color: var(--color-noir);
-  background: var(--color-chine);
+  background: var(--color-blanc);
   text-decoration: none;
   clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
-  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.mini-tag[data-live="true"] {
-  background: var(--color-blanc);
-}
-.mini-tag:hover {
-  translate: 0 3px;
-}
-.mini-tag {
-  transform-origin: 12px 21px;
+  transform-origin: 50% 18px;
   rotate: -1.5deg;
+  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .fil-maillon:nth-child(even) .mini-tag {
   rotate: 1.5deg;
 }
-/* La ficelle qui relie le portant à l'étiquette. */
-.fil-maillon::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: -22px;
-  top: 21px;
-  width: 62px;
-  height: 1px;
-  background: #6b6b68;
+.mini-tag:hover {
+  translate: 0 3px;
+}
+/* Le carton est découpé : l'anneau de focus se pose dedans. */
+.mini-tag:focus-visible {
+  outline: 2px solid var(--color-noir);
+  outline-offset: -6px;
 }
 .mini-tag .oeillet {
-  left: 0;
-  top: 15px;
-  margin-left: 6px;
+  top: 12px;
   width: 12px;
   height: 12px;
+  margin-left: -6px;
   background: radial-gradient(circle, var(--color-noir) 0 3px, #77776f 4px 6px);
 }
 .mini-idx {
@@ -1117,35 +1148,27 @@ code {
   letter-spacing: 0.04em;
 }
 
+/* Entre deux pièces : le cordon descend, l'interface y est enfilée, la phrase
+   se lit à côté. */
 .lien {
   position: relative;
   display: grid;
-  grid-template-columns: 44px 1fr;
-  align-items: center;
-  gap: 4px 12px;
-  min-height: 112px;
-  margin-left: 28px;
-  padding-block: 10px;
+  justify-items: start;
+  gap: 10px;
+  min-height: 28px;
+  padding: 26px 0 4px calc(var(--axe) - 14px);
 }
-.lien-cordon {
-  grid-row: 1 / span 2;
-  width: 44px;
-  height: 100%;
-  min-height: 96px;
-  overflow: visible;
-}
-.lien-cordon--h {
-  display: none;
-}
-.lien-cordon path {
-  fill: none;
-  stroke: var(--color-carton);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
+.lien::before {
+  content: "";
+  position: absolute;
+  left: var(--axe);
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: var(--corde);
 }
 .lien-via {
-  justify-self: start;
-  align-self: end;
   position: relative;
   padding: 6px 12px 5px;
   background: var(--color-tisse);
@@ -1164,7 +1187,7 @@ code {
   pointer-events: none;
 }
 .lien-label {
-  align-self: start;
+  margin-left: 30px;
   max-width: 34ch;
   font-size: 13.5px;
   line-height: 1.45;
@@ -1180,18 +1203,24 @@ code {
   color: var(--color-chine);
 }
 
-@media (min-width: 1200px) {
-  .portant {
-    padding: 64px 0 0;
-  }
+@media (min-width: 1280px) {
   .portant::before {
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: auto;
-    width: auto;
-    height: 3px;
-    background: linear-gradient(180deg, #6b6b68, #3a3a38);
+    width: 100%;
+  }
+  .portant-cordons {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .portant-cordons path {
+    fill: none;
+    stroke: var(--corde);
+    stroke-width: 1.5;
+    stroke-linecap: round;
   }
   .fil-chaine {
     display: flex;
@@ -1205,49 +1234,44 @@ code {
   .fil-maillon:last-child {
     flex: 0 0 auto;
   }
-  .fil-maillon::before {
-    left: 95px;
-    top: -64px;
-    width: 1px;
-    height: 82px;
+  /* Chaque pièce pend de la barre par sa ficelle, et le pendule entier
+     tourne autour de son accroche. Un peu plus étroites sous 1440px : les
+     interfaces gardent leur place entre elles. */
+  .mini-pendu,
+  .fil-maillon:first-child .mini-pendu {
+    --tombe: 64px;
+    flex: none;
+    width: clamp(172px, 13.2vw, 190px);
+    transform-origin: 50% 1.5px;
   }
   .mini-tag {
-    flex: none;
-    margin-left: 0;
-    transform-origin: 50% 18px;
-  }
-  .mini-tag .oeillet {
-    left: 50%;
-    top: 12px;
-    margin-left: -6px;
+    padding-inline: 16px;
   }
   .lien {
     flex: 1;
-    grid-template-columns: 1fr;
-    grid-template-rows: 64px auto auto;
+    align-self: stretch;
     justify-items: center;
     min-height: 0;
-    margin: 40px 0 0;
-    padding: 0 12px;
+    padding: 154px 12px 0;
     text-align: center;
   }
-  .lien-cordon--v {
+  .lien::before {
     display: none;
   }
-  .lien-cordon--h {
-    display: block;
-    grid-row: 1;
-    width: calc(100% + 24px);
-    height: 64px;
-    min-height: 0;
-    margin-inline: -12px;
-  }
+  /* L'interface pend au plus bas du cordon : 64px de ficelle, 18px jusqu'au
+     centre de l'œillet, 36px de flèche (FLECHE dans Portant). Centrée sur ce
+     point ; Portant la déplace avec lui. */
   .lien-via {
-    justify-self: center;
-    margin-top: -22px;
+    position: absolute;
+    left: 50%;
+    top: 118px;
+    translate: -50% -50%;
+    padding: 5px 9px 4px;
+    font-size: 12px;
+    letter-spacing: 0.03em;
   }
   .lien-label {
-    margin-top: 12px;
+    margin-left: 0;
     max-width: 26ch;
   }
   .portant figcaption {
@@ -1287,11 +1311,8 @@ code {
   position: relative;
   padding: 48px 28px 28px;
   color: var(--color-noir);
-  background: var(--color-chine);
-  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
-}
-.tag-piece[data-live="true"] {
   background: var(--color-blanc);
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
 }
 .tag-piece .oeillet {
   top: 14px;
@@ -1490,6 +1511,7 @@ code {
   gap: 12px;
 }
 .regard-cadre {
+  position: relative;
   overflow: hidden;
   border: 1px solid var(--color-trame);
   background: var(--color-tisse);
@@ -2183,6 +2205,15 @@ code {
 .ouvert-dos {
   z-index: 0;
 }
+/* Le bord de la face, sous lequel l'écran disparaît : la pellicule ne
+   découpe l'écran que jusque-là (Grain). */
+.ouvert-bord {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  pointer-events: none;
+}
 /* La face passe devant l'écran sans lui voler le survol. */
 .ouvert-face {
   z-index: 2;
@@ -2733,27 +2764,86 @@ code {
 }
 
 /* ==========================================================================
-   LA PELLICULE — le grain posé sur tout l'écran
+   LA PELLICULE — le grain posé sur la page, sauf sur les captures
    ========================================================================== */
-/* Les points sont tirés au hasard par Grain.tsx. Le motif se répète tous les
-   160px : le calque déborde d'une demi-texture de chaque côté et saute dans
+/* Les points sont tirés au hasard par Grain.tsx. Le calque couvre la page
+   (Grain lui donne sa hauteur) et suit son défilement : il y découpe la place
+   de chaque capture et de chaque écran filmé, qui restent nets. Sous l'en-tête
+   et le menu, qui portent leur propre grain. Le motif se répète tous les
+   160px : la texture déborde d'une demi-texture de chaque côté et saute dans
    ce débord (±80px suffisent pour toutes les positions du motif), dix
    positions par seconde comme une pellicule, sans jamais découvrir un bord. */
 .grain {
-  position: fixed;
-  inset: -80px;
-  z-index: 70;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
   pointer-events: none;
-  background-image: var(--bruit);
-  background-size: 160px 160px;
   opacity: 0;
   transition: opacity 0.6s ease-out;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  background-image: var(--bruit);
+  background-size: 160px 160px;
   animation: grain 0.7s steps(1) infinite;
 }
 /* La texture est tirée après le premier affichage : elle se développe en
    fondu plutôt que d'apparaître d'un coup sur le carton. */
-.grain[data-pret] {
+html[data-grain] .grain {
   opacity: 0.3;
+}
+/* Le grain de l'en-tête plein et du menu : la même texture, aux mêmes
+   positions, peinte dans leur boîte. */
+.tete::after,
+.menu-panneau::after {
+  content: "";
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--bruit);
+  background-size: 160px 160px;
+  opacity: 0;
+  animation: grain-fond 0.7s steps(1) infinite;
+}
+.tete::after {
+  position: absolute;
+  transition: opacity 0.4s ease;
+}
+.menu-panneau::after {
+  position: fixed;
+}
+html[data-grain] .tete[data-solid="true"]::after,
+html[data-grain] .menu-panneau::after {
+  opacity: 0.3;
+}
+@keyframes grain-fond {
+  0% {
+    background-position: 0 0;
+  }
+  14% {
+    background-position: -70px 50px;
+  }
+  28% {
+    background-position: 55px -80px;
+  }
+  42% {
+    background-position: 60px -30px;
+  }
+  57% {
+    background-position: -80px 65px;
+  }
+  71% {
+    background-position: -30px -60px;
+  }
+  85% {
+    background-position: -60px 35px;
+  }
 }
 @keyframes grain {
   0% {
@@ -2779,7 +2869,9 @@ code {
   }
 }
 @media print {
-  .grain {
+  .grain,
+  .tete::after,
+  .menu-panneau::after {
     display: none;
   }
   /* Un canvas WebGL s'imprime souvent vide : le pendentif s'imprime en image. */
@@ -2795,7 +2887,9 @@ code {
    REDUCED MOTION — l'étiquette pend, immobile ; tout est déjà là.
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .grain {
+  .grain::before,
+  .tete::after,
+  .menu-panneau::after {
     animation: none;
   }
   .etiquette,

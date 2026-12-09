@@ -4,11 +4,6 @@ import { composition, insecable } from "@/lib/typo";
 import Icon from "./Icon";
 import MotsComposes from "./MotsComposes";
 
-/** Règle de couleur : une pièce en production s'imprime en blanc pur. */
-export function isLive(project: Project) {
-  return /production/i.test(project.status);
-}
-
 /**
  * Piece — une pièce de la capsule, présentée comme dans un lookbook :
  * son étiquette (nom, accroche, composition, statut, liens), l'étiquette
@@ -44,10 +39,7 @@ export default function Piece({
       aria-labelledby={titreId}
     >
       <div className="piece-etiquette">
-        <div
-          className="tag-piece sur-clair"
-          data-live={isLive(project)}
-        >
+        <div className="tag-piece sur-clair">
           <span className="oeillet" aria-hidden="true" />
           {project.logo && (
             <Image
@@ -148,7 +140,7 @@ export default function Piece({
   );
 }
 
-/** Les captures, en gris tant qu'on ne les regarde pas. */
+/** Les captures, en gris tant qu'on ne les regarde pas, et sans grain (data-net). */
 function Galerie({ media }: { media: ProjectMedia[] }) {
   // Les petites captures (Discord) restent à leur taille réelle, côte à côte.
   const petites = media.every((m) => m.width < 800);
@@ -159,6 +151,7 @@ function Galerie({ media }: { media: ProjectMedia[] }) {
         <figure key={m.src} className="regard" data-regard>
           <div
             className="regard-cadre"
+            data-net
             style={petites ? { maxWidth: m.width } : undefined}
           >
             <Image

@@ -37,7 +37,7 @@ export default function RootLayout({
         />
         {/* Chaque page pose son habillage (Frame, main, Footer). */}
         <Motion>{children}</Motion>
-        {/* La pellicule, par-dessus tout ce qui est à l'écran. */}
+        {/* La pellicule, sur toute la page sauf les captures. */}
         <Grain />
       </body>
     </html>

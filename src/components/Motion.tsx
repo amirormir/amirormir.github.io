@@ -5,17 +5,17 @@ import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /**
- * Motion — tout ce qui bouge en dehors de l'étiquette (HangTag).
+ * Motion — tout ce qui bouge en dehors de l'étiquette (HangTag) et des
+ * pièces du portant (Portant).
  *
  *  • Smooth scroll via Lenis, branché au ticker GSAP et à ScrollTrigger.
  *  • Ancres internes : défilement sous l'en-tête, puis focus sur la cible.
  *  • En-tête plein dès qu'on quitte le haut de page.
  *  • Section courante : repère de l'axe allumé, aria-current dans la nav.
  *  • Axe de gauche rempli au fil de la lecture.
- *  • Le fil de la capsule se trace quand le portant entre dans l'écran.
  *  • Au toucher (pas de survol), les captures et les écrans filmés passent
  *    en couleur à l'écran.
- *  • prefers-reduced-motion : défilement natif, fil déjà tracé.
+ *  • prefers-reduced-motion : défilement natif.
  *
  * Tout est visible par défaut : les états de départ ne sont posés qu'ici.
  */
@@ -117,27 +117,6 @@ export default function Motion({ children }: { children: React.ReactNode }) {
             scrollTrigger: { start: 0, end: "max", scrub: true },
           }
         );
-      }
-
-      // --- Le fil de la capsule se trace -----------------------------------
-      if (!reduce) {
-        gsap.utils.toArray<HTMLElement>("[data-fil]").forEach((fil) => {
-          const traits = fil.querySelectorAll("[data-fil-trait]");
-          const etiquettes = fil.querySelectorAll("[data-fil-label]");
-          gsap.set(traits, { strokeDasharray: 1, strokeDashoffset: 1 });
-          gsap.set(etiquettes, { opacity: 0, y: 8 });
-          ScrollTrigger.create({
-            trigger: fil,
-            start: "top 72%",
-            once: true,
-            onEnter: () => {
-              gsap
-                .timeline({ defaults: { ease: "expo.out" } })
-                .to(traits, { strokeDashoffset: 0, duration: 1.2, stagger: 0.22 })
-                .to(etiquettes, { opacity: 1, y: 0, duration: 0.8, stagger: 0.11 }, 0.35);
-            },
-          });
-        });
       }
 
       // Recalage après chargement des polices.

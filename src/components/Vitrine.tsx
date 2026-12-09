@@ -5,7 +5,6 @@ import { composition, insecable } from "@/lib/typo";
 import Ecran from "./Ecran";
 import Icon from "./Icon";
 import MotsComposes from "./MotsComposes";
-import { isLive } from "./Piece";
 
 /** Où mène une pièce : sa vitrine si elle en a une, sinon sa place dans la capsule. */
 export function adressePiece(id: string) {
@@ -54,7 +53,7 @@ export default function Vitrine({ vitrine }: { vitrine: VitrineData }) {
         </div>
 
         <div className="vitrine-fiche">
-          <div className="tag-piece tag-vitrine sur-clair" data-live={isLive(project)}>
+          <div className="tag-piece tag-vitrine sur-clair">
             <span className="oeillet" aria-hidden="true" />
             {project.logo && (
               <Image
@@ -238,7 +237,7 @@ export default function Vitrine({ vitrine }: { vitrine: VitrineData }) {
         <div className="suite-contenu">
           {autre && autrePiece && (
             <a className="suite-piece" href={`/projets/${autrePiece.id}/`}>
-              <span className="tag-piece sur-clair" data-live={isLive(autrePiece)}>
+              <span className="tag-piece sur-clair">
                 <span className="oeillet" aria-hidden="true" />
                 <span className="piece-nom suite-nom">{autrePiece.name}</span>
                 <span className="drop-ligne">
@@ -332,6 +331,7 @@ function SachetOuvert({
 }) {
   const kind = vitrine.screen.kind;
   const g = geometrie(kind);
+  const bord = (SCENES[kind].face / g.h) * 100;
 
   return (
     <div className="sachet-ouvert">
@@ -369,6 +369,7 @@ function SachetOuvert({
         <path className="sachet-plis" d={g.plis} />
         <path className="sachet-soudures" d={g.soudure} />
       </svg>
+      <span className="ouvert-bord" style={{ top: `${bord}%` }} data-bord />
 
       <div className="sachet-sticker ouvert-sticker">
         <b>{vitrine.sticker.title}</b>

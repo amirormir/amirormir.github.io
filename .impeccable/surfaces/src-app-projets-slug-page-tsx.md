@@ -48,5 +48,6 @@ Le sachet est déjà ouvert à l'arrivée, sans animation de déchirure. Le seul
 ## Décisions ouvertes
 
 - « ~220 » (TCGarden) : tranché par Amir le 2026-12-09, « Garder ~220 tel quel ». Le chiffre compte le public du jeu (les membres du serveur, seuls admis à jouer), daté de novembre 2026 d'après le PRODUCT.md de TCGarden ; le fait d'usage daté, 1,16 M appels serveur, passe devant.
+- Couleur de l'étiquette : tranché avec Amir le 2026-12-09, elle est blanche comme toutes les pièces, même hors ligne (le statut se lit en toutes lettres) ; le contrat ci-dessus la disait chinée.
 - Restent à relire par Amir : 61 joueurs et 1 316 participations (Garden, relevé du 13 mai 2026), 1,16 M appels serveur (TCGarden, novembre 2026), les six coutures de Garden.
 - Hébergement de la démo Garden : sous le portfolio, `/projets/garden/demo/`.

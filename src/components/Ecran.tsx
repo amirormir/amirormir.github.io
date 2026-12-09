@@ -8,7 +8,8 @@ import Icon from "./Icon";
  * Ecran — une vraie session filmée, en boucle muette, dans un téléphone ou
  * une fenêtre de navigateur. Elle ne tourne que quand on la voit, s'arrête
  * d'un bouton, et reste sur son affiche quand le système demande moins de
- * mouvement. En gris au repos, en couleur quand on la regarde (data-regard).
+ * mouvement. En gris au repos, en couleur quand on la regarde (data-regard) ;
+ * jamais sous la pellicule (data-net).
  */
 export default function Ecran({
   media,
@@ -48,7 +49,7 @@ export default function Ecran({
 
   return (
     <>
-      <div className={`ecran ecran--${kind}`} data-regard>
+      <div className={`ecran ecran--${kind}`} data-regard data-net>
         {kind === "navigateur" && (
           <div className="ecran-barre" aria-hidden="true">
             <span>{address}</span>

@@ -24,8 +24,11 @@ const PHYSIQUE = {
   signature: { raideur: 4, amorti: 3.2, inclinaison: 0.08 },
 } as const;
 
-/** Part de la poussée de l'étiquette (°/s) qui tord la breloque (rad/s). */
-const ENTRAINEMENT = 0.1;
+/**
+ * Torsion de la breloque (rad/s) par u/s de balancement donné au pied de
+ * l'étiquette : l'accroche (7,4 u/s) la tord d'une cinquantaine de degrés.
+ */
+const ENTRAINEMENT = 0.62;
 
 /**
  * Une poussée reçue pendant que le shader compile attend le relais, mais

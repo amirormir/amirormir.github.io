@@ -25,8 +25,9 @@
  *    contact      → bloc final : invite + liens cliquables
  *    footer       → mention de pied de page
  *
- *  Règle de couleur : une pièce dont le statut contient « production » est
- *  imprimée en blanc pur ; les autres restent en gris chiné.
+ *  Règle de couleur : les pièces sont toutes en blanc pur, sur leur étiquette
+ *  comme dans l'index du hero ; le statut se lit en toutes lettres sur
+ *  l'étiquette.
  * ============================================================================
  */
 
@@ -95,7 +96,7 @@ export interface Project {
   kind: string;
   /** Année ou période. */
   year: string;
-  /** Statut. Contient « production » → étiquette blanche. Vide → rien. */
+  /** Statut, imprimé en toutes lettres sur l'étiquette. Vide → rien. */
   status: string;
   /** Accroche d'une ligne. */
   tagline: string;

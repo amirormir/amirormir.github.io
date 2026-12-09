@@ -5,7 +5,6 @@ import HangTag from "./HangTag";
 import Icon from "./Icon";
 import MotsComposes from "./MotsComposes";
 import Pendentif from "./Pendentif";
-import { isLive } from "./Piece";
 
 /** Les pictos d'entretien, imprimés au pied du dos comme sur une vraie étiquette. */
 const pictos = [
@@ -123,21 +122,23 @@ export default function Drop() {
         {drop.print}
       </p>
 
-      <svg
-        className="cordon"
-        viewBox="0 0 120 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M36 0C40 38 54 72 60 100" stroke="#d4d4cf" />
-        <path d="M84 0C80 38 66 72 60 100" stroke="#b9b9b3" />
-      </svg>
-
-      {/* Avant l'étiquette : elle écoute déjà quand l'étiquette est accrochée. */}
-      <Pendentif mode="breloque" className="breloque" />
-
       <HangTag
+        attache={
+          <>
+            <svg
+              className="cordon"
+              viewBox="0 0 120 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M36 0C40 38 54 72 60 100" stroke="#d4d4cf" />
+              <path d="M84 0C80 38 66 72 60 100" stroke="#b9b9b3" />
+            </svg>
+            {/* Dans l'étiquette, elle écoute déjà quand l'étiquette est accrochée. */}
+            <Pendentif mode="breloque" className="breloque" />
+          </>
+        }
         front={avant}
         back={dos}
         code={code}
@@ -150,7 +151,7 @@ export default function Drop() {
           <ol>
             {projects.map((p) => (
               <li key={p.id} className={p.horsSerie ? "hors-serie" : undefined}>
-                <a href={`#${p.id}`} data-live={isLive(p)}>
+                <a href={`#${p.id}`}>
                   <span className="idx">{p.index}</span>
                   <span className="nom-piece">{p.name}</span>
                 </a>
