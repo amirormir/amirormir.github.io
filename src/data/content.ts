@@ -416,7 +416,7 @@ export const content: Content = {
     cv: {
       label: "Télécharger le CV",
       href: "/CV_Amir_IRADI.pdf",
-      fileName: "CV-Amir-IRADI-Developpeur-Full-Stack.pdf",
+      fileName: "CV-Amir-IRADI-Developpeur-Full-Stack-IA.pdf",
     },
   },
 
